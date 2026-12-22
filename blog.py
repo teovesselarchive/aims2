@@ -9,7 +9,7 @@ from blog_local import ARTICLES as local
 DATE = "2026-12-22"
 POSTS = [comparison[0],everyday[1],local[0],comparison[1],everyday[0],local[1]]
 PHOTOS = [
- ('scraping.webp','A therapist using a smooth instrument during treatment','50% 70%'),
+ ('hands.webp','Two-handed pressure during a sports massage at AIMS','50% 51%'),
  ('neck-support.webp','Neck work in the Elk Grove studio','50% 79%'),
  ('listen.webp','Oscar discussing a session with a client','60% 48%'),
  ('studio-wide.webp','Rodrigo working on a client’s leg at AIMS','65% 57%'),

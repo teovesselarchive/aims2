@@ -150,9 +150,9 @@ def optimize(html, route):
     head = re.sub(r'<title>.*?</title>\n|<meta (?:name="description"|property="og:[^"]+")[^>]+>\n', '', head)
     title_attr, desc_attr = escape(title), escape(desc)
     post = POST_BY_PATH.get(route)
-    photo = post['photo'] if post else 'studio-wide.webp'
+    photo = post['photo'] if post else ('hands.webp' if route=='blog' else 'studio-wide.webp')
     image_width, image_height=SIZES[photo]
-    image_alt=escape(post['alt'] if post else 'Rodrigo working with a client at AIMS Sports Recovery')
+    image_alt=escape(post['alt'] if post else ('Hands-on sports massage at AIMS' if route=='blog' else 'Rodrigo working with a client at AIMS Sports Recovery'))
     metadata = f"""<title>{title_attr}</title>
 <meta name="description" content="{desc_attr}">
 <link rel="canonical" href="{canonical}">
