@@ -1,16 +1,12 @@
 # AIMS Sports Recovery
 
-The new AIMS Sports Recovery site, built with Vite and hosted on Vercel.
+The new AIMS Sports Recovery site. Plain HTML, CSS and JavaScript with no build step, so GitHub Pages (deploy from the `main` branch, root folder) and Vercel both serve it as is.
 
-```bash
-npm install
-npm run dev     # local preview
-npm run build   # production build into dist/
-```
+To preview locally, run any static server in this folder, for example `python3 -m http.server`.
 
 ## Hero film
 
-The hero plays `public/videos/hero.mp4` when it exists (a muted, looping clip, ideally the studio's own massage footage, 1080p, H.264). Until then it plays Rodrigo's Vimeo clip as a muted background loop.
+The hero plays `videos/hero.mp4` when it exists (a muted, looping clip, ideally the studio's own massage footage, 1080p, H.264). Until then it plays Rodrigo's Vimeo clip as a muted background loop.
 
 ## Where the design comes from
 

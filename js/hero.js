@@ -1,10 +1,9 @@
+(function () {
 // Details Vault "Hero Section 5" (vault:hero-section-5), ported as delivered. Only the film source is AIMS's own.
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(SplitText);
 
-export function tiltedHero(scope = document) {
+function tiltedHero(scope = document) {
   const root = "[data-hero-section-5]";
   const hero = scope.matches?.(root) ? scope : scope.querySelector(root);
   if (!hero || hero.hasAttribute("data-ready")) return;
@@ -111,13 +110,13 @@ export function tiltedHero(scope = document) {
 }
 
 // The film: /videos/hero.mp4 when it has been added, otherwise the Vimeo clip as a muted background loop over the poster.
-export function heroFilm() {
+function heroFilm() {
   const film = document.querySelector("[data-film]");
   if (!film) return;
   const on = () => film.classList.add("is-on");
-  fetch(import.meta.env.BASE_URL + "videos/hero.mp4", { method: "HEAD" }).then((r) => {
+  fetch("./videos/hero.mp4", { method: "HEAD" }).then((r) => {
     if (!r.ok || !(r.headers.get("content-type") || "").includes("video")) throw 0;
-    const v = Object.assign(document.createElement("video"), { src: import.meta.env.BASE_URL + "videos/hero.mp4", muted: true, loop: true, autoplay: true, playsInline: true });
+    const v = Object.assign(document.createElement("video"), { src: "./videos/hero.mp4", muted: true, loop: true, autoplay: true, playsInline: true });
     v.setAttribute("playsinline", ""); v.addEventListener("playing", on, { once: true }); film.appendChild(v); v.play().catch(() => {});
   }).catch(() => {
     const f = document.createElement("iframe");
@@ -129,3 +128,7 @@ export function heroFilm() {
     film.appendChild(f);
   });
 }
+
+tiltedHero();
+heroFilm();
+})();
