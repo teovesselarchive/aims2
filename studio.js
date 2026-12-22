@@ -34,10 +34,12 @@ motionControl.addEventListener('click',()=>{
 });
 motion.addEventListener('change',syncMotionControl);
 syncMotionControl();
+const economyMode = () => navigator.connection?.saveData ||
+  ['slow-2g','2g'].includes(navigator.connection?.effectiveType);
 if (film) {
-  let visible = true;
+  let visible = !('IntersectionObserver' in window);
   function playback(){
-    if (visible && !motionPaused() && !document.hidden) film.play().catch(()=>{});
+    if (visible && !economyMode() && !motionPaused() && !document.hidden) film.play().catch(()=>{});
     else film.pause();
   }
   // The source loop is square. On wide screens, follow the point of
@@ -62,6 +64,7 @@ if (film) {
   }
   film.muted = true;
   film.autoplay = false;
+  navigator.connection?.addEventListener?.('change',playback);
   motion.addEventListener('change',playback);
   document.addEventListener('aimsmotion',playback);
   document.addEventListener('visibilitychange',playback);
@@ -108,6 +111,7 @@ document.fonts.ready.then(()=>strip.style.setProperty('--speed',segment.offsetWi
 all('.liquid nav a').forEach(a=>{
   if (a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'') && !a.hash)
     a.setAttribute('aria-current','page');
+  else if (document.body.classList.contains('page-blog') && a.getAttribute('href')==='blog/') a.setAttribute('aria-current','location');
 });
 
 // Open the same first choice used on /appointments, without navigating
@@ -179,7 +183,7 @@ function button01(scope = document) {
 }
 
 
-if (!motion.matches) button01();
+if (!motion.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) button01();
 all('.accordion input.toggle').forEach(input=>{
   const state=()=>input.setAttribute('aria-expanded',String(input.checked));
   state();
@@ -212,13 +216,3 @@ if (film) {
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
 }
-
-// Keep both maps off the network until a visitor opens one.
-all('details.map-panel').forEach(panel=>{
-  const revealMap=()=>{
-    const template=one('template',panel);
-    if(panel.open && template) template.replaceWith(template.content.cloneNode(true));
-  };
-  panel.addEventListener('toggle',revealMap);
-  revealMap();
-});

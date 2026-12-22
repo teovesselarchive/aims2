@@ -34,18 +34,18 @@
   // Keep the review footprint steady even when a longer quote comes in.
   const carousel = one('.reviews');
   const quotes = all('.quote',carousel), reader=one('.quotes',carousel);
-  let currentReview=0, rotation=0, inFrame=false, overText=false, touching=false;
+  let currentReview=0, rotation=0, inFrame=false, touching=false;
   quotes.forEach((item,i)=>{
     item.hidden=false;
     item.setAttribute('aria-hidden',String(i!==0));
   });
   const paused = () => motionPaused() || document.hidden || !inFrame ||
-    overText || touching || carousel.contains(document.activeElement) || !!one('dialog[open]');
+    touching || carousel.querySelector(':focus-visible') || !!one('dialog[open]');
   function scheduleReview(){
     clearTimeout(rotation);
     reader.setAttribute('aria-live',paused()?'polite':'off');
     if (paused() || quotes.length<2) return;
-    rotation=setTimeout(()=>{ if(!paused()) turn(1); },9000);
+    rotation=setTimeout(()=>{ if(!paused()) turn(1); },6000);
   }
   function turn(direction){
     quotes[currentReview].setAttribute('aria-hidden','true');
@@ -60,10 +60,6 @@
     e.preventDefault();
     turn(e.key==='ArrowRight'?1:-1);
   });
-  carousel.addEventListener('pointerenter',e=>{
-    if(e.pointerType==='mouse'){overText=true;scheduleReview()}
-  });
-  carousel.addEventListener('pointerleave',()=>{overText=false;scheduleReview()});
   carousel.addEventListener('focusin',scheduleReview);
   carousel.addEventListener('focusout',()=>queueMicrotask(scheduleReview));
   let start;
@@ -87,9 +83,11 @@
   all('dialog').forEach(el=>modalObserver.observe(el,{attributes:true,attributeFilter:['open']}));
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
-      inFrame=entry.intersectionRatio>=.45;
+      const visible=entry.intersectionRatio>=.25;
+      if(visible===inFrame)return;
+      inFrame=visible;
       scheduleReview();
-    },{threshold:[0,.45]}).observe(carousel);
+    },{threshold:[0,.25]}).observe(carousel);
   }else{inFrame=true;scheduleReview()}
 
   // First visit. The whole story is readable from the first paint.
@@ -97,7 +95,7 @@
   const takes=all('.take video'), inView=new Set();
   let current=null;
   function playVisible(index=0) {
-    const stop=motionPaused() || document.hidden || navigator.connection?.saveData;
+    const stop=motionPaused() || document.hidden || economyMode();
     if(!stop && current && inView.has(current))return;
     let active=null;
     if(!stop){
@@ -135,95 +133,30 @@
         playVisible(i+1);
       });
     });
+    navigator.connection?.addEventListener?.('change',()=>playVisible());
     document.addEventListener('visibilitychange',()=>playVisible());
     document.addEventListener('aimsmotion',()=>playVisible());
     motion.addEventListener('change',()=>playVisible());
   }
 
-  // Three category buttons, with native disclosures and deep links from any page.
-  const guide = one('#treatments'), categories=one('.categories',guide);
-  const groups=all('.method-set',guide), tabs=all('button',categories);
-  const wide=matchMedia('(min-width:901px)');
-  const pointer=matchMedia('(hover:hover) and (pointer:fine)');
-  function show(row){
-    for(const sibling of all('details',row.parentElement)){
-      if(sibling!==row && sibling.open)sibling.open=false;
-    }
-    row.open=true;
-  }
-  function category(index){
-    groups.forEach((set,i)=>{
-      set.hidden=i!==index;
-      tabs[i].setAttribute('aria-pressed',String(i===index));
-      if(i===index && !one('details[open]',set))show(one('details',set));
-    });
-    categories.style.setProperty('--shift',index*100+'%');
-  }
-  function focusMethod(hash,move){
-    const target=document.getElementById(hash.slice(1));
-    if(!target?.matches('.method'))return;
-    category(groups.indexOf(target.parentElement));
-    show(target);
-    if(!move)return;
-    const copy=one('.guide-copy');
-    const top=Math.min(copy.getBoundingClientRect().top, target.getBoundingClientRect().top);
-    const enough=target.getBoundingClientRect().bottom-top+125 < innerHeight;
-    (enough?copy:target).scrollIntoView({behavior:'instant',block:'start'});
+  // Ticker links still land on the specific treatment, even from another page.
+  function showTreatment(){
+    if(!location.hash.startsWith('#tech-'))return;
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target?.matches('#treatments details.method'))return;
+    target.open=true;
     one('summary',target).focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
   }
-  categories.hidden=false;
-  category(0);
-  guide.classList.add('ready');
-  const replace=(hash)=>history.replaceState(history.state,'',hash);
-  tabs.forEach((action,i)=>action.addEventListener('click',()=>{
-    category(i);
-    const selected=one('details[open]',groups[i])||one('details',groups[i]);
-    selected.open=true;
-    replace('#'+selected.id);
-  }));
-  let hoverTimer;
-  all('details',guide).forEach(row=>{
-    const summary=one('summary',row);
-    summary.addEventListener('pointerenter',e=>{
-      if(wide.matches && pointer.matches && e.pointerType==='mouse'){
-        clearTimeout(hoverTimer);
-        hoverTimer=setTimeout(()=>show(row),95);
-      }
-    });
-    summary.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
-    summary.addEventListener('focus',()=>{
-      if(wide.matches && summary.matches(':focus-visible'))show(row);
-    });
-    summary.addEventListener('click',e=>{
-      e.preventDefault();
-      clearTimeout(hoverTimer);
-      if(!wide.matches && row.open){
-        row.open=false;
-        replace('#treatments');
-        return;
-      }
-      show(row);
-      replace('#'+row.id);
-      if(!wide.matches && summary.getBoundingClientRect().top<95){
-        row.scrollIntoView({block:'start',behavior:'instant'});
-      }
-    });
-  });
-  wide.addEventListener('change',()=>{
-    if(wide.matches)category(groups.findIndex(g=>!g.hidden));
-  });
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#tech-"]');
     if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.button!==0)return;
     e.preventDefault();
     if(location.hash!==a.hash)history.pushState(history.state,'',a.hash);
-    focusMethod(a.hash,true);
+    showTreatment();
   });
-  window.addEventListener('hashchange',()=>focusMethod(location.hash,true));
-  if(location.hash.startsWith('#tech-')){
-    focusMethod(location.hash,false);
-    document.fonts.ready.then(()=>requestAnimationFrame(()=>focusMethod(location.hash,true)));
-  }
+  window.addEventListener('hashchange',showTreatment);
+  if(location.hash.startsWith('#tech-'))document.fonts.ready.then(()=>requestAnimationFrame(showTreatment));
   if(!window.gsap || !window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
@@ -261,7 +194,7 @@
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
     // The Rejouice pricing title and line reveals, retimed for short AIMS headings.
     if(window.SplitText){
-      all('#rates-title,#treatment-title,.faq-heading h2').forEach(title=>{
+      all('#rates-title,.faq-heading h2').forEach(title=>{
         if(title.getBoundingClientRect().bottom<0)return;
         const split=SplitText.create(title,{type:'lines,chars',linesClass:'rate-line',charsClass:'rate-char',mask:'lines'});
         const timeline=gsap.timeline({

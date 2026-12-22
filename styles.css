@@ -132,12 +132,24 @@ footer a:hover{color:white!important;text-decoration:underline}
 .quick-options a{position:relative;isolation:isolate}
 .quick-options a:before{content:"";position:absolute;inset:0 -10px;z-index:-1;border-radius:6px;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .47s var(--ease)}
 .quick-options a:is(:hover,:focus-visible,:active):before{transform:scaleX(1)}
-/* Keep navigation interactive while the incoming page settles.
-   Booking and home handle their entrances on the content itself. */
-@media(prefers-reduced-motion:no-preference){
- body:not(.page-appointments,.page-home) main{animation:arrive .32s cubic-bezier(.25,.46,.45,.94)}
- @keyframes arrive{from{opacity:.66;transform:translateY(5px)}}
+/* SOHub's stacked-page transition, implemented with native cross-document
+   navigation. Anchors, scheduling links and browsers without support stay native. */
+@media(prefers-reduced-motion:no-preference) {
+ @view-transition{navigation:auto}
+ :root{--travel:.92s;--travel-ease:cubic-bezier(.86,0,.07,1);--soften:12px;--corner:4rem}
+ ::view-transition{background:#0a251a;pointer-events:none}
+ ::view-transition-group(root){animation:none}
+ ::view-transition-image-pair(root){isolation:isolate}
+ ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:outgoing var(--travel) var(--travel-ease) both;z-index:1}
+ ::view-transition-new(root){z-index:2;overflow:hidden;animation-name:incoming,settle;
+   animation-duration:var(--travel),calc(var(--travel) / 3);
+   animation-timing-function:var(--travel-ease),ease-out;animation-delay:0s,calc(var(--travel) * .666667)}
+ @keyframes outgoing{from{filter:brightness(1) blur(0);transform:translateY(0)}to{filter:brightness(.1) blur(var(--soften));transform:translateY(-35%)}}
+ @keyframes incoming{from{transform:translateY(100%) scale(.85)}to{transform:translateY(0) scale(1)}}
+ @keyframes settle{from{border-radius:var(--corner)}to{border-radius:0}}
 }
+@media(max-width:800px){:root{--travel:.64s;--soften:3px;--corner:2rem}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 :root{--nav-h:66px;--nav-gap:20px;--ticker:38px}
 .announce{display:flex;align-items:center;height:var(--ticker);background:var(--deep);color:var(--cream);font-size:13px;line-height:1.25;font-weight:500;letter-spacing:-.01em;overflow:hidden}
 .ribbon-window{min-width:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 18px),transparent);flex:1}
@@ -166,7 +178,7 @@ footer a:hover{color:white!important;text-decoration:underline}
 @keyframes pass{to{transform:translateX(-50%)}}
 .liquid{height:var(--nav-h)}
 .liquid .brand img{width:49px;height:49px}
-.liquid nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,44px)}
+.liquid nav{display:flex;align-items:center;gap:clamp(16px,2.05vw,34px)}
 .liquid nav a{font-size:14px;font-weight:600;display:flex;min-height:42px;align-items:center;position:relative}
 .liquid nav a::after{content:"";position:absolute;bottom:6px;height:1px;left:0;right:0;background:var(--deep);transform-origin:0 center;transform:scaleX(0);transition:transform .35s var(--ease)}
 .liquid nav a:hover:after,.liquid nav a:focus-visible:after,.liquid nav a[aria-current]:after{transform:scaleX(1)}
@@ -222,6 +234,11 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
 @media(max-width:767px){
  :root{--nav-h:58px;--nav-gap:12px;--ticker:34px;--gutter:5.25vw;--space:64px}
  .announce{font-size:12px}
+ .legal h1{font-size:clamp(36px,10.8vw,56px);overflow-wrap:anywhere}
+ .footer-grid a:not(.brand),.credits a{min-height:44px;display:flex;align-items:center}
+ .footer-grid>div{min-width:0;overflow-wrap:anywhere}
+ .credits{row-gap:0}
+ .liquid .header-menu{min-height:44px;min-width:44px}
  .mast{width:calc(100% - 28px);top:max(10px,env(safe-area-inset-top));margin-top:var(--nav-gap)}
  .liquid{border-radius:12px;gap:12px;padding:6px 7px 6px 10px}
  .liquid .brand img{width:41px;height:41px;max-width:none}
@@ -243,7 +260,7 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
   .footer-grid>.brand{grid-column:1}
   .footer-grid p,.footer-grid a:not(h3 a){font-size:13px}
   .footer-grid .brand img{width:66px}
-  .credits{gap:14px 22px}
+  .credits{gap:0 20px}
   .credits span{width:100%}
   .endmark{margin:38px 0 26px}
   footer{padding-bottom:40px}
@@ -486,4 +503,14 @@ body:has(#quick-visit[open]){overflow:hidden}
  .button-01:is(:hover,:focus-visible) .span-text{transform:none}
  .button-01 .span-text{text-shadow:none}
  .button-01:is(:hover,:active){scale:1}
+}
+
+@media(max-width:360px){
+ .liquid{gap:5px}
+ .nav-actions{gap:5px}
+ .button-04.compact{padding-inline:13px}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-grid h3{font-size:16px}
+ .footer-grid p{letter-spacing:-.04em}
+ .footer-grid a[href^="tel:"]{white-space:nowrap}
 }

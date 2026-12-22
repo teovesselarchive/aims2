@@ -315,6 +315,7 @@ function navigation03(scope = document) {
   };
 
   const onResize = () => {
+    if (!isOpen) return;
     window.cancelAnimationFrame(resizeFrame);
     resizeFrame = window.requestAnimationFrame(syncVisuals);
   };

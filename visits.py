@@ -87,11 +87,12 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
   </div>
   <figure class="vr-photo">
     <div>
-      <img data-visit-photo="start" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals at the start of a visit">
-      <picture>
+      <template data-photo-for="start"><img data-visit-photo="start" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals at the start of a visit"></template>
+      <template data-photo-for="intro"><picture>
        <source media="(max-width:800px)" srcset="img/neck-close.webp" width="1600" height="926">
        <img data-visit-photo="intro" src="img/neck-stretch.webp" width="1120" height="1400" alt="A therapist supporting a client’s neck during treatment" aria-hidden="true">
-      </picture>
+      </picture></template>
+      <noscript><img loading="lazy" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals"></noscript>
     </div>
     <figcaption>
       <a href="locations/">{icon('pin')} {studios}</a>

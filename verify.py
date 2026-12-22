@@ -1,0 +1,116 @@
+"""Validate the preview and a freshly generated production build. Python standard library only."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, parse_qs
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from blog import POSTS
+
+ROOT=Path(__file__).resolve().parent
+SITE="https://www.aimssportsrecovery.com/"
+class Checks(HTMLParser):
+    def __init__(self,path):
+        super().__init__()
+        self.tags=[]
+        self.html=path.read_text(encoding="utf-8")
+        self.feed(self.html)
+
+    def handle_starttag(self,tag,attrs):
+        self.tags.append((tag,dict(attrs)))
+
+    def find(self,tag,**attrs):
+        return [a for n,a in self.tags if n==tag and all(a.get(k)==v for k,v in attrs.items())]
+
+    def one(self,tag,**attrs):
+        hits=self.find(tag,**attrs)
+        assert len(hits)==1,(tag,attrs,hits)
+        return hits[0]
+
+def check(folder,live):
+    urls=[n.text for n in ET.parse(folder/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    assert len(set(urls))==len(urls)==8+len(POSTS)
+    if live:
+        assert SITE+'sitemap.xml' in (folder/'robots.txt').read_text()
+        assert not list(folder.rglob('*.py'))
+    articles=0
+    titles=set()
+    descriptions=set()
+    references=[]
+    ids={}
+    for url in urls:
+        assert url.startswith(SITE) and url.endswith('/'),url
+        path=folder/url[len(SITE):]/'index.html'
+        page=Checks(path)
+        assert page.one('link',rel='canonical')['href']==url
+        assert page.one('meta',property='og:url')['content']==url
+        expected='index,follow,max-image-preview:large' if live else 'noindex,nofollow'
+        assert page.one('meta',name='robots')['content']==expected
+        if live:
+            assert 'teovesselarchive.github.io' not in page.html,url
+        page.one('h1')
+        titles.add(re.search(r'<title>(.*?)</title>',page.html).group(1))
+        descriptions.add(page.one('meta',name='description')['content'])
+        base=urljoin(url,page.one('base')['href']) if page.find('base') else url
+        ids[url]=[a['id'] for _,a in page.tags if a.get('id')]
+        assert len(ids[url])==len(set(ids[url])),url
+        for tag,attrs in page.tags:
+            if tag=='base':
+                continue
+            if tag=='img':
+                assert all(k in attrs for k in ['width','height','alt']),(url,attrs)
+            for k in ['src','href','srcset','poster','data-loop']:
+                if k in attrs:
+                    references.append((url,urljoin(base,attrs[k])))
+        graphs=[json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>',page.html,re.S)]
+        assert len(graphs)==2 and graphs[1]['url']==url
+        company,elk,sac=graphs[0]['@graph']
+        assert [s['telephone'] for s in (elk,sac)]==['+19162450495','+19169701327']
+        assert [s['address']['postalCode'] for s in (elk,sac)]==['95624','95811']
+        if url==SITE+'locations/':
+            maps=page.find('iframe')
+            assert len(maps)==2
+            for frame,studio in zip(maps,[elk,sac]):
+                assert frame.get('loading')=='lazy' and frame.get('title')
+                parts=urlsplit(frame['src'])
+                query=parse_qs(parts.query)
+                assert parts.hostname=='www.google.com' and query['output']==['embed']
+                assert studio['address']['streetAddress'] in query['q'][0]
+                assert studio['address']['postalCode'] in query['q'][0]
+        else:
+            assert not page.find('iframe')
+        entity=graphs[1].get('mainEntity',{})
+        if isinstance(entity,dict) and entity.get('@type')=='BlogPosting':
+            articles+=1
+            assert entity['url']==url and entity['author']['name']==company['name']
+            assert len(graphs[1]['breadcrumb']['itemListElement'])==3
+            assert entity['citation']
+            for i,source in enumerate(entity['citation'],1):
+                assert f'id="source-{i}"' in page.html and f'#source-{i}"' in page.html
+                assert source.startswith('https://')
+    assert len(titles)==len(descriptions)==len(urls)
+    assert articles==len(POSTS)==6
+    for src,target in references:
+        if not target.startswith(SITE):continue
+        p=urlsplit(target)
+        f=folder/p.path.lstrip('/')
+        if f.is_dir():
+            if p.fragment:
+                assert p.fragment in ids[SITE+p.path.strip('/')+('/' if p.path.strip('/') else '')],(src,target)
+            f=f/'index.html'
+        assert f.is_file() and f.stat().st_size>0,(src,target)
+    for css in folder.glob('*.css'):
+        for resource in re.findall(r'url\(([^)]+)\)',css.read_text()):
+            assert (folder/resource).is_file(),resource
+    for name in ['faqs-1','instructors','contact','book','store','membership-subscriptions']:
+        assert (folder/name/'index.html').is_file()
+    print('Production' if live else 'Preview',len(urls),'pages,',articles,'cited articles,',len(references),'references checked')
+
+if __name__=='__main__':
+    check(ROOT,False)
+    with tempfile.TemporaryDirectory() as dest:
+        subprocess.run([sys.executable,'-B',str(ROOT/'build.py'),'--production',dest],check=True)
+        check(Path(dest),True)

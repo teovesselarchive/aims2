@@ -2,7 +2,8 @@
 import json
 import re
 from html import escape, unescape
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
+from blog import META, POST_BY_PATH, DATE
 
 from content import FAQ
 
@@ -16,10 +17,10 @@ PAGES = {
         'Book a 90-minute first visit for $150 in Elk Grove or Sacramento. Returning clients can choose 60 minutes for $125 or 90 minutes for $175.'),
     'locations': (
         'Elk Grove & Sacramento Locations',
-        'Find directions, phone numbers and hours for both AIMS studios. Visit Elk Grove for cold plunge and infrared sauna add-ons.'),
+        'Get directions, phone numbers and hours for AIMS Sports Recovery in Sacramento and Elk Grove, CA. Elk Grove also offers a cold plunge and infrared sauna.'),
     'therapists': (
         'Meet Our Sports Recovery Team',
-        'Meet Oscar Olguin, Rodrigo and CJ. Learn about their backgrounds in sports manual therapy, athletic training and recovery before you book.'),
+        'Meet the AIMS sports massage team in Sacramento and Elk Grove. Learn about Oscar Olguin, Rodrigo and CJ, their backgrounds and where to book.'),
     'faqs': (
         'Sports Massage FAQs',
         'Learn what to wear, what happens at your first sports massage, how much sessions cost and how AIMS handles insurance and HSA or FSA payments.'),
@@ -30,6 +31,8 @@ PAGES = {
         'Terms and Conditions',
         'Read the AIMS Sports Recovery terms for booking and using our services, text and email preferences, and website content.'),
 }
+
+PAGES.update(META)
 
 # Intrinsic dimensions of the studio's local stills, including the photos
 # brought in by the booking steps. Preserve explicit sizing from templates.
@@ -94,6 +97,26 @@ def _structured(data, route, title, desc, canonical, assets, html):
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site},
             {'@type': 'ListItem', 'position': 2, 'name': PAGES[route][0], 'item': canonical},
         ]}
+    if route == 'blog':
+        page.update({'@type':'CollectionPage','mainEntity':{
+          '@type':'ItemList','itemListElement':[
+            {'@type':'ListItem','position':i,'url':site+path+'/', 'name':post['title']}
+            for i,(path,post) in enumerate(POST_BY_PATH.items(),1)
+          ]}})
+    if route in POST_BY_PATH:
+        post=POST_BY_PATH[route]
+        crumbs=page['breadcrumb']['itemListElement']
+        crumbs[-1].update({'position':3,'name':post['title']})
+        crumbs.insert(1,{'@type':'ListItem','position':2,'name':'Blog','item':site+'blog/'})
+        page['mainEntity']={
+            '@type':'BlogPosting','@id':canonical+'#article','url':canonical,
+            'mainEntityOfPage':{'@id':page['@id']},'headline':post['title'],
+            'description':desc,'inLanguage':'en-US','datePublished':DATE,
+            'image':assets+'/img/'+post['photo'],'articleSection':post['category'],
+            'author':{'@type':'Organization','@id':company['@id'],'name':company['name'],'url':site},
+            'publisher':{'@id':company['@id']},
+            'citation':[urljoin(site,uri) for _,uri in post['sources']]
+        }
     if route == 'faqs':
         # Only include answers actually present in the page's accordion.
         questions = [
@@ -115,7 +138,7 @@ def optimize(html, route):
     markup = re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
     data = json.loads(markup.group(1))
     company = data['@graph'][0]
-    canonical = company['url'].rstrip('/') + '/' + route
+    canonical = company['url'].rstrip('/') + '/' + (route+'/' if route else '')
     assets = PREVIEW if 'content="noindex,nofollow"' in head else company['url'].rstrip('/')
     if route:
         name, desc = PAGES[route]
@@ -126,6 +149,10 @@ def optimize(html, route):
     # Keep metadata and schema in sync, retaining the template's robots tag.
     head = re.sub(r'<title>.*?</title>\n|<meta (?:name="description"|property="og:[^"]+")[^>]+>\n', '', head)
     title_attr, desc_attr = escape(title), escape(desc)
+    post = POST_BY_PATH.get(route)
+    photo = post['photo'] if post else 'studio-wide.webp'
+    image_width, image_height=SIZES[photo]
+    image_alt=escape(post['alt'] if post else 'Rodrigo working with a client at AIMS Sports Recovery')
     metadata = f"""<title>{title_attr}</title>
 <meta name="description" content="{desc_attr}">
 <link rel="canonical" href="{canonical}">
@@ -133,13 +160,13 @@ def optimize(html, route):
 <meta property="og:description" content="{desc_attr}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{escape(company['name'])}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if post else 'website'}">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="{assets}/img/poster.webp">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="960">
-<meta property="og:image:alt" content="Hands-on sports massage at AIMS Sports Recovery">
-<meta name="twitter:card" content="summary">"""
+<meta property="og:image" content="{assets}/img/{photo}">
+<meta property="og:image:width" content="{image_width}">
+<meta property="og:image:height" content="{image_height}">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:card" content="summary_large_image">"""
     if not route and 'poster="img/poster.webp"' in body:
         metadata += '\n<link rel="preload" href="img/poster.webp" as="image" fetchpriority="high">'
         # JS calls play() on visible video unless reduced motion is requested.

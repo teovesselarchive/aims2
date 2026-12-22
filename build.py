@@ -1,12 +1,26 @@
-"""Generate the static pages. Run with python3 build.py from the project root."""
+"""Run python3 build.py for GitHub Pages or pass --production EMPTY_DIRECTORY."""
+import argparse
+import re
+import shutil
+from blog import META, journal, render_blog
 import json
 from html import escape
 from pathlib import Path
 from urllib.parse import quote_plus
 from visits import render_visits, quick_visit
 from optimize import optimize
-from guide import TREATMENTS, treatment_guide
+from guide import TREATMENTS, treatments
 from content import FAQ, TERMS, TERMS_DATE, PRIVACY, PRIVACY_DATE
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--production',type=Path,metavar='EMPTY_DIRECTORY',help='Generate an indexable domain build separately from the preview')
+args = parser.parse_args()
+BASE = Path(__file__).resolve().parent
+OUT = args.production.resolve() if args.production else BASE
+if args.production and OUT.exists() and (not OUT.is_dir() or any(OUT.iterdir())):
+    parser.error('Use an empty destination to keep existing files intact.')
+OUT.mkdir(parents=True,exist_ok=True)
+ROBOTS = 'index,follow,max-image-preview:large' if args.production else 'noindex,nofollow'
 
 SITE = 'https://www.aimssportsrecovery.com'
 BOOK = 'https://aimssportsrecovery.as.me/schedule/35fb547c'
@@ -22,6 +36,10 @@ PAGES = {
     'terms-and-conditions': ('Terms and conditions', 'Terms for using the AIMS Sports Recovery site and services.'),
     'privacy-policy': ('Privacy policy', 'How AIMS Sports Recovery uses personal information and how to get in touch.'),
 }
+PAGES.update(META)
+def canonical(route):
+    return SITE + '/' + (route.strip('/')+'/' if route else '')
+
 paths={
 'arrow':'<path d="M5 19 19 5M5.5 5H19v13.5"/>',
 'right':'<path d="M3 12h18M14 5l7 7-7 7"/>',
@@ -80,9 +98,9 @@ def announcement():
 def nav(route):
     def menu_group(items,kind):
         return ''.join('<li><a href="'+h+'" data-nav-'+kind+'-word'+(' aria-current="page"' if route+'/'==h else '')+'><span class="word">'+label+'</span></a></li>' for h,label in items)
-    pages = menu_group([('./#process','Our process'),('./#treatments','Treatments'),('./#google-reviews','Reviews'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('faqs/','FAQs')],'page')
+    pages = menu_group([('./#process','Our process'),('./#treatments','Treatments'),('./#google-reviews','Reviews'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('blog/','Blog'),('faqs/','FAQs')],'page')
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
-    dock=Path('dock.html').read_text().format(pages=pages,secondary=secondary)
+    dock=(BASE/'dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Home</a>' if route=='appointments' else button('Book now','appointments/','compact')
     return f"""
 <a class="skip" href="{route+'/' if route else './'}#content">Skip to content</a>
@@ -90,7 +108,7 @@ def nav(route):
 <header class="mast">
  <div class="liquid" data-persistent-header>
   {logo('black')}
-  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#treatments">Treatments</a><a href="./#google-reviews">Reviews</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
+  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#treatments">Treatments</a><a href="./#google-reviews">Reviews</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></nav>
   <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false"><span class="sr-only">Menu</span></button></div>
  </div>
 </header>
@@ -101,23 +119,23 @@ def address(i):
     return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
 footer=f"""
 <footer class="dark woven"><div class="wrap">
-<div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="faqs/">FAQs</a></div>
+<div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></div>
 {address(0)}{address(1)}
 <div><h3>Get in touch</h3><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
-</div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
+</div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions/">Terms &amp; conditions</a><a href="privacy-policy/">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>"""
 def schema():
     org=SITE+'/#organization'
     items=[{'@type':'Organization','@id':org,'name':'AIMS Sports Recovery','url':SITE,'email':EMAIL,'logo':SITE+'/img/logo-black.png'}]
     for city,st,z,n in LOCATIONS:
         slug=city.lower().replace(' ','-')
-        items.append({'@type':'LocalBusiness','@id':SITE+'/#'+slug,'url':SITE+'/locations#'+slug,'name':'AIMS Sports Recovery '+city,'parentOrganization':{'@id':org},'telephone':'+1'+n,'image':SITE+'/img/poster.webp','priceRange':'$125 - $175','address':{'@type':'PostalAddress','streetAddress':st,'addressLocality':city,'addressRegion':'CA','postalCode':z,'addressCountry':'US'},'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:00','closes':'18:00'}],'makesOffer':[{'@type':'Offer','price':price,'priceCurrency':'USD','url':SITE+'/appointments','itemOffered':{'@type':'Service','name':name}} for name,price in [('90-minute Intro Session',150),('60-minute sports massage',125),('90-minute sports massage',175)]]})
+        items.append({'@type':'LocalBusiness','@id':SITE+'/#'+slug,'url':canonical('locations')+'#'+slug,'name':'AIMS Sports Recovery '+city,'parentOrganization':{'@id':org},'telephone':'+1'+n,'image':SITE+'/img/poster.webp','priceRange':'$125 - $175','address':{'@type':'PostalAddress','streetAddress':st,'addressLocality':city,'addressRegion':'CA','postalCode':z,'addressCountry':'US'},'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:00','closes':'18:00'}],'makesOffer':[{'@type':'Offer','price':price,'priceCurrency':'USD','url':canonical('appointments'),'itemOffered':{'@type':'Service','name':name}} for name,price in [('90-minute Intro Session',150),('60-minute sports massage',125),('90-minute sports massage',175)]]})
     return json.dumps({'@context':'https://schema.org','@graph':items},indent=2)
 def write(route,main):
     title,desc=PAGES[route]
     title=escape(title+(' | AIMS Sports Recovery' if route else ''))
-    path=Path(route or '.')
-    path.mkdir(exist_ok=True)
+    path=OUT/route
+    path.mkdir(parents=True,exist_ok=True)
     css = ['styles','dock']
     js = ['studio','vendor/gsap.min','vendor/CustomEase.min','dock']
     if not route:
@@ -133,19 +151,22 @@ def write(route,main):
         js+=['player']
     if route in ('','faqs','therapists','locations'):
         css+=['depth']
-    version='studio10'
+    if not route or route.split('/')[0]=='blog':
+        css+=['blog']
+    version='studio11'
+    relative='../'*len(Path(route).parts) if route else './'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="{'../' if route else './'}">
+<base href="{relative}">
 <title>{title}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="{ROBOTS}">
 <meta name="theme-color" content="#0E3623">
-<link rel="canonical" href="{SITE}/{route}">
+<link rel="canonical" href="{canonical(route)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{SITE}/img/poster.webp">
@@ -156,7 +177,7 @@ def write(route,main):
 {assets}
 <script type="application/ld+json">{schema()}</script>
 </head>
-<body class="page-{route or 'home'}">
+<body class="page-{route.split('/')[0] or 'home'}">
 {nav(route)}
 <main id="content">{main}</main>
 {footer}
@@ -210,7 +231,7 @@ panels=''.join(f"""<article class="moment" data-step="{i}">
  <p>{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
 write('',f"""
 <section class="opening" aria-labelledby="studio-title">
- <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4?v=996ada6" aria-label="Sports massage and mobility work at AIMS"></video>
+ <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" aria-label="Sports massage and mobility work at AIMS"><source src="videos/session-phone.mp4" type="video/mp4" media="(max-width: 700px)"><source src="videos/session.mp4?v=996ada6" type="video/mp4"></video>
  <div class="hero-body">
   <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
   <p><span>Neck pain at your desk or tight hips on a run?</span> <span>We assess how you move, then tailor your treatment.</span></p>
@@ -233,7 +254,7 @@ write('',f"""
   <div class="actions">{intro('Book your first visit · $150','mint')}</div>
  </div>
 </section>
-{treatment_guide(icon)}
+{treatments(icon)}
 <section class="stone voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
  <div class="proof-title"><h2 class="sr-only" id="reviews-title">Google reviews</h2>
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
@@ -292,18 +313,32 @@ write('',f"""
  </div>
 </section>
 <section class="dark woven space" id="faq"><div class="wrap split"><div class="faq-heading"><h2>Common questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
+{journal(icon)}
 {close_section()}""")
+render_blog(write,intro,icon)
 render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)
 from inside import render_inside
 render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK)
 write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{call("Free 10-minute call")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
 def linked(s):
-    return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy">Privacy Policy</a>')
+    return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy/">Privacy Policy</a>')
 for route,rows,date in [('terms-and-conditions',TERMS,TERMS_DATE),('privacy-policy',PRIVACY,PRIVACY_DATE)]:
     copy=''.join(f'<h2>{escape(q)}</h2><p>{linked(a)}</p>' for q,a in rows)
     write(route,f'<article class="wrap legal space"><h1>{PAGES[route][0]}</h1><p>Updated {date}</p>{copy}</article>')
-Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{r}</loc></url>\n' for r in PAGES)+'</urlset>\n')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{canonical(r)}</loc></url>\n' for r in PAGES)+'</urlset>\n')
 for alias,target in [('faqs-1','faqs'),('book','appointments'),('store','appointments'),('contact','locations'),('instructors','therapists'),('membership-subscriptions','')]:
-    Path(alias).mkdir(exist_ok=True)
-    Path(alias,'index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>AIMS Sports Recovery</title><link rel="canonical" href="{SITE}/{target}"><meta http-equiv="refresh" content="0; url=../{target}"><a href="../{target}">Continue to AIMS</a></html>\n')
+    (OUT/alias).mkdir(exist_ok=True)
+    url='../'+(target+'/' if target else '')
+    (OUT/alias/'index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>AIMS Sports Recovery</title><link rel="canonical" href="{canonical(target)}"><meta http-equiv="refresh" content="0; url={url}"><a href="{url}">Continue to AIMS</a></html>\n')
 
+if args.production:
+    (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    # Only ship referenced assets. Build scripts and development files stay in the project.
+    markup='\n'.join(path.read_text() for path in OUT.rglob('*.html'))
+    files=set(re.findall(r'(?:href|src)="((?:vendor/)?[\w.-]+\.(?:css|js))\?',markup))
+    styles='\n'.join((BASE/name).read_text() for name in files if name.endswith('.css'))
+    files.update(re.findall(r'(?:img|videos|fonts)/[\w.-]+\.(?:webp|jpg|jpeg|png|svg|mp4|woff2)',markup+styles))
+    for name in sorted(files):
+        (OUT/name).parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(BASE/name,OUT/name)
+    print('Generated',len(PAGES),'indexable pages and',len(files),'web assets in',OUT)

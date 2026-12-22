@@ -162,24 +162,8 @@
 }
 .page-locations .directory-head{background:url(img/grain.svg),linear-gradient(130deg,#0e3623,#061f15);padding-bottom:clamp(120px,12vw,200px)}
 .page-locations .directory-head::after{background:linear-gradient(90deg,#0e3623b5,#0e362325),url(img/consult.webp) 50% 43% / cover no-repeat}
-.studio-list{position:relative;margin-top:clamp(-154px,-9vw,-88px);padding-top:0}
-.studio-photo{aspect-ratio:1.25;border-radius:22px;box-shadow:var(--lift)}
-.studio-photo h2{bottom:clamp(60px,5.7vw,104px);left:8%}
-.studio-info,.studio p,.studio .actions,.studio .map-panel{
- width:89%;margin:0 auto;position:relative;background:#fff;padding-inline:6%
-}
-.studio-info{padding-top:clamp(20px,2vw,40px);margin-top:clamp(-76px,-4vw,-44px);border-radius:13px 13px 0 0}
-.studio p{padding-top:10px}
-.studio .actions{padding-block:24px;flex-wrap:wrap}
-#sacramento .actions{margin-top:0}
-.studio .map-panel{border:none;border-radius:0 0 13px 13px;box-shadow:0 16px 18px -17px #11261655}
-.studio .map-panel summary{border-top:1px solid var(--line)}
-.studio .map-panel iframe{margin-bottom:0;padding-bottom:15px}
 @media(min-width:801px) and (max-width:1190px){
  .profile:nth-child(2)::before{inset:-7% -20vw}
- .studio .actions{gap:12px;flex-direction:column;align-items:stretch}
- .studio .link{justify-content:center}
- .studio-info{flex-direction:column}
  .profile+.profile{padding-inline:0}
  .profile-info p{font-size:15px}
 }
@@ -192,16 +176,6 @@
  .profile:first-child .profile-info{padding-top:0}
  .profile:nth-child(2)::before{inset:10% -15vw -35px}
  .profile:last-child{margin-top:95px}
- .studio-photo{aspect-ratio:1.18}
- .studio-photo h2{bottom:58px;left:7%}
- .studio-info,.studio p,.studio .actions,.studio .map-panel{width:92%;padding-inline:5%}
- .studio .actions{padding-block:17px;gap:12px}
- .studio .button-01{padding-inline:13px}
-}
-@media(max-width:460px){
- .studio-info{flex-direction:column;gap:7px}
- .studio .actions{flex-direction:column;align-items:stretch;gap:5px}
- .studio .link{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
  .button-01:active,.interview:hover{translate:none!important}

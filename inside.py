@@ -42,26 +42,27 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
         slug = city.lower().replace(' ','-')
         street = quote_plus(f'{st}, {city}, CA {z}')
         directions = 'https://www.google.com/maps/dir/?api=1&amp;destination='+street
+        note = ('Cold plunge and infrared sauna are available for an extra charge.'
+                if i==0 else 'Oscar Olguin sees clients at this studio.')
         return f"""
     <article class="studio" id="{slug}" aria-labelledby="place-{slug}">
-      <div class="studio-photo">
-       <img width="825" height="1467" src="img/{'elk' if i==0 else 'sac'}.webp" alt="{'Sauna and treatment area in Elk Grove' if i==0 else 'Brick entrance to the downtown Sacramento studio'}" decoding="async">
-       <h2 id="place-{slug}">{city}</h2>
-      </div>
-      <div class="studio-info">
+      <div class="studio-address">
+        <h2 id="place-{slug}">{city}</h2>
         <address>{st}<br>{city}, CA {z}</address>
-        <div>{tel(n)}<br>Mon to Fri, 9am to 6pm</div>
       </div>
-      {'<p>Cold plunge and infrared sauna available as add-ons.</p>' if i==0 else ''}
-      <div class="actions">
+      <iframe class="studio-map" loading="lazy" width="600" height="340"
+        title="Google Maps for AIMS Sports Recovery in {city}"
+        src="https://www.google.com/maps?q={street}&amp;output=embed"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="studio-contact">
+        <span>{icon('phone')}{tel(n)}</span>
+        <span>{icon('clock')}Mon to Fri, 9am to 6pm</span>
+      </div>
+      <div class="studio-actions">
         {button('Get directions',directions,'','pin')}
-        <a class="link" href="appointments/">Book a session</a>
+        <a class="link" href="appointments/" aria-label="Book a session in {city}">Book a session</a>
       </div>
-      <details class="map-panel">
-      <summary>View {city} map {icon('plus')}</summary>
-      <template><iframe loading="lazy" title="Map of AIMS Sports Recovery in {city}" src="https://www.google.com/maps?q={street}&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
-      <noscript><a class="link" href="{directions}">Open Google Maps</a></noscript>
-      </details>
+      <p class="studio-note">{note}</p>
     </article>"""
 
     write('locations',f"""

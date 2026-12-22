@@ -40,6 +40,14 @@
     back.hidden = current === 'start';
     back.href = urlFor('start');
     back.querySelector('span').textContent = direct ? 'Change visit type' : 'Back';
+    // Only fetch the current photo. Keep previously seen photos available for Back.
+    const pending=guide.querySelector('template[data-photo-for="'+current+'"]');
+    if(pending){
+      const fragment=pending.content.cloneNode(true);
+      const image=fragment.querySelector('img');
+      image.fetchPriority=focus?'auto':'high';
+      pending.replaceWith(fragment);
+    }
     guide.querySelectorAll('[data-visit-photo]').forEach(photo => {
       const visible = photo.dataset.visitPhoto === current;
       photo.classList.toggle('active', visible);
