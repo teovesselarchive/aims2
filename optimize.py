@@ -19,7 +19,7 @@ PAGES = {
         'Find directions, phone numbers and hours for both AIMS studios. Visit Elk Grove for cold plunge and infrared sauna add-ons.'),
     'therapists': (
         'Meet Our Sports Recovery Team',
-        'Meet Oscar Olguin, CJ and Rodrigo. Learn about their backgrounds in sports manual therapy, athletic training and recovery before you book.'),
+        'Meet Oscar Olguin, Rodrigo and CJ. Learn about their backgrounds in sports manual therapy, athletic training and recovery before you book.'),
     'faqs': (
         'Sports Massage FAQs',
         'Learn what to wear, what happens at your first sports massage, how much sessions cost and how AIMS handles insurance and HSA or FSA payments.'),
@@ -40,6 +40,14 @@ SIZES.update({'oscar.webp': (500, 521), 'studio-treatment.jpg': (724, 1086),
               'poster.webp': (960, 960)})
 SIZES.update({f'{n}.jpg': (640, 360) for n in
               (1202697843, 1213406676, 1216811317, 1216811318)})
+
+
+SIZES.update({f'{s}-start.jpg': (540, 680) for s in ('assess', 'treat', 'move')})
+SIZES.update({'lift.webp': (1086, 724), 'percussion.jpg': (1200, 2134),
+              'studio-wide.webp': (1280, 720), 'listen.webp': (1600, 1356),
+              'consultation.webp': (1600, 1422), 'pressure.webp': (1600, 1000),
+              'scraping.webp': (1120, 1400), 'neck-support.webp': (1120, 1400),
+              'neck-close.webp': (1600, 926), 'tool-glide.webp': (1280, 918)})
 
 
 def _photo(match):

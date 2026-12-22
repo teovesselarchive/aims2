@@ -16,7 +16,7 @@ LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),
 PAGES = {
     '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento, or schedule a free 10-minute call.'),
-    'therapists': ('Our therapists', 'Meet Rodrigo, Oscar Olguin and CJ, the team behind AIMS Sports Recovery.'),
+    'therapists': ('Our therapists', 'Meet Oscar Olguin, Rodrigo and CJ, the team behind AIMS Sports Recovery.'),
     'locations': ('Our locations', 'Find our Elk Grove and Sacramento studios, get directions, call the team and check hours.'),
     'faqs': ('Frequently asked questions', 'Learn about your first visit, session prices, payment options, preparation and recovery services.'),
     'terms-and-conditions': ('Terms and conditions', 'Terms for using the AIMS Sports Recovery site and services.'),
@@ -133,7 +133,7 @@ def write(route,main):
         js+=['player']
     if route in ('','faqs','therapists','locations'):
         css+=['depth']
-    version='studio8'
+    version='studio9'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">
@@ -181,11 +181,12 @@ def questions(faq):
         </div>""")
     return '<div class="accordion questions"><div class="list">'+''.join(rows)+'</div></div>'
 def close_section():
-    return f"""<section class="closer">
-    <div class="last-frame" aria-hidden="true"><img src="img/work.webp" width="825" height="1467" alt="" loading="lazy" decoding="async"></div>
+    return f"""<section class="closer dark">
+    <div class="last-frame" aria-hidden="true"><img src="img/studio-wide.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
-    <h2>Book your first visit</h2><div><p>90 minutes for a movement assessment, hands-on treatment and exercises to take home.</p>
-    <div class="actions">{intro('Book my intro session · $150','light')}</div></div>
+     <h2>Get back to <span>moving.</span></h2>
+     <p>Start with a 90-minute session in Elk Grove or Sacramento.</p>
+     <div class="actions">{intro('Book my first visit · $150','light')}</div>
     </div></section>"""
 
 def interview(num,name,length):
@@ -199,14 +200,14 @@ quotes=''.join(f"""<figure class="quote" {'hidden' if i else ''}>
   <figcaption>{escape(name)} <span>Google review</span></figcaption></figure>""" for i,(name,q) in enumerate(REVIEWS))
 
 steps=[
- ('assessment','Movement assessment','We’ll ask what you want to get back to, then watch you move. Show us the squat, stride or turn of the head that’s giving you trouble.','Oscar reviewing a movement assessment with a client'),
- ('hands','Hands-on treatment','Your therapist uses what you found together to choose where to work. You set the pace and tell us how the pressure feels.','A therapist applying pressure during a session'),
- ('exercise','Corrective exercise','Try the movement again. We’ll practice exercises you can work into a training session or a break at your desk.','A client practicing a supported exercise in the studio')]
-panels=''.join(f"""<article class="step" data-step="{i}">
- <img loading="lazy" src="img/{source}.webp" alt="{alt}">
- <h3><button type="button" aria-controls="phase-{i}"><span class="num">0{i+1}</span>{title}</button></h3>
- <p id="phase-{i}">{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
-pictures=''.join(f'<img loading="lazy" src="img/{source}.webp" alt="{alt}" data-picture="{i}" class="{"current" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">' for i,(source,_,_,alt) in enumerate(steps))
+ ('assess','Assess','Show us what’s bothering you, like turning your head at your desk or squatting at the gym. We’ll look at how you move.','Oscar listening to a client at the start of a visit'),
+ ('treat','Treat','We use what we saw to guide the hands-on work. You tell us how the pressure feels and we adjust as we go.','An AIMS therapist applying pressure with both hands'),
+ ('move','Move','Try that movement again. We’ll practice exercises you can take back to your desk, your next workout or home.','A client practicing a single-leg exercise in the studio')]
+panels=''.join(f"""<article class="moment" data-step="{i}">
+ <div class="take"><img loading="lazy" src="img/{source}-start.jpg" alt="{alt}">
+ <video muted playsinline preload="none" data-loop="videos/{source}.mp4" aria-hidden="true"></video></div>
+ <h3><span aria-hidden="true">0{i+1}</span>{title}</h3>
+ <p>{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
 write('',f"""
 <section class="opening" aria-labelledby="studio-title">
  <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4?v=996ada6" aria-label="Sports massage and mobility work at AIMS"></video>
@@ -225,15 +226,12 @@ write('',f"""
  <h2 id="stories-title">Client stories</h2>
  <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
 </div></section>
-<section class="dark process woven" id="process" aria-labelledby="visit-title">
- <div class="walkthrough"><div class="wrap">
-  <figure class="sequence">{pictures}<span class="phase-meter" aria-hidden="true"><i></i><i></i><i></i></span></figure>
-  <div class="first">
-   <h2 id="visit-title">Your first <span>90 minutes</span></h2>
-   <div class="steps">{panels}</div>
-   <div class="actions">{intro('Book your first visit · $150','mint')}</div>
-  </div>
- </div></div>
+<section class="process dark space" id="process" aria-labelledby="visit-title">
+ <div class="wrap first">
+  <h2 id="visit-title">Your first <span>90 minutes</span></h2>
+  <div class="moments">{panels}</div>
+  <div class="actions">{intro('Book your first visit · $150','mint')}</div>
+ </div>
 </section>
 {treatment_guide(icon)}
 <section class="stone voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
@@ -265,35 +263,34 @@ write('',f"""
   </div>
   <a class="link" href="#treatments">Explore treatments</a>
  </div>
- <div class="treatment-pair"><div class="photo-team"><img loading="lazy" src="img/calf.webp" alt="An AIMS therapist working on a client’s calf in the Elk Grove studio">
+ <div class="treatment-pair"><div class="photo-team"><img loading="lazy" src="img/neck-support.webp" alt="A therapist supporting a client’s neck in the Elk Grove studio">
  {button('Meet the therapists','therapists/','light')}</div>
- <img class="detail-shot" src="img/hand.webp" width="825" height="1467" alt="" loading="lazy" decoding="async">
+ <img class="detail-shot" src="img/tool-glide.webp" alt="" loading="lazy" decoding="async">
  </div>
 </section>
-<section id="pricing" class="space" aria-labelledby="rates-title"><div class="wrap">
- <div class="section-head"><h2 id="rates-title">Session pricing</h2><p>Pay per visit. No memberships.</p></div>
- <div class="rate-sheet">
-  <article class="rate new-rate dark woven">
-   <img class="rate-emblem" width="68" height="68" alt="" loading="lazy" src="img/logo-white.png">
-   <h3>First visit</h3>
-   <p>Start with an assessment, hands-on treatment and exercises to take home.</p>
-   <div class="rate-amount"><strong>$150</strong><span>90 minutes</span></div>
-   <div class="rule"></div>
-   <div class="booking-line">{intro('Book my intro session','light')}</div>
-  </article>
-  <article class="rate return-rate">
-   <h3>Return visit</h3>
-   <p>Pick up where you left off. We’ll check what’s changed since your last visit.</p>
+<section id="pricing" aria-labelledby="rates-title">
+ <article class="rate new-rate dark">
+  <div class="price-scene"><img src="img/listen.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+   <h2 id="rates-title">Session pricing</h2>
+   <h3>90-minute intro session</h3>
+   <div class="rate-amount"><strong>$150</strong></div>
+   <p>Your first visit includes a movement assessment, hands-on treatment and exercises to take home.</p>
+   {intro('Book my intro session','light')}
+  </div>
+ </article>
+ <div class="followup">
+  <article class="wrap rate return-rate">
+   <h3>Return visits</h3>
    <dl class="return-prices">
     <div><dt>60 minutes</dt><dd>$125</dd></div>
     <div><dt>90 minutes</dt><dd>$175</dd></div>
    </dl>
-   <div class="rule"></div>
-   <div class="booking-line">{button("Book return visit",BOOK)}</div>
+   {button("Book return visit",BOOK)}
   </article>
+  <div class="wrap payment"><p>Pay per visit. We don’t bill insurance. HSA and FSA cards may be accepted.</p></div>
  </div>
- <div class="payment"><p>We don’t bill insurance. HSA and FSA cards may be accepted.</p></div>
-</div></section>
+</section>
 <section class="dark woven space" id="faq"><div class="wrap split"><div class="faq-heading"><h2>Common questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
 {close_section()}""")
 render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)

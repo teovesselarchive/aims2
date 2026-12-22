@@ -4,17 +4,18 @@ from urllib.parse import quote_plus
 
 def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
     people = [
-        ('rodrigo', 'Rodrigo', 'Recovery specialist',
-         'As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.',
-         movie(1216811317,'Meet Rodrigo','Rodrigo at work','rodrigo')),
         ('oscar', 'Oscar Olguin', 'Owner &amp; sports manual therapist',
          'Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.',
          '<img src="img/oscar-session.webp" width="800" height="900" fetchpriority="high" alt="Oscar Olguin working with a client in Elk Grove">'),
+        ('rodrigo', 'Rodrigo', 'Recovery specialist',
+         'As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.',
+         movie(1216811317,'Meet Rodrigo','Rodrigo at work','rodrigo')),
         ('cj', 'CJ', 'Board Certified Athletic Trainer',
          'CJ studied Health Science at Baylor University and earned her master’s in Athletic Training at the University of Texas at Arlington. She works with athletes of all ages and abilities, with a particular interest in corrective exercise.',
          movie(1216811318,'Meet CJ','CJ at the studio','cj'))
     ]
 
+    profile_links = ''.join(f'<a href="therapists/#{slug}">{name.split()[0]}</a>' for slug,name,*_ in people)
     profiles = ''.join(f"""
     <article class="profile" id="{slug}" aria-labelledby="name-{slug}">
       <div class="portrait">{pic}</div>
@@ -31,11 +32,7 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
 <section class="directory" aria-labelledby="team-title">
   <div class="directory-head dark woven"><div class="wrap">
     <h1 id="team-title">Meet your therapists</h1>
-    <nav aria-label="Jump to a therapist">
-      <a href="therapists/#rodrigo">Rodrigo</a>
-      <a href="therapists/#oscar">Oscar</a>
-      <a href="therapists/#cj">CJ</a>
-    </nav>
+    <nav aria-label="Jump to a therapist">{profile_links}</nav>
   </div></div>
   <div class="team-list wrap">{profiles}</div>
 </section>""")

@@ -53,25 +53,25 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
       </div>
       <noscript>
         <style>.visit-guide .vr-options,.visit-guide .vr-head {{display:none}}</style>
-        <p>Start with a 90-minute Intro Session for $150. Book Rodrigo in Elk Grove or Oscar in Elk Grove or Sacramento online. For CJ, call Elk Grove at {tel(elk_phone)}.</p>
+        <p>Start with a 90-minute Intro Session for $150. You can book online with Oscar in Elk Grove or Sacramento, or with Rodrigo in Elk Grove. For CJ, call Elk Grove at {tel(elk_phone)}.</p>
         <div class="vr-actions">{button('See available times',BOOK)}</div>
       </noscript>
     </div>
 
     <div data-visit-panel="intro" data-title="Intro session" data-step="2" hidden>
       <p class="vr-lead"><strong>90 minutes · $150</strong> for a movement assessment, hands-on treatment and exercises to take home.</p>
-      <p class="vr-note">All three therapists train in the same assessment-first approach. Most clients choose based on availability.</p>
+      <p class="vr-note">Our therapists share the same approach to treatment. Most clients simply choose the appointment time that works best for them.</p>
       <div class="vr-team">
+        <article>
+          <div><h2>Oscar Olguin</h2><p>{studios}</p></div>
+        </article>
         <article>
           <div><h2>Rodrigo</h2><p>Elk Grove</p></div>
           {team_video('Rodrigo',1216811317)}
         </article>
-        <article>
-          <div><h2>Oscar Olguin</h2><p>{studios}</p></div>
-        </article>
         <div class="vr-online">
-          <p>Choose the Intro Session on the booking form. If Oscar is booked, check Rodrigo’s times in Elk Grove.</p>
-          {button('Book online with Rodrigo or Oscar',BOOK)}
+          <p>Select “Intro Session” on the booking form.</p>
+          {button('Book online with Oscar or Rodrigo',BOOK)}
         </div>
         <article class="vr-cj">
           <div>
@@ -87,8 +87,8 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
   </div>
   <figure class="vr-photo">
     <div>
-      <img data-visit-photo="start" class="active" src="img/assessment.webp" width="920" height="988" alt="Oscar reviewing a movement assessment with a client">
-      <img data-visit-photo="intro" src="img/rodrigo.webp" width="800" height="900" alt="Rodrigo at AIMS Sports Recovery in Elk Grove" aria-hidden="true">
+      <img data-visit-photo="start" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals at the start of a visit">
+      <img data-visit-photo="intro" src="img/neck-close.webp" width="1600" height="926" alt="Hands-on neck work during an AIMS session" aria-hidden="true">
     </div>
     <figcaption>
       <a href="locations/">{icon('pin')} {studios}</a>

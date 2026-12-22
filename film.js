@@ -92,97 +92,70 @@
     },{threshold:[0,.45]}).observe(carousel);
   }else{inFrame=true;scheduleReview()}
 
-  // Adapted from Good Fella's process sequence. The photos, copy and
-  // indicator use one index and the same boundaries in both directions.
-  const process=one('#process'), walk=one('.walkthrough');
-  const panels=all('[data-step]'), pictures=all('[data-picture]'), bars=all('.phase-meter i');
-  const wide=matchMedia('(min-width:901px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
-  const stageControls=panels.map(row=>one('button',row));
-  const labels=stageControls.map(control=>{
-    const label=document.createElement('span');
-    label.className='phase-label';
-    label.innerHTML=control.innerHTML;
-    return label;
-  });
-  let activeStep=-1, frame=0, inView=false, seeking=null, settle;
-  const stops=[0,1/6,.64,1];
-  function showStep(index){
-    if(activeStep===index)return;
-    activeStep=index;
-    panels.forEach((row,i)=>{
-      const selected=i===index;
-      row.classList.toggle('active',selected);
-      const heading=stageControls[i];
-      if(wide.matches) heading.setAttribute('aria-expanded',String(selected));
-      else heading.removeAttribute('aria-expanded');
-      one('p',row).setAttribute('aria-hidden',String(wide.matches&&!selected));
-      pictures[i].setAttribute('aria-hidden',String(!selected));
-      pictures[i].classList.toggle('current',selected);
-      bars[i].classList.toggle('passed',i<=index);
-    });
-  }
-  function position(){
-    frame=0;
-    if(!wide.matches)return;
-    const rect=process.getBoundingClientRect();
-    const distance=Math.max(1,rect.height-walk.offsetHeight);
-    const amount=Math.min(1,Math.max(0,-rect.top/distance));
-    if(seeking!==null){
-      if(Math.abs(amount-seeking)>2/distance)return;
-      seeking=null;
+  // First visit. The whole story is readable from the first paint.
+  // Only run one shot at a time and leave each poster in place on slow connections.
+  const takes=all('.take video'), inView=new Set();
+  let current=null;
+  function playVisible(index=0) {
+    const stop=motionPaused() || document.hidden || navigator.connection?.saveData;
+    if(!stop && current && inView.has(current))return;
+    let active=null;
+    if(!stop){
+      for(let k=0;k<takes.length;k++){
+        const candidate=takes[(k+index)%takes.length];
+        if(inView.has(candidate) && !candidate.error){active=candidate;break}
+      }
     }
-    // A small buffer absorbs trackpad jitter at each changeover.
-    if(activeStep>=0 && amount>=stops[activeStep]-.016 && amount<=stops[activeStep+1]+.016)return;
-    showStep(amount<stops[1]?0:amount<stops[2]?1:2);
+    if(current && current!==active){
+      current.pause();
+      current.classList.remove('playing');
+    }
+    current=active;
+    if(!active)return;
+    if(!active.hasAttribute('src')) active.src=active.dataset.loop;
+    active.muted=true;
+    active.play().catch(()=>{ if(active===current)active.classList.remove('playing') });
   }
-  function queue(){if(wide.matches&&inView&&!frame)frame=requestAnimationFrame(position)}
-  function cancelSeek(){
-    if(seeking===null)return;
-    clearTimeout(settle);
-    seeking=null;
-    queue();
+  if('IntersectionObserver' in window){
+    const frames=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting,intersectionRatio} of entries){
+        if(isIntersecting)target.closest('.moment').classList.add('arrived');
+        if(intersectionRatio>.3)inView.add(target);
+        else inView.delete(target);
+      }
+      playVisible();
+    },{threshold:[0,.31,.65]});
+    takes.forEach((take,i)=>{
+      frames.observe(take);
+      take.addEventListener('playing',()=>{if(current===take)take.classList.add('playing')});
+      for(const event of ['ended','error'])take.addEventListener(event,()=>{
+        if(current!==take)return;
+        current=null;
+        if(inView.size>1||event==='error')take.classList.remove('playing');
+        playVisible(i+1);
+      });
+    });
+    document.addEventListener('visibilitychange',()=>playVisible());
+    document.addEventListener('aimsmotion',()=>playVisible());
+    motion.addEventListener('change',()=>playVisible());
   }
-  function setMode(){
-    cancelSeek();
-    activeStep=-1;
-    process.classList.toggle('tracking',wide.matches);
-    panels.forEach((p,i)=>one('h3',p).replaceChildren(wide.matches?stageControls[i]:labels[i]));
-    if(wide.matches)position();else showStep(0);
-  }
-  stageControls.forEach((control,i)=>control.addEventListener('click',()=>{
-    if(!wide.matches || i===activeStep)return;
-    const rect=process.getBoundingClientRect();
-    const distance=rect.height-walk.offsetHeight;
-    seeking=(stops[i]+stops[i+1])/2;
-    showStep(i);
-    clearTimeout(settle);
-    settle=setTimeout(cancelSeek,950);
-    // Inside the sticky interval there is no visible displacement. Move
-    // straight to the chosen stage without playing the ones in between.
-    const pinned=rect.top<=0 && rect.top>=-distance;
-    window.scrollTo({top:scrollY+rect.top+seeking*distance,behavior:pinned?'instant':'smooth'});
-    queue();
-  }));
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(([hit])=>{inView=hit.isIntersecting;queue()},{rootMargin:'250px'}).observe(process);
-  }else inView=true;
-  setMode();
-  wide.addEventListener('change',setMode);
-  window.addEventListener('resize',queue);
-  window.addEventListener('scroll',queue,{passive:true});
-  for(const event of ['wheel','touchstart','keydown','pointerdown'])window.addEventListener(event,cancelSeek,{passive:true});
-  window.addEventListener('pageshow',queue);
 
   // Three category buttons, with native disclosures and deep links from any page.
   const guide = one('#treatments'), categories=one('.categories',guide);
   const groups=all('.method-set',guide), tabs=all('button',categories);
-  const stills=all('.guide-photo img',guide);
+  const wide=matchMedia('(min-width:901px)');
+  const pointer=matchMedia('(hover:hover) and (pointer:fine)');
+  function show(row){
+    for(const sibling of all('details',row.parentElement)){
+      if(sibling!==row && sibling.open)sibling.open=false;
+    }
+    row.open=true;
+  }
   function category(index){
     groups.forEach((set,i)=>{
       set.hidden=i!==index;
       tabs[i].setAttribute('aria-pressed',String(i===index));
-      stills[i].classList.toggle('active',i===index);
-      stills[i].setAttribute('aria-hidden',String(i!==index));
+      if(i===index && !one('details[open]',set))show(one('details',set));
     });
     categories.style.setProperty('--shift',index*100+'%');
   }
@@ -190,7 +163,7 @@
     const target=document.getElementById(hash.slice(1));
     if(!target?.matches('.method'))return;
     category(groups.indexOf(target.parentElement));
-    target.open=true;
+    show(target);
     if(!move)return;
     const copy=one('.guide-copy');
     const top=Math.min(copy.getBoundingClientRect().top, target.getBoundingClientRect().top);
@@ -208,10 +181,36 @@
     selected.open=true;
     replace('#'+selected.id);
   }));
+  let hoverTimer;
   all('details',guide).forEach(row=>{
-    one('summary',row).addEventListener('click',()=>{
-      replace(row.open?'#treatments':'#'+row.id);
+    const summary=one('summary',row);
+    summary.addEventListener('pointerenter',e=>{
+      if(wide.matches && pointer.matches && e.pointerType==='mouse'){
+        clearTimeout(hoverTimer);
+        hoverTimer=setTimeout(()=>show(row),95);
+      }
     });
+    summary.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+    summary.addEventListener('focus',()=>{
+      if(wide.matches && summary.matches(':focus-visible'))show(row);
+    });
+    summary.addEventListener('click',e=>{
+      e.preventDefault();
+      clearTimeout(hoverTimer);
+      if(!wide.matches && row.open){
+        row.open=false;
+        replace('#treatments');
+        return;
+      }
+      show(row);
+      replace('#'+row.id);
+      if(!wide.matches && summary.getBoundingClientRect().top<95){
+        row.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    });
+  });
+  wide.addEventListener('change',()=>{
+    if(wide.matches)category(groups.findIndex(g=>!g.hidden));
   });
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#tech-"]');
@@ -244,19 +243,19 @@
       scrollTrigger:{trigger:'.help',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
-    all('.guide-photo').forEach(image=>gsap.fromTo(image,{clipPath:'inset(13% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',scrollTrigger:{trigger:image,start:'top 98%',end:'top 55%',scrub:.3}}));
-    all('.rule').forEach(rule=>ScrollTrigger.create({trigger:rule,start:'top 96%',once:true,onEnter:()=>rule.classList.add('drawn')}));
-    all('.rate').forEach((card,i)=>{
-      gsap.from(card.children,{y:18,opacity:0,duration:.7,stagger:.055,delay:i*.065,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:card,start:'top 93%',once:true}});
-    });
+    // Let the pricing scene widen within natural scroll. The cream sheet
+    // arrives over the photo independently, with both links in normal flow.
+    const price=gsap.timeline({defaults:{ease:'none'},
+      scrollTrigger:{trigger:'.new-rate',start:'top bottom',end:'top 48%',scrub:.18}});
+    price.fromTo('.new-rate',{clipPath:'inset(0% 8% 0% 8% round 24px)'},
+      {clipPath:'inset(0% 0% 0% 0% round 0px)'},0)
+      .fromTo('.price-scene img',{scale:1.09},{scale:1},0);
+    gsap.fromTo('.followup',{y:0},{y:-26,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
     gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
-    // Open the last frame as the visitor reaches the booking link.
-    const finish=gsap.timeline({defaults:{ease:'sine.inOut'},
-      scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center 61%',scrub:true}});
-    finish.fromTo('.last-frame',{clipPath:'polygon(26% 0%, 85% 0%, 78% 100%, 19% 100%)'},
-      {clipPath:'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'},0)
-      .fromTo('.last-frame img',{scale:1.12},{scale:1},0)
-      .fromTo('.closer .wrap',{y:24,opacity:0},{y:0,opacity:1,duration:.25},.17);
+    gsap.fromTo('.last-frame img',{scale:1.1},{scale:1,ease:'none',
+      scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center center',scrub:.25}});
+    gsap.from('.closer .wrap > *',{opacity:.3,y:26,duration:.82,stagger:.095,ease:'power3.out',
+      clearProps:'opacity,transform',scrollTrigger:{trigger:'.closer h2',start:'top 96%',once:true}});
   });
   document.fonts.ready.then(()=>{
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
@@ -289,13 +288,6 @@
       section.dataset.stY=String(ctx.conditions.mobile?Math.round(wide*.3):wide);
     }
     sectionTransition01();
-    // Use one reveal for the entire stage so the photos and panel move together.
-    all('.process').forEach(panel=>{
-      const gutter=ctx.conditions.mobile?3:5.2;
-      gsap.fromTo(panel,{clipPath:'inset(30px '+gutter+'% 0px '+gutter+'% round 24px)'},
-        {clipPath:'inset(0px 0% 0px 0% round 0px)',ease:'none',
-        scrollTrigger:{trigger:panel,start:'top bottom',end:'top 64%',scrub:true}});
-    });
   });
   if('ResizeObserver' in window){
     let scheduled;
