@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-diagonal-transition>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,8 +17,16 @@
 <link rel="icon" href="img/logo-black.png">
 <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=studio1">
-<script defer src="studio.js?v=studio1"></script>
+<link rel="stylesheet" href="styles.css?v=motion1">
+<link rel="stylesheet" href="dock.css?v=motion1">
+<link rel="stylesheet" href="film.css?v=motion1">
+<script defer src="studio.js?v=motion1"></script>
+<script defer src="vendor/gsap.min.js?v=motion1"></script>
+<script defer src="vendor/CustomEase.min.js?v=motion1"></script>
+<script defer src="dock.js?v=motion1"></script>
+<script defer src="vendor/ScrollTrigger.min.js?v=motion1"></script>
+<script defer src="vendor/SplitText.min.js?v=motion1"></script>
+<script defer src="film.js?v=motion1"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -169,71 +177,193 @@
 
 <a class="skip" href="./#content">Skip to content</a>
 <div class="announce"><a href="appointments?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a></div>
-<header class="header"><div class="wrap mast">
-<a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="72" height="72" alt="AIMS Sports Recovery"></a>
-<nav id="navigation" aria-label="Main navigation"><a href="./#process">How it works</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
-<a class="button " href="appointments"><svg class="ic calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a session</a>
-<button class="menu" aria-expanded="false" aria-label="Open menu" aria-controls="navigation"><span></span><span></span></button>
-</div></header>
-<main id="content">
-<section class="hero wrap">
-<div class="hero-copy">
-<h1>Built to<br>move<span>.</span></h1>
-<p>Sports massage and manual therapy in Elk Grove and Sacramento. We start with how you move, from long runs to long days at a desk.</p>
-<div class="actions"><a class="button intro" href="appointments?visit=intro">Book intro · $150</a><a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Free 10-minute call</span></a></div>
+<h1 class="headline" aria-label="AIMS Sports Recovery"><span class="lead"><span class="pulse">Aims</span><i class="stripes" aria-hidden="true"></i><span class="pulse">Sports</span></span> <span><span class="pulse">Recovery</span></span></h1><div class="cover-info">
+      <div class="places"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
+      <div>Sports massage &amp; manual therapy</div>
+      <a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Free 10-minute call</span></a></div>
+<header class="mast">
+ <div class="liquid">
+  <div class="identity"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="72" height="72" alt="AIMS Sports Recovery"></a><a href="./">AIMS Sports Recovery</a></div>
+  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
+  <a data-button-06 class="" href="appointments?visit=intro">
+  <span class="surface" data-surface aria-hidden="true"></span>
+  <span class="label">Book intro · $150</span>
+  <span class="arrow" data-arrow aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" focusable="false">
+      <path d="M3 13 13 3M3 3h10v10"></path>
+    </svg>
+  </span>
+</a>
+
+ </div>
+</header>
+<div class="navigation-03" data-navigation-03 data-open="false">
+  <button
+    class="backdrop"
+    type="button"
+    data-nav-backdrop
+    aria-label="Close menu"
+    tabindex="-1"
+  ></button>
+
+  <nav class="dock" aria-label="Primary navigation">
+    <div
+      class="menu-shell"
+      id="navigation-03-panel"
+      data-nav-panel
+      aria-hidden="true"
+      inert
+    >
+      <div class="surface" data-nav-surface>
+        <div class="menu-content" data-nav-content>
+          <ul class="pages"><li><a href="appointments" data-nav-page-word><span class="word">Book a session</span></a></li><li><a href="./#process" data-nav-page-word><span class="word">Our process</span></a></li><li><a href="./#pricing" data-nav-page-word><span class="word">Pricing</span></a></li><li><a href="therapists" data-nav-page-word><span class="word">Therapists</span></a></li><li><a href="locations" data-nav-page-word><span class="word">Locations</span></a></li><li><a href="faqs" data-nav-page-word><span class="word">FAQs</span></a></li></ul>
+
+          <span class="divider" data-nav-divider aria-hidden="true"></span>
+
+          <ul class="socials"><li><a href="https://calendly.com/oscar-olguin97/10min" data-nav-social-word><span class="word">Free 10-minute call</span></a></li><li><a href="https://www.instagram.com/osc.olguin_5/" data-nav-social-word><span class="word">Instagram</span></a></li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <a class="logo" href="./" aria-label="AIMS home"><img src="img/logo-white.png" alt="" width="40" height="40"></a>
+      <a class="dock-book" href="appointments">Book a session <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+
+      <button
+        class="toggle"
+        type="button"
+        data-nav-toggle
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navigation-03-panel"
+      >
+        <span class="label-clip" aria-hidden="true">
+          <span class="label-track">
+            <span>Menu</span>
+            <span>Close</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </nav>
 </div>
-<figure class="reel">
-<video id="treatment" autoplay loop muted playsinline poster="img/poster.webp" preload="metadata" aria-label="Therapist guiding a stretch and performing hands-on bodywork at AIMS" src="videos/session.mp4"></video>
-<button class="film-toggle" aria-label="Pause video" aria-controls="treatment"><svg class="ic pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.2"/></svg><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg></button>
-</figure></section>
-<div class="rail dark"><div class="wrap">
-    <div><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><div><h3><a href="locations#elk-grove">Elk Grove</a></h3><a href="tel:+19162450495">(916) 245-0495</a></div></div>
-    <div><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><div><h3><a href="locations#sacramento">Sacramento</a></h3><a href="tel:+19169701327">(916) 970-1327</a></div></div>
-    <div><svg class="ic clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></svg><div><h3>Studio hours</h3><p>Mon to Fri, 9am to 6pm</p></div></div>
-    </div></div>
-<section id="process" class="wrap space process">
-<div class="process-copy"><h2>Inside your<br>first session<span>.</span></h2>
-<div class="steps"><details name="process-steps" data-stage="assessment" open><summary><span class="step">01</span>Movement assessment<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>We ask what brings you in, then watch you move. That could mean turning your neck, reaching overhead or doing a squat.</p><img src="img/assessment.webp" loading="lazy" alt="A therapist reviewing movement with a client"></details><details name="process-steps" data-stage="hands" ><summary><span class="step">02</span>Custom bodywork<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Your therapist uses what they learned to choose where to work and how much pressure to use. You can ask for adjustments at any time.</p><img src="img/hands.webp" loading="lazy" alt="Hands-on massage during an AIMS session"></details><details name="process-steps" data-stage="exercise" ><summary><span class="step">03</span>Corrective exercise<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>We practice a few movements together and show you how to fit them into your training or workday.</p><img src="img/exercise.webp" loading="lazy" alt="A client practicing a supported exercise in the studio"></details></div>
-</div><figure class="process-frame"><img loading="lazy" src="img/assessment.webp" alt="A therapist reviewing movement with a client"></figure>
+
+<main id="content">
+<section data-expand-scroll aria-label="Sports massage and manual therapy at AIMS">
+  <div class="stage">
+    <div class="row">
+      <div class="side">
+        <div class="photo" data-rise>
+          <img src="img/studio-treatment.jpg" alt="Hands-on treatment in the studio" width="724" height="1086" decoding="async">
+        </div>
+      </div>
+      <div class="center" data-center>
+        <video data-picture id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4" aria-label="AIMS therapist guiding a stretch and performing sports massage"></video>
+        <div class="shade" data-shade></div>
+      </div>
+      <div class="side">
+        <div class="photo" data-rise>
+          <img src="img/exercise.webp" alt="Client checking her range of motion" decoding="async">
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <h2 data-text>What feels tight after a long run?</h2>
+      <p data-text>How about after a day at your desk?</p>
+    </div>
+    <button class="film-toggle paused" aria-controls="treatment" aria-label="Play video"><svg class="ic pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.2"/></svg><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
 </section>
-<section class="stories dark space" id="stories"><div class="wrap">
-<h2>Hear from our clients<span>.</span></h2><div class="story-pair">
-<a class="movie " data-film="1202697843" href="https://vimeo.com/1202697843" aria-label="Watch the first client story"><img loading="lazy" src="img/1202697843.jpg" width="640" height="360" alt="Client talking with an AIMS therapist"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Watch the first client story</span></span></a>
-<a class="movie mono" data-film="1213406676" href="https://vimeo.com/1213406676" aria-label="Watch the second client story"><img loading="lazy" src="img/1213406676.jpg" width="640" height="360" alt="Client sharing her experience with AIMS"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Watch the second client story</span></span></a>
-</div></div></section>
+
+<section id="process" class="dark process">
+ <div class="wrap">
+  <div class="process-head"><h2>Your first<br>90 minutes</h2>
+   <div><p>We start with an assessment. What we see shapes the rest of your session.</p><a data-button-06 class="light" href="appointments?visit=intro">
+  <span class="surface" data-surface aria-hidden="true"></span>
+  <span class="label">Book intro · $150</span>
+  <span class="arrow" data-arrow aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" focusable="false">
+      <path d="M3 13 13 3M3 3h10v10"></path>
+    </svg>
+  </span>
+</a>
+</div>
+  </div>
+  <div class="session" role="region" aria-label="Inside an intro session">
+   <div class="sequence">
+<article class="step" id="step-1">
+  <figure><img src="img/assessment.webp" alt="Oscar and a client reviewing her movement assessment" loading="lazy"></figure>
+  <div class="step-copy"><span class="counter">01 <i></i> 03</span><h3>Movement assessment</h3><p>Show us the movement that bothers you, whether it’s a deep squat or turning your head to check a blind spot. We’ll look at how you move and decide where to start.</p></div>
+</article>
+<article class="step" id="step-2">
+  <figure><img src="img/hands.webp" alt="A therapist using both hands to apply pressure" loading="lazy"></figure>
+  <div class="step-copy"><span class="counter">02 <i></i> 03</span><h3>Custom bodywork</h3><p>Your therapist works on the areas you identified together. Tell us how the pressure feels so we can adjust as we go.</p></div>
+</article>
+<article class="step" id="step-3">
+  <figure><img src="img/exercise.webp" alt="A client practicing a supported exercise in the studio" loading="lazy"></figure>
+  <div class="step-copy"><span class="counter">03 <i></i> 03</span><h3>Corrective exercise</h3><p>Try the movement again. We’ll practice a few exercises with you and talk through when to use them during your workday or training.</p></div>
+</article></div>
+   <div class="step-controls" hidden><button aria-label="Previous step"><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button><button aria-label="Next step"><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+   <div class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<section id="pricing" class="wrap space">
+ <div class="section-head"><h2>Session pricing</h2><p>Pay per visit. No memberships.</p></div>
+ <div class="prices">
+ <a class="price" href="appointments?visit=intro">
+    <span>New clients</span><h3>Intro session</h3><span>90 min</span><strong>$150</strong><svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+ <a class="price" href="appointments?visit=returning">
+    <span>Returning clients</span><h3>Sports massage</h3><span>60 min</span><strong>$125</strong><svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+ <a class="price" href="appointments?visit=returning">
+    <span>Returning clients</span><h3>Sports massage</h3><span>90 min</span><strong>$175</strong><svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+ </div>
+ <div class="payment"><p>We don’t bill insurance. HSA and FSA cards may be accepted.</p><a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Questions? Book a free call</span></a></div>
+</section>
+<section class="help stone" data-st-01="parallax" data-st-y="180" data-st-opacity="0.18" data-st-overlay="#0E3623">
+ <div class="photo-team"><img loading="lazy" src="img/calf.webp" alt="AIMS therapist working on a client’s lower leg in the Elk Grove studio"><a class="button-05" href="therapists"><span class="glass" aria-hidden="true"></span><span class="content"><span class="copy">Meet the therapists</span></span></a></div>
+ <div class="help-copy">
+ <h2>Who we help</h2>
+ <p>For runners, lifters and court or field athletes, we look at the movements you repeat in training. For desk workers, we look at what happens after hours at a screen.</p>
+ <p>On your feet all day in healthcare, retail or the trades? Tell us what feels different by the end of a shift.</p>
+ <p>After an injury or surgery, we’ll talk through your care team’s guidance before you book.</p>
+ <h3>Common concerns</h3>
+ <ul><li>Neck and shoulder tension</li><li>Low back pain</li><li>Hip tightness</li><li>Runner’s knee</li><li>Shin splints</li><li>Plantar fasciitis</li><li>Post-workout soreness</li><li>Limited range of motion</li></ul>
+ </div>
+</section>
+<section class="stories space" id="stories">
+ <div class="wrap"><div class="section-head"><h2>Client stories</h2><i class="stripes" aria-hidden="true"></i></div>
+ <div class="story-pair">
+ <a class="movie " data-film="1202697843" href="https://vimeo.com/1202697843" aria-label="Watch story 01"><img loading="lazy" src="img/1202697843.jpg" width="640" height="360" alt="A client talking with her AIMS therapist"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Watch story 01</span></span></a>
+ <a class="movie mono" data-film="1213406676" href="https://vimeo.com/1213406676" aria-label="Watch story 02"><img loading="lazy" src="img/1213406676.jpg" width="640" height="360" alt="A client sharing her experience with AIMS"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Watch story 02</span></span></a>
+ </div></div>
+</section>
 <section class="reviews wrap" aria-labelledby="reviews-title">
-<div class="reviews-head"><h2 id="reviews-title">Google reviews<span>.</span></h2><div class="review-fallback">
-<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Elk+Grove+CA">Elk Grove reviews</a>
-<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Sacramento+CA">Sacramento reviews</a></div></div>
-<div class="elfsight-app-7a53d1b5-dc8c-4929-8df3-22d00d682f90" data-elfsight-app-lazy></div>
+ <div class="section-head"><h2 id="reviews-title">Google reviews</h2><div class="review-fallback">
+ <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Elk+Grove+CA">Elk Grove reviews</a>
+ <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Sacramento+CA">Sacramento reviews</a></div></div>
+ <div class="elfsight-app-7a53d1b5-dc8c-4929-8df3-22d00d682f90" data-elfsight-app-lazy></div>
 </section>
-<section id="pricing" class="stone space"><div class="wrap split">
-<div><h2>Session <br>pricing<span>.</span></h2><p>Pay per visit. No memberships.<br>We don’t bill insurance. HSA and FSA cards may be accepted.</p></div>
-<div class="rates">
-<div class="new-rate dark"><div><h3>Intro session</h3><strong>$150</strong></div><p>90 minutes for new clients. Your assessment, hands-on treatment and exercises are included.</p>
-<a class="button light" href="appointments?visit=intro">Book intro session</a></div>
-<div class="rate"><h3>Returning clients</h3>
-<a href="appointments?visit=returning"><span>60 minutes</span><strong>$125</strong><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-<a href="appointments?visit=returning"><span>90 minutes</span><strong>$175</strong><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
-</div></div></section>
-<section class="wrap space help">
-<div class="help-pic"><img loading="lazy" src="img/calf.webp" alt="AIMS therapist working on a client's lower leg in the Elk Grove studio"></div>
-<div><h2>Who we help<span>.</span></h2>
-<p>Runners, lifters, court and field athletes come in between training days. Desk workers, tradespeople, nurses and retail staff come in after hours at a screen or on their feet.</p>
-<p>Recovering from an injury or surgery? Talk with us first about where you are in recovery and what your care team recommends.</p>
-<details class="conditions" open><summary>Common concerns <svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-<ul><li>Neck and shoulder tension</li><li>Low back pain</li><li>Hip tightness</li><li>Runner’s knee</li><li>Shin splints</li><li>Plantar fasciitis</li><li>Post-workout soreness</li><li>Limited range of motion</li></ul></details>
-<a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Talk it through for free</span></a></div></section>
-<section class="dark space"><div class="wrap split"><div><h2>Common <br>questions<span>.</span></h2><a class="link" href="faqs">View all FAQs</a></div><div class="questions"><details><summary>What happens at my first visit?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Book the 90-minute Intro Session for $150. We’ll ask what’s bothering you and watch how you move. Your therapist will use that assessment to guide hands-on treatment and show you exercises suited to your goals.</p></details><details><summary>Do I need to be an athlete?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>No. We see people with stiff shoulders after a day at a desk, sore feet after a long shift, and tight hips after a run. Tell us which movements are giving you trouble.</p></details><details><summary>Do you take insurance or HSA and FSA cards?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>You pay AIMS directly. We don’t bill insurance. We may be able to accept your HSA or FSA card. Check with your plan about coverage before your visit.</p></details><details><summary>How should I prepare?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Wear comfortable clothes you can move in. Drink water beforehand and, if possible, leave some time between a hard workout and your appointment.</p></details><details><summary>How much are follow-up sessions?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Returning clients can book 60 minutes for $125 or 90 minutes for $175. You pay per visit. There’s no membership.</p></details></div></div></section>
-<section class="closer wrap"><h2>Book your<br>intro session<span>.</span></h2>
-    <div><p>Your first 90 minutes include a movement assessment and hands-on treatment for $150.</p>
-    <div class="actions"><a class="button " href="appointments?visit=intro">Book my first visit</a><a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Free 10-minute call</span></a></div></div></section></main>
+<section class="dark space"><div class="wrap split"><div><h2>Common<br>questions</h2><a class="link" href="faqs">View all FAQs <svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a></div><div class="questions"><details><summary>What happens at my first visit?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Book the 90-minute Intro Session for $150. We’ll ask what’s bothering you and watch how you move. Your therapist will use that assessment to guide hands-on treatment and show you exercises suited to your goals.</p></details><details><summary>Do I need to be an athlete?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>No. We see people with stiff shoulders after a day at a desk, sore feet after a long shift, and tight hips after a run. Tell us which movements are giving you trouble.</p></details><details><summary>Do you take insurance or HSA and FSA cards?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>You pay AIMS directly. We don’t bill insurance. We may be able to accept your HSA or FSA card. Check with your plan about coverage before your visit.</p></details><details><summary>How should I prepare?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Wear comfortable clothes you can move in. Drink water beforehand and, if possible, leave some time between a hard workout and your appointment.</p></details><details><summary>How much are follow-up sessions?<svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Returning clients can book 60 minutes for $125 or 90 minutes for $175. You pay per visit. There’s no membership.</p></details></div></div></section>
+<section class="closer"><div class="wrap">
+    <h2>Book your<br>first visit</h2><div><p>A movement assessment, hands-on treatment and exercises to take home.</p>
+    <div class="actions"><a data-button-06 class="" href="appointments?visit=intro">
+  <span class="surface" data-surface aria-hidden="true"></span>
+  <span class="label">90 min · $150</span>
+  <span class="arrow" data-arrow aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" focusable="false">
+      <path d="M3 13 13 3M3 3h10v10"></path>
+    </svg>
+  </span>
+</a>
+<a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Free 10-minute call</span></a></div></div>
+    </div></section></main>
 
 <footer class="dark"><div class="wrap">
 <div class="footer-grid"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-white.png" width="72" height="72" alt="AIMS Sports Recovery"></a><div><h3>Explore</h3><a href="appointments">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
-<div><h3><a href="locations#elk-grove">Elk Grove</a></h3><p>10471 Grant Line Rd, Unit 170<br>Elk Grove, CA 95624<br><a href="tel:+19162450495">(916) 245-0495</a></p></div><div><h3><a href="locations#sacramento">Sacramento</a></h3><p>1210 G St<br>Sacramento, CA 95811<br><a href="tel:+19169701327">(916) 970-1327</a></p></div>
+<div><h3><a href="locations/#elk-grove">Elk Grove</a></h3><p>10471 Grant Line Rd, Unit 170<br>Elk Grove, CA 95624<br><a href="tel:+19162450495">(916) 245-0495</a></p></div><div><h3><a href="locations/#sacramento">Sacramento</a></h3><p>1210 G St<br>Sacramento, CA 95811<br><a href="tel:+19169701327">(916) 970-1327</a></p></div>
 <div><h3>Get in touch</h3><a href="mailto:aims.sportsrecovery@outlook.com">aims.sportsrecovery@outlook.com</a><a href="https://calendly.com/oscar-olguin97/10min">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
-</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
+</div><div class="endmark" aria-hidden="true">AIMS<i class="stripes"></i>SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>
 <dialog id="player" aria-label="AIMS video"><div class="watch"><a href="https://vimeo.com" target="_blank" rel="noopener">Watch on Vimeo</a><button aria-label="Close video"><svg class="ic close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="screen"></div></dialog>
 </body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-diagonal-transition>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,8 +17,13 @@
 <link rel="icon" href="img/logo-black.png">
 <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=studio1">
-<script defer src="studio.js?v=studio1"></script>
+<link rel="stylesheet" href="styles.css?v=motion1">
+<link rel="stylesheet" href="dock.css?v=motion1">
+<link rel="stylesheet" href="inside.css?v=motion1">
+<script defer src="studio.js?v=motion1"></script>
+<script defer src="vendor/gsap.min.js?v=motion1"></script>
+<script defer src="vendor/CustomEase.min.js?v=motion1"></script>
+<script defer src="dock.js?v=motion1"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -169,23 +174,119 @@
 
 <a class="skip" href="therapists/#content">Skip to content</a>
 <div class="announce"><a href="appointments?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a></div>
-<header class="header"><div class="wrap mast">
-<a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="72" height="72" alt="AIMS Sports Recovery"></a>
-<nav id="navigation" aria-label="Main navigation"><a href="./#process">How it works</a><a href="./#pricing">Pricing</a><a href="therapists" aria-current="page">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
-<a class="button " href="appointments"><svg class="ic calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a session</a>
-<button class="menu" aria-expanded="false" aria-label="Open menu" aria-controls="navigation"><span></span><span></span></button>
-</div></header>
-<main id="content"><section class="wrap subpage"><h1>Meet the team<span>.</span></h1><article class="profile"><div class="portrait"><img src="img/oscar.webp" alt="Oscar Olguin"></div><div><h2>Oscar Olguin</h2><strong>Owner &amp; sports manual therapist</strong><p>Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.</p><a class="button " href="appointments">Book a session</a></div></article><article class="profile"><div class="portrait"><a class="movie mono" data-film="1216811318" href="https://vimeo.com/1216811318" aria-label="Meet CJ"><img loading="lazy" src="img/1216811318.jpg" width="640" height="360" alt="CJ coaching an exercise"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Meet CJ</span></span></a></div><div><h2>CJ</h2><strong>Board Certified Athletic Trainer</strong><p>CJ studied Health Science at Baylor University and earned her master’s in Athletic Training at the University of Texas at Arlington. She works with athletes of all ages and abilities, with a particular interest in corrective exercise.</p><a class="button " href="appointments">Book a session</a></div></article><article class="profile"><div class="portrait"><a class="movie mono" data-film="1216811317" href="https://vimeo.com/1216811317" aria-label="Meet Rodrigo"><img loading="lazy" src="img/1216811317.jpg" width="640" height="360" alt="Rodrigo at work"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Meet Rodrigo</span></span></a></div><div><h2>Rodrigo</h2><strong>Recovery specialist</strong><p>As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.</p><a class="button " href="appointments">Book a session</a></div></article></section><div class="rail dark"><div class="wrap">
-    <div><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><div><h3><a href="locations#elk-grove">Elk Grove</a></h3><a href="tel:+19162450495">(916) 245-0495</a></div></div>
-    <div><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><div><h3><a href="locations#sacramento">Sacramento</a></h3><a href="tel:+19169701327">(916) 970-1327</a></div></div>
-    <div><svg class="ic clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></svg><div><h3>Studio hours</h3><p>Mon to Fri, 9am to 6pm</p></div></div>
-    </div></div></main>
+
+<header class="mast">
+ <div class="liquid">
+  <div class="identity"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="72" height="72" alt="AIMS Sports Recovery"></a><a href="./">AIMS Sports Recovery</a></div>
+  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
+  <a data-button-06 class="" href="appointments?visit=intro">
+  <span class="surface" data-surface aria-hidden="true"></span>
+  <span class="label">Book intro · $150</span>
+  <span class="arrow" data-arrow aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" focusable="false">
+      <path d="M3 13 13 3M3 3h10v10"></path>
+    </svg>
+  </span>
+</a>
+
+ </div>
+</header>
+<div class="navigation-03" data-navigation-03 data-open="false">
+  <button
+    class="backdrop"
+    type="button"
+    data-nav-backdrop
+    aria-label="Close menu"
+    tabindex="-1"
+  ></button>
+
+  <nav class="dock" aria-label="Primary navigation">
+    <div
+      class="menu-shell"
+      id="navigation-03-panel"
+      data-nav-panel
+      aria-hidden="true"
+      inert
+    >
+      <div class="surface" data-nav-surface>
+        <div class="menu-content" data-nav-content>
+          <ul class="pages"><li><a href="appointments" data-nav-page-word><span class="word">Book a session</span></a></li><li><a href="./#process" data-nav-page-word><span class="word">Our process</span></a></li><li><a href="./#pricing" data-nav-page-word><span class="word">Pricing</span></a></li><li><a href="therapists" data-nav-page-word aria-current="page"><span class="word">Therapists</span></a></li><li><a href="locations" data-nav-page-word><span class="word">Locations</span></a></li><li><a href="faqs" data-nav-page-word><span class="word">FAQs</span></a></li></ul>
+
+          <span class="divider" data-nav-divider aria-hidden="true"></span>
+
+          <ul class="socials"><li><a href="https://calendly.com/oscar-olguin97/10min" data-nav-social-word><span class="word">Free 10-minute call</span></a></li><li><a href="https://www.instagram.com/osc.olguin_5/" data-nav-social-word><span class="word">Instagram</span></a></li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <a class="logo" href="./" aria-label="AIMS home"><img src="img/logo-white.png" alt="" width="40" height="40"></a>
+      <a class="dock-book" href="appointments">Book a session <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+
+      <button
+        class="toggle"
+        type="button"
+        data-nav-toggle
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navigation-03-panel"
+      >
+        <span class="label-clip" aria-hidden="true">
+          <span class="label-track">
+            <span>Menu</span>
+            <span>Close</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main id="content">
+<section class="wrap directory" aria-labelledby="team-title">
+  <div class="directory-head">
+    <h1 id="team-title">Meet the team</h1>
+    <nav aria-label="Jump to a therapist">
+      <a href="therapists/#oscar">Oscar</a>
+      <a href="therapists/#cj">CJ</a>
+      <a href="therapists/#rodrigo">Rodrigo</a>
+    </nav>
+  </div>
+  <div class="team-list">
+    <article class="profile" id="oscar" aria-labelledby="name-oscar">
+      <div class="portrait"><img src="img/oscar.webp" width="500" height="521" alt="Oscar Olguin working with a client"></div>
+      <div class="profile-info">
+        <h2 id="name-oscar">Oscar Olguin</h2>
+        <strong>Owner &amp; sports manual therapist</strong>
+        <p>Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.</p>
+        <a class="button " href="appointments">Book a session</a>
+      </div>
+    </article>
+    <article class="profile" id="cj" aria-labelledby="name-cj">
+      <div class="portrait"><a class="movie mono" data-film="1216811318" href="https://vimeo.com/1216811318" aria-label="Meet CJ"><img loading="lazy" src="img/1216811318.jpg" width="640" height="360" alt="CJ coaching an exercise"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Meet CJ</span></span></a></div>
+      <div class="profile-info">
+        <h2 id="name-cj">CJ</h2>
+        <strong>Board Certified Athletic Trainer</strong>
+        <p>CJ studied Health Science at Baylor University and earned her master’s in Athletic Training at the University of Texas at Arlington. She works with athletes of all ages and abilities, with a particular interest in corrective exercise.</p>
+        <a class="button " href="appointments">Book a session</a>
+      </div>
+    </article>
+    <article class="profile" id="rodrigo" aria-labelledby="name-rodrigo">
+      <div class="portrait"><a class="movie mono" data-film="1216811317" href="https://vimeo.com/1216811317" aria-label="Meet Rodrigo"><img loading="lazy" src="img/1216811317.jpg" width="640" height="360" alt="Rodrigo at work"><span class="movie-control"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg><span>Meet Rodrigo</span></span></a></div>
+      <div class="profile-info">
+        <h2 id="name-rodrigo">Rodrigo</h2>
+        <strong>Recovery specialist</strong>
+        <p>As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.</p>
+        <a class="button " href="appointments">Book a session</a>
+      </div>
+    </article></div>
+</section></main>
 
 <footer class="dark"><div class="wrap">
 <div class="footer-grid"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-white.png" width="72" height="72" alt="AIMS Sports Recovery"></a><div><h3>Explore</h3><a href="appointments">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
-<div><h3><a href="locations#elk-grove">Elk Grove</a></h3><p>10471 Grant Line Rd, Unit 170<br>Elk Grove, CA 95624<br><a href="tel:+19162450495">(916) 245-0495</a></p></div><div><h3><a href="locations#sacramento">Sacramento</a></h3><p>1210 G St<br>Sacramento, CA 95811<br><a href="tel:+19169701327">(916) 970-1327</a></p></div>
+<div><h3><a href="locations/#elk-grove">Elk Grove</a></h3><p>10471 Grant Line Rd, Unit 170<br>Elk Grove, CA 95624<br><a href="tel:+19162450495">(916) 245-0495</a></p></div><div><h3><a href="locations/#sacramento">Sacramento</a></h3><p>1210 G St<br>Sacramento, CA 95811<br><a href="tel:+19169701327">(916) 970-1327</a></p></div>
 <div><h3>Get in touch</h3><a href="mailto:aims.sportsrecovery@outlook.com">aims.sportsrecovery@outlook.com</a><a href="https://calendly.com/oscar-olguin97/10min">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
-</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
+</div><div class="endmark" aria-hidden="true">AIMS<i class="stripes"></i>SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>
 <dialog id="player" aria-label="AIMS video"><div class="watch"><a href="https://vimeo.com" target="_blank" rel="noopener">Watch on Vimeo</a><button aria-label="Close video"><svg class="ic close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="screen"></div></dialog>
 </body></html>

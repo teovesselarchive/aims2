@@ -1,0 +1,163 @@
+/* Details Center Expand Scroll with the AIMS film and stills. */
+[data-expand-scroll] {
+  --gap: 12px;
+  --media: var(--stone);
+  height: 100svh;
+}
+
+[data-expand-scroll] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+
+[data-expand-scroll] .row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gap);
+}
+
+[data-expand-scroll] .side,
+[data-expand-scroll] .center {
+  position: relative;
+  width: 33.3333%;
+  min-width: 0;
+  overflow: clip;
+}
+
+[data-expand-scroll] .center {
+  flex: none;
+  background: var(--media);
+}
+
+[data-expand-scroll] .photo {
+  position: absolute;
+  inset: 0 var(--gap) 0 0;
+  overflow: hidden;
+  background: var(--media);
+}
+
+[data-expand-scroll] .side:last-child .photo {
+  inset: 0 0 0 var(--gap);
+}
+
+[data-expand-scroll] :is(img,video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-expand-scroll] [data-picture] {
+  inset: 0 auto auto 50%;
+  width: 100cqw;
+  height: 120cqh;
+  margin-left: -50cqw;
+  will-change: transform;
+}
+
+[data-expand-scroll] .shade {
+  position: absolute;
+  inset: 0;
+  display:none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-expand-scroll] .copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 48px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+[data-expand-scroll] [data-text] {
+  grid-area: 1 / 1;
+  max-width: 12.5em;
+  margin: 0;
+  font-size: 56px;
+  font-family:var(--display);
+  font-weight:400;
+  color:var(--cream);
+  letter-spacing:-.012em;
+  line-height: 1.08;
+  text-wrap: balance;
+  visibility: hidden;
+}
+
+[data-expand-scroll] .line-mask {
+  margin-block: -0.08em -0.12em;
+  padding-block: 0.08em 0.12em;
+}
+
+[data-expand-scroll] .line {
+  will-change: transform;
+}
+
+@media (max-width: 1279px) {
+  [data-expand-scroll] [data-text] {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 1023px) {
+  [data-expand-scroll] [data-text] {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-expand-scroll] {
+    --gap: 6px;
+  }
+
+  [data-expand-scroll] .copy {
+    padding: 0 20px;
+  }
+
+  [data-expand-scroll] [data-text] {
+    font-size: 30px;
+  }
+}
+
+/* The studio film is always unfiltered. Only the lettering has a solid backing. */
+[data-expand-scroll][data-ready]{height:440svh}
+[data-expand-scroll] .line{background:var(--deep);width:fit-content!important;margin-inline:auto;padding:.13em .26em .015em}
+[data-expand-scroll] .side:last-child img{filter:grayscale(1);object-position:71% 48%}
+[data-expand-scroll] .side:first-child img{object-position:45% center}
+[data-expand-scroll] .photo img{height:100%;width:100%;max-width:none}
+[data-expand-scroll] .film-toggle{position:absolute;top:20px;right:calc(var(--gap) + 20px);background:var(--cream);width:44px;height:44px;display:grid;place-items:center;color:var(--deep);border-radius:100%}
+.film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
+[data-expand-scroll] .film-toggle:hover{background:var(--accent)}
+@media(max-width:767px){
+ [data-expand-scroll] .center{width:66%}
+ [data-expand-scroll] .side:first-child img{object-position:34% center}
+ [data-expand-scroll] .film-toggle{width:40px;height:40px;top:10px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-expand-scroll]{height:68svh}
+ [data-expand-scroll] .stage{height:100%;position:relative}
+ [data-expand-scroll] .center{width:60%}
+ [data-expand-scroll] [data-picture]{width:100%;left:0;height:100%;margin:0}
+}
+
+/* Bleed above the stills so the glass header always refracts imagery. */
+[data-expand-scroll] .side .photo{top:-120px}
+[data-expand-scroll] .side .photo img{object-position:50% 26%}
+[data-expand-scroll] .side:last-child .photo img{object-position:72% 35%}
+[data-expand-scroll] .film-toggle{top:clamp(125px,10vw,170px);right:clamp(24px,2vw,54px)}
+@media(max-width:767px){
+ [data-expand-scroll] .film-toggle{right:16px;top:90px}
+ [data-expand-scroll] .side:first-child .photo img{object-position:32% center}
+}

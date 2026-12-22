@@ -1,0 +1,50 @@
+<div class="navigation-03" data-navigation-03 data-open="false">
+  <button
+    class="backdrop"
+    type="button"
+    data-nav-backdrop
+    aria-label="Close menu"
+    tabindex="-1"
+  ></button>
+
+  <nav class="dock" aria-label="Primary navigation">
+    <div
+      class="menu-shell"
+      id="navigation-03-panel"
+      data-nav-panel
+      aria-hidden="true"
+      inert
+    >
+      <div class="surface" data-nav-surface>
+        <div class="menu-content" data-nav-content>
+          <ul class="pages">{pages}</ul>
+
+          <span class="divider" data-nav-divider aria-hidden="true"></span>
+
+          <ul class="socials">{secondary}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <a class="logo" href="./" aria-label="AIMS home"><img src="img/logo-white.png" alt="" width="40" height="40"></a>
+      <a class="dock-book" href="appointments">Book a session <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+
+      <button
+        class="toggle"
+        type="button"
+        data-nav-toggle
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navigation-03-panel"
+      >
+        <span class="label-clip" aria-hidden="true">
+          <span class="label-track">
+            <span>Menu</span>
+            <span>Close</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </nav>
+</div>
