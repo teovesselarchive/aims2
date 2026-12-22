@@ -14,10 +14,9 @@ if ('IntersectionObserver' in window) {
 }
 const floating=one('[data-navigation-03]');
 const masthead=one('.liquid');
-const desktop=matchMedia('(min-width:951px)');
 function syncDock(){
-  const keepVisible = floating.dataset.open==='true' || floating.contains(document.activeElement);
-  const covered = desktop.matches && masthead.getBoundingClientRect().bottom>8;
+  const keepVisible = floating.dataset.open==='true';
+  const covered = masthead.getBoundingClientRect().bottom>8;
   floating.classList.toggle('await-header',covered && !keepVisible);
 }
 window.addEventListener('scroll',syncDock,{passive:true});

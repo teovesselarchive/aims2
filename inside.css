@@ -27,17 +27,6 @@
   height: 100%;
   object-fit: cover;
 }
-.booking-shot::after,.profile:first-child .portrait::after {
-  content: "";
-  position: absolute;
-  inset: auto auto 0 0;
-  width: 18%;
-  aspect-ratio: .9;
-  background: repeating-linear-gradient(to right, var(--accent) 0 20%, transparent 20% 33.333%);
-  transform-origin: bottom left;
-  transform: skewX(-24deg);
-  pointer-events: none;
-}
 .book-locations,.booking .back,.directory-head nav a {
   display: inline-flex;
   align-items: center;

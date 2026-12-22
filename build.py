@@ -62,7 +62,7 @@ def nav(route):
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=Path('dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Back to home</a>' if route=='appointments' else liquid_button('Book intro · $150')
-    cover='''<h1 class="headline" aria-label="AIMS Sports Recovery"><span class="lead"><span class="pulse">Aims</span><i class="stripes" aria-hidden="true"></i><span class="pulse">Sports</span></span> <span><span class="pulse">Recovery</span></span></h1>''' if not route else ''
+    cover='''<h1 class="headline" aria-label="AIMS Sports Recovery"><span class="lead"><span class="pulse">Aims</span> <span class="pulse">Sports</span></span> <span><span class="pulse">Recovery</span></span></h1>''' if not route else ''
     info=f"""<div class="cover-info">
       <div class="places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
       <div>Sports massage &amp; manual therapy</div>
@@ -73,7 +73,7 @@ def nav(route):
 {cover}{info}
 <header class="mast">
  <div class="liquid">
-  <div class="identity">{logo('black')}<a href="./">AIMS Sports Recovery</a></div>
+  <div class="identity">{logo('black')}<a href="./">AIMS Sports Recovery</a><button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
   <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
   {action}
  </div>
@@ -87,7 +87,7 @@ footer=f"""
 <div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
 {address(0)}{address(1)}
 <div><h3>Get in touch</h3><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
-</div><div class="endmark" aria-hidden="true">AIMS<i class="stripes"></i>SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
+</div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>"""
 def schema():
     org=SITE+'/#organization'
@@ -103,7 +103,7 @@ def write(route,main):
     path.mkdir(exist_ok=True)
     css = ['styles','dock'] + (['film'] if not route else ['inside'] if route in ('therapists','locations','appointments') else [])
     js = ['studio','vendor/gsap.min','vendor/CustomEase.min','dock'] + (['vendor/ScrollTrigger.min','vendor/SplitText.min','film'] if not route else [])
-    version='motion1'
+    version='motion2'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-diagonal-transition>
@@ -217,7 +217,7 @@ write('',f"""
  </div>
 </section>
 <section class="stories space" id="stories">
- <div class="wrap"><div class="section-head"><h2>Client stories</h2><i class="stripes" aria-hidden="true"></i></div>
+ <div class="wrap"><div class="section-head"><h2>Client stories</h2> </div>
  <div class="story-pair">
  {movie(1202697843,'Watch story 01','A client talking with her AIMS therapist')}
  {movie(1213406676,'Watch story 02','A client sharing her experience with AIMS','mono')}

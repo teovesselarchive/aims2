@@ -10,6 +10,7 @@ function navigation03(scope = document) {
     root.navigation03Cleanup();
   }
 
+  const headerMenu = scope.querySelector(".header-menu");
   const backdrop = root.querySelector("[data-nav-backdrop]");
   const panel = root.querySelector("[data-nav-panel]");
   const dock = root.querySelector(".dock");
@@ -124,6 +125,7 @@ function navigation03(scope = document) {
   const setState = (open) => {
     isOpen = open;
     root.dataset.open = String(open);
+    headerMenu.setAttribute('aria-expanded',String(open));
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     panel.setAttribute("aria-hidden", String(!open));
@@ -268,10 +270,13 @@ function navigation03(scope = document) {
   };
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const outside = [...document.querySelectorAll('body > :is(header,main,footer,.announce,.skip)')];
+  const outside = [...document.querySelectorAll('body > :is(header,main,footer,.announce,.skip,.headline,.cover-info)')];
+  let opener;
   const open = () => {
     if (isOpen) return;
+    opener = document.activeElement === headerMenu ? headerMenu : toggle;
     setState(true);
+    toggle.focus({preventScroll:true});
     outside.forEach(el=>el.inert=true);
     menuContent.scrollTop=0;
     if (reduceMotion.matches) syncVisuals();
@@ -282,7 +287,8 @@ function navigation03(scope = document) {
     if (!isOpen) return;
     setState(false);
     outside.forEach(el=>el.inert=false);
-    if (panel.contains(document.activeElement)) toggle.focus({preventScroll:true});
+    opener?.focus({preventScroll:true});
+    syncDock();
     if (reduceMotion.matches) syncVisuals();
     else createClosingAnimation().play(0);
   };
@@ -304,13 +310,14 @@ function navigation03(scope = document) {
   });
   allLinks.forEach(link=>link.addEventListener("click",close,{signal}));
   root.querySelector(".dock-book").addEventListener("click",close,{signal});
+  headerMenu.addEventListener("click",open,{signal});
   backdrop.addEventListener("click", close, { signal });
   window.addEventListener("resize", onResize, { signal });
   window.addEventListener(
     "keydown",
     (event) => {
       if (!isOpen) return;
-      if (event.key === "Escape") { close(); toggle.focus({preventScroll:true}); }
+      if (event.key === "Escape") close();
       if (event.key === "Tab") {
         const focusable = [...allLinks,logo,root.querySelector(".dock-book"),toggle];
         const at = focusable.indexOf(document.activeElement);

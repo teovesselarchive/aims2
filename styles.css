@@ -47,15 +47,12 @@ h3{font-size:clamp(38px,4.6vw,94px)}
 .announce a{display:block;padding:9px 16px;text-wrap:balance}
 .announce strong{font-weight:600;color:var(--sage);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .announce a:hover strong{color:white}
-.stripes{display:inline-block;flex:none;width:.63em;height:.7em;transform:skewX(-23deg);background:linear-gradient(90deg,var(--accent) 0 26%,transparent 26% 37%,var(--accent) 37% 63%,transparent 63% 74%,var(--accent) 74% 100%);margin-inline:.27em .295em;vertical-align:baseline}
-.headline,.endmark{display:flex;align-items:baseline;justify-content:center;gap:.156em;letter-spacing:-.028em;line-height:.79;font-size:calc(12.55vw - 3.6px);white-space:nowrap;overflow:clip}
-.headline{margin-top:clamp(18px,2.3vw,50px);padding-top:.058em}
-.headline .stripes{animation:slide-in .85s .12s var(--ease) both}
-@keyframes slide-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.cover-info{margin:0 2.5vw clamp(12px,1.2vw,26px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;color:var(--deep);font-size:clamp(14px,1.2vw,20px);font-weight:600}
+.headline,.endmark{display:flex;align-items:baseline;justify-content:center;gap:.17em;letter-spacing:-.022em;line-height:.81;font-size:13.4vw;white-space:nowrap;overflow:clip}
+.headline{margin-top:clamp(18px,2.1vw,45px);padding-top:.058em}
+.cover-info{margin:0 4.1vw clamp(12px,1.2vw,26px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;color:var(--deep);font-size:clamp(14px,1.2vw,20px);font-weight:600}
 .places{display:flex;align-items:center;gap:10px}
 .places .ic{color:var(--primary);width:1.1em}
-.places span{height:1em;width:1.5px;transform:skewX(-23deg);background:var(--accent)}
+.places span{height:4px;width:4px;border-radius:100%;background:var(--primary)}
 .places a:hover,.identity a:hover{color:var(--primary)}
 .cover-info .call{justify-self:end;font-size:inherit;color:inherit}
 .mast{position:relative;z-index:5;margin:16px auto;width:min(1156px,calc(100% - 76px))}
@@ -66,6 +63,7 @@ h3{font-size:clamp(38px,4.6vw,94px)}
  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
  box-shadow:inset 0 1.3px 1px #fff,inset 0 0 0 1px rgb(255 255 255/.63),inset 0 -2px 4px rgb(255 255 255/.42),0 8px 32px -15px rgb(14 54 35/.4),0 2px 4px rgb(14 54 35/.05)}
 .liquid .button{min-height:46px;padding-inline:20px;border-radius:15px;font-size:14px}
+.header-menu{display:none}
 .identity,.liquid nav{display:flex;align-items:center}
 .identity{gap:11px;letter-spacing:-.035em;font-size:16px}
 .identity img{width:48px;height:48px}
@@ -135,7 +133,6 @@ h3{font-size:clamp(38px,4.6vw,94px)}
 .button-05:active .glass{transform:scaleY(.93);transition:transform 210ms var(--motion-curve)}
 .button-05:active .content{transform:translate3d(2px,0,0)}
 /* Studio films and reviews */
-.section-head .stripes{font-size:clamp(52px,7vw,140px);margin-bottom:.13em}
 .story-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .movie{display:block;position:relative;overflow:hidden;background:var(--deep);aspect-ratio:16/9}
 .movie img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
@@ -185,7 +182,7 @@ footer{padding:clamp(54px,5vw,90px) 0 125px}
 .footer-grid p,.footer-grid a:not(h3 a),.credits{font-size:14px;color:var(--sage);line-height:1.75}
 .footer-grid>div>a{display:block;width:fit-content}
 footer a:hover{color:white!important;text-decoration:underline}
-.endmark{font-size:min(11.48vw,247px);margin:5vw auto 2.5vw;padding:.08em 0 .03em;display:block;text-align:center}
+.endmark{font-size:min(12.72vw,274px);margin:5vw auto 2.5vw;padding:.08em 0 .03em;display:block;text-align:center}
 .credits{border-top:1px solid var(--line);padding-top:22px;font-size:13px;flex-wrap:wrap}
 .credits a:last-child{margin-left:auto}
 @keyframes enter{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -340,6 +337,7 @@ html[data-diagonal-transition]::view-transition-new(root) {
    100%{transform:translateY(0) scaleY(0)}
  }
 }
+.headline .lead{display:inline-flex;align-items:baseline;gap:.17em}
 .pulse{position:relative;display:inline-block}
 .pulse .echo{position:absolute;inset:0;color:var(--accent);pointer-events:none}
 .pulse .solid{position:relative}
@@ -352,7 +350,9 @@ html[data-diagonal-transition]::view-transition-new(root) {
   .footer-grid>.brand{grid-column:span 2}
 }
 @media(max-width:950px){
-  .liquid nav{display:none}
+  .liquid nav,.identity>a+a{display:none}
+  .header-menu{display:flex;align-items:center;justify-content:center;min-height:42px;font-weight:600;font-size:14px;padding-inline:6px}
+  .header-menu:after{content:"";width:6px;height:6px;margin:0 0 4px 9px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid}
   .mast{width:calc(100% - 48px)}
   .cover-info{font-size:13px}
   .step-copy{padding-bottom:72px}
@@ -373,9 +373,9 @@ html[data-diagonal-transition]::view-transition-new(root) {
   .identity img{width:42px;height:42px}
   .liquid [data-button-06]{--size:42px;--travel:7px;font-size:13px;margin-right:2px}
   .liquid [data-button-06] .label{padding:0 14px}
-  .headline{display:block;line-height:.8;text-align:center;letter-spacing:-.026em;font-size:19.95vw;padding-top:.066em;margin:4vw auto 0}
+  .headline{display:block;line-height:.8;text-align:center;letter-spacing:-.022em;font-size:24vw;padding-top:.06em;margin:5vw auto 0}
   .headline>span{display:block}
-  .headline>span+span{font-size:1.636em}
+  .headline>span+span{font-size:1.285em}
   .cover-info{display:flex;flex-wrap:wrap;justify-content:space-between;margin:6px 5vw 14px;gap:0 10px;font-size:13px}
   .cover-info>div:nth-child(2){order:-1;width:100%;text-align:center;font-size:clamp(17px,4.65vw,24px);letter-spacing:-.035em;padding-bottom:9px;margin-bottom:6px;border-bottom:1px solid var(--line)}
   .places{gap:6px}
@@ -427,12 +427,15 @@ html[data-diagonal-transition]::view-transition-new(root) {
   footer{padding-bottom:110px}
 }
 @media(max-width:520px){
- .identity>a+a{max-width:83px}
+ .header-menu{font-size:13px}
  .cover-info{font-size:12px}
  .button-05{font-size:16px}
 }
 @media(max-width:365px){
- .identity>a+a,.cover-info .ic{display:none}
+ .cover-info .ic{display:none}
+ .identity{gap:3px}
+ .header-menu:after{display:none}
+ .liquid [data-button-06] .label{padding-inline:11px}
  .cover-info{font-size:11px}
  .help-copy li{font-size:13px}
  .price{gap:6px;padding:16px 8px}

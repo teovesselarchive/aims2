@@ -365,7 +365,7 @@ preferences.add('(prefers-reduced-motion: no-preference) and (min-width: 769px)'
 });
 
 // AIMS interpretation of Phive's paired letter layers and 21 TSI's scroll focus.
-preferences.add('(prefers-reduced-motion: no-preference)', () => {
+document.fonts.ready.then(() => preferences.add('(prefers-reduced-motion: no-preference)', () => {
   const splits = [], layers = [];
   if (scrollY < 10 && !location.hash) {
     const originals=[], finals=[];
@@ -395,4 +395,4 @@ preferences.add('(prefers-reduced-motion: no-preference)', () => {
     trigger:frame,start:'top bottom',end:'top 60%',scrub:true
   }});
   return ()=>{lens.remove();splits.forEach(split=>split.revert());layers.forEach(restore=>restore());};
-});
+}));

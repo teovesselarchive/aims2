@@ -132,7 +132,7 @@
 }
 
 /* The studio film is always unfiltered. Only the lettering has a solid backing. */
-[data-expand-scroll][data-ready]{height:440svh}
+[data-expand-scroll][data-ready]{height:255svh}
 [data-expand-scroll] .line{background:var(--deep);width:fit-content!important;margin-inline:auto;padding:.13em .26em .015em}
 [data-expand-scroll] .side:last-child img{filter:grayscale(1);object-position:71% 48%}
 [data-expand-scroll] .side:first-child img{object-position:45% center}
@@ -141,7 +141,7 @@
 .film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
 [data-expand-scroll] .film-toggle:hover{background:var(--accent)}
 @media(max-width:767px){
- [data-expand-scroll] .center{width:66%}
+ [data-expand-scroll] .center{width:76%}
  [data-expand-scroll] .side:first-child img{object-position:34% center}
  [data-expand-scroll] .film-toggle{width:40px;height:40px;top:10px;right:16px}
 }
@@ -153,9 +153,9 @@
 }
 
 /* Bleed above the stills so the glass header always refracts imagery. */
-[data-expand-scroll] .side .photo{top:-120px}
+[data-expand-scroll] .side .photo,.page-home [data-expand-scroll] .side:last-child .photo{top:-120px}
 [data-expand-scroll] .side .photo img{object-position:50% 26%}
-[data-expand-scroll] .side:last-child .photo img{object-position:72% 35%}
+[data-expand-scroll] .side:last-child .photo img{object-position:72% 32%}
 [data-expand-scroll] .film-toggle{top:clamp(125px,10vw,170px);right:clamp(24px,2vw,54px)}
 @media(max-width:767px){
  [data-expand-scroll] .film-toggle{right:16px;top:90px}
