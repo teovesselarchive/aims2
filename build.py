@@ -131,10 +131,10 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='studio4'
+    version='studio5'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
-<html lang="en" data-fade-transition>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

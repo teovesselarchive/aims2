@@ -94,7 +94,14 @@
   // Selecting a step also moves the native scrollbar to that part of the section.
   const process = one('#process'), walk = one('.walkthrough');
   const panels = all('[data-step]'), pictures = all('[data-picture]'), bars = all('.phase-meter i');
-  const wide = matchMedia('(min-width:901px) and (min-height:705px) and (prefers-reduced-motion:no-preference)');
+  const wide = matchMedia('(min-width:901px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
+  const stageControls = panels.map(row=>one('button',row));
+  const labels=stageControls.map(control=>{
+    const label=document.createElement('span');
+    label.className='phase-label';
+    label.innerHTML=control.innerHTML;
+    return label;
+  });
   let activeStep = -1, frame = 0, inView = false;
   function showStep(index) {
     if (activeStep===index) return;
@@ -102,7 +109,7 @@
     panels.forEach((row,i)=>{
       const selected=i===index;
       row.classList.toggle('active',selected);
-      const heading=one('button',row);
+      const heading=stageControls[i];
       if (wide.matches) heading.setAttribute('aria-expanded',String(selected));
       else heading.removeAttribute('aria-expanded');
       one('p',row).setAttribute('aria-hidden',String(wide.matches&&!selected));
@@ -123,7 +130,7 @@
   function setMode(){
     activeStep=-1;
     process.classList.toggle('tracking',wide.matches);
-    panels.forEach(p=>one('button',p).disabled=!wide.matches);
+    panels.forEach((p,i)=>one('h3',p).replaceChildren(wide.matches?stageControls[i]:labels[i]));
     if(wide.matches)position();else showStep(0);
   }
   panels.forEach((panel,i)=>one('button',panel).addEventListener('click',()=>{

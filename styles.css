@@ -132,74 +132,12 @@ footer a:hover{color:white!important;text-decoration:underline}
 .quick-options a{position:relative;isolation:isolate}
 .quick-options a:before{content:"";position:absolute;inset:0 -10px;z-index:-1;border-radius:6px;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .47s var(--ease)}
 .quick-options a:is(:hover,:focus-visible,:active):before{transform:scaleX(1)}
-/* Details Fade Page Transition 2. Use the browser's cross-document snapshots
-   and native page lifecycle, including the current route's head and scripts. */
-@view-transition {navigation:auto}
-html[data-fade-transition] {
-  --fade-duration: .32s;
-  --fade-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  view-transition-name: root;
+/* Keep navigation interactive while the incoming page settles.
+   Booking and home handle their entrances on the content itself. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.page-appointments,.page-home) main{animation:arrive .32s cubic-bezier(.25,.46,.45,.94)}
+ @keyframes arrive{from{opacity:.66;transform:translateY(5px)}}
 }
-
-/* Keep the new document interactive while the snapshots fade. */
-html[data-fade-transition]::view-transition,
-html[data-fade-transition]::view-transition-group(*),
-html[data-fade-transition]::view-transition-image-pair(*),
-html[data-fade-transition]::view-transition-old(*),
-html[data-fade-transition]::view-transition-new(*) {pointer-events:none}
-html[data-fade-transition]::view-transition-group(root) {
-  z-index: 1;
-  animation: none;
-}
-
-html[data-fade-transition]::view-transition-old(root),
-html[data-fade-transition]::view-transition-new(root) {
-  height: 100%;
-  mix-blend-mode: normal;
-}
-
-html[data-fade-transition]::view-transition-old(root) {
-  z-index: 1;
-  animation: fade-page-out var(--fade-duration) var(--fade-ease) both;
-}
-
-html[data-fade-transition]::view-transition-new(root) {
-  z-index: 2;
-  animation: fade-page-in var(--fade-duration) var(--fade-ease) both;
-}
-
-@keyframes fade-page-out {
-  to {
-    opacity: 0;
-    filter: blur(4px);
-  }
-}
-
-@keyframes fade-page-in {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-  }
-}
-
-html[data-fade-transition] [data-persistent-header] {
-  view-transition-name: fade-header;
-}
-
-html[data-fade-transition]::view-transition-group(fade-header) {
-  z-index: 2;
-  animation: none;
-}
-
-html[data-fade-transition]::view-transition-old(fade-header) {
-  display: none;
-}
-
-html[data-fade-transition]::view-transition-new(fade-header) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 :root{--nav-h:66px;--nav-gap:20px;--ticker:38px}
 .announce{display:flex;align-items:center;height:var(--ticker);background:var(--deep);color:var(--cream);font-size:13px;line-height:1.25;font-weight:500;letter-spacing:-.01em;overflow:hidden}
 .ribbon-window{min-width:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 18px),transparent);flex:1}
@@ -303,7 +241,6 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .ribbon-window{overflow:auto;scrollbar-width:none}
  .ribbon-control,.ribbon-part[aria-hidden=true]{display:none}
- html[data-fade-transition]::view-transition-new(root),html[data-fade-transition]::view-transition-old(root){animation:none}
 }
 
 /* Booking options, aligned with the lower edge of the glass navigation. */
