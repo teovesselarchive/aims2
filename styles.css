@@ -205,14 +205,15 @@ html[data-fade-transition]::view-transition-new(fade-header) {
 .ribbon,.ribbon-part,.ribbon-part a,.stars,.ribbon-control{display:flex;align-items:center}
 .ribbon,.ribbon-part{width:max-content}
 .ribbon{animation:pass var(--speed,56s) linear infinite;will-change:transform}
-.ribbon-part a{white-space:nowrap;height:var(--ticker);gap:9px;padding-inline:clamp(22px,1.7vw,38px);position:relative}
+.ribbon-part{min-width:100vw}
+.ribbon-part a{flex:1 0 auto;justify-content:center;white-space:nowrap;height:var(--ticker);gap:9px;padding-inline:clamp(26px,2.1vw,42px);position:relative}
 .ribbon-window:active .ribbon{animation-play-state:paused}
 .ribbon-part a:after{content:"";position:absolute;right:0;background:var(--sage);height:4px;width:4px;border-radius:50%}
 .ribbon b,.ribbon strong,.ribbon-part .service{font-weight:600}
 .ribbon-part .service span{color:var(--sage);font-weight:400}
 .ribbon-window:has(a:focus-visible) .ribbon{animation:none}
 .ribbon-window:has(a:focus-visible){scrollbar-width:none;overflow:auto}
-.ribbon-part [data-count],.ribbon q+b{color:var(--sage)}
+.ribbon-part [data-count]{color:var(--sage)}
 .ribbon-part strong{text-decoration:underline;text-underline-offset:3px}
 .stars{gap:2px;color:var(--accent)}
 .stars svg{width:14px;height:14px}

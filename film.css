@@ -7,9 +7,17 @@
  background:var(--deep);color:white;display:grid;place-items:center
 }
 #treatment{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center var(--contact,70%);z-index:-1}
+/* Keep the footage clear around the edges, with contrast behind the copy and studio links. */
+.opening::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse 68% 56% at 50% 53%,rgb(5 24 16/.56) 0%,rgb(5 24 16/.48) 35%,rgb(5 24 16/.2) 74%,transparent),
+  linear-gradient(to bottom,rgb(14 54 35/.07),rgb(8 32 21/.1) 68%,rgb(4 21 14/.58));
+}
 .hero-body{padding:52px 12px 0;text-align:center;text-shadow:0 2px 22px rgb(0 0 0/.38),0 1px 2px rgb(0 0 0/.18)}
 .hero-body h1{font-size:clamp(44px,6.32vw,127px);color:white;line-height:.91;letter-spacing:-.016em}
-.hero-body p{font-size:clamp(17px,1.48vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.35;text-wrap:balance;margin:10px auto 0;text-shadow:0 2px 12px #0009,0 1px 3px #0006}
+.hero-body p{font-size:clamp(17px,1.48vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.42;text-wrap:balance;margin:clamp(14px,1.25vw,22px) auto 0;text-shadow:0 1px 6px rgb(0 0 0/.46)}
+.hero-body p span{display:block}
 .hero-body .actions{margin-top:clamp(26px,2.6vw,48px);gap:10px;justify-content:center;text-shadow:none}
 .hero-body .button-04,.hero-body .call{min-height:54px}
 .hero-body .call,.film-toggle{background:rgb(14 54 35/.5);box-shadow:inset 0 0 0 1px #ffffff73,inset 0 1px 1px #ffffff40;color:white;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -119,11 +127,15 @@ body:has(#all-reviews[open]){overflow:hidden}
  .steps,.concerns{margin-bottom:22px}
 }
 @media(max-width:650px){
- .opening{height:clamp(515px,calc(93svh - var(--ticker)),820px)}
+ .opening{height:clamp(max(535px,400px + 24vw),calc(93svh - var(--ticker)),820px)}
  .hero-body{padding:45px 0 0;width:96%}
  .hero-body h1{font-size:clamp(39px,12.85vw,83px);line-height:.87}
  .hero-body h1 span{display:block}
- .hero-body p{font-size:16px;margin-top:14px;max-width:31ch}
+ .opening::after{background:
+  radial-gradient(ellipse 88% 51% at 50% 51%,rgb(5 24 16/.59) 8%,rgb(5 24 16/.49) 48%,transparent),
+  linear-gradient(to bottom,rgb(14 54 35/.06),rgb(8 32 21/.1) 68%,rgb(4 21 14/.61))}
+ .hero-body p{font-size:16px;margin-top:14px;max-width:min(90%,33ch);line-height:1.36}
+ .hero-body p span{display:inline}
  .hero-body .actions{flex-direction:column;gap:8px;width:min(88%,253px);margin-top:23px}
  .hero-body .button-04,.hero-body .call{justify-content:center;min-height:49px;width:100%}
  .film-places{font-size:13px;gap:9px}

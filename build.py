@@ -12,7 +12,7 @@ CALL = 'https://calendly.com/oscar-olguin97/10min'
 EMAIL = 'aims.sportsrecovery@outlook.com'
 LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95811','9169701327')]
 PAGES = {
-    '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Assessment-first sports massage and manual therapy. Book a 90-minute intro session for $150 in Elk Grove or Sacramento.'),
+    '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento, or schedule a free 10-minute call.'),
     'therapists': ('Our therapists', 'Meet Oscar Olguin, CJ and Rodrigo, the team behind AIMS Sports Recovery.'),
     'locations': ('Our locations', 'Find our Elk Grove and Sacramento studios, get directions, call the team and check hours.'),
@@ -88,18 +88,15 @@ def announcement():
     def items(a,b):
         return ''.join(f'<a class="service" href="./#tech-{key}">{escape(name)}</a>' for key,name,_ in TREATMENTS[a:b])
     return f"""
-<div class="announce" role="region" aria-label="Treatments, studio news and client reviews">
+<div class="announce" role="region" aria-label="Treatments, Google rating and first visits">
  <div class="ribbon-window"><div class="ribbon">
  <div class="ribbon-part">
    {items(0,3)}
    <a href="./#stories">{STARS} <b data-score>4.9 on Google</b> <span data-count>48 reviews</span></a>
-   {items(3,6)}
-   <a href="./#stories"><q>{REVIEWS[0][1]}</q> <b>Juliet H.</b></a>
-   {items(6,9)}
+   {items(3,9)}
    <a href="appointments/?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a>
    <a class="service" href="./#tech-plunge">Cold plunge <span>Elk Grove add-on</span></a>
    <a class="service" href="./#tech-sauna">Infrared sauna <span>Elk Grove add-on</span></a>
-   <a href="./#stories"><q>{REVIEWS[1][1]}</q> <b>Trinity N.</b></a>
  </div>
  </div></div>
  <button type="button" class="ribbon-control" aria-label="Pause announcements">{icon('pause')}{icon('play')}</button>
@@ -158,7 +155,7 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='motion2'
+    version='motion3'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-fade-transition>
@@ -244,7 +241,7 @@ write('',f"""
  <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4" aria-label="Sports massage and mobility work at AIMS"></video>
  <div class="hero-body">
   <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
-  <p>We assess how you move, then tailor the treatment to you.</p>
+  <p><span>Neck pain at your desk or tight hips on a run?</span> <span>We assess how you move, then tailor your treatment.</span></p>
   <div class="actions">{intro('Book 90-min intro · $150','light')}{call('Free 10-min call')}</div>
  </div>
  <div class="film-foot">
