@@ -56,6 +56,7 @@ def check(folder,live):
         # Calls are an optional footer contact, never a step in booking.
         assert 'calendly.com/' not in page.html.split('<footer',1)[0],url
         assert 'start with a call' not in page.html.lower(),url
+        assert not re.search(r'img/(?:manual|intake)(?:-sm)?\.webp',page.html),url
         # Every page in the sitemap shares the same mobile menu and moving banner.
         page.one('header',**{'class':'mast'})
         menu=page.one('button',**{'class':'header-menu'})
@@ -97,7 +98,6 @@ def check(folder,live):
             assert len(page.find('button',**{'class':'turn'}))==2
             assert not page.find('span',**{'class':'counter'})
             assert not any('data-wide-motion' in tag for tag in scripts)
-            assert 'src="img/intake.webp"' in page.html and 'srcset="img/intake-sm.webp"' in page.html
             pricing=page.html.split('<section id="pricing"',1)[1].split('</section>',1)[0]
             assert not re.search(r'<(?:img|picture|video)\b',pricing)
             assert 'href="appointments/?visit=intro"' in pricing and 'Book return visit' in pricing

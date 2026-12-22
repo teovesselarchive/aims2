@@ -278,10 +278,7 @@ write('',f"""
   <a class="link" href="#pricing">See session pricing {icon("right")}</a>
  </div>
  <div class="treatment-pair"><div class="photo-team">
- <picture>
-   <source media="(max-width:550px)" srcset="img/intake-sm.webp" width="784" height="884">
-   <img loading="lazy" src="img/intake.webp" alt="Oscar listening to a client during a movement assessment at AIMS">
- </picture>
+ <img loading="lazy" decoding="async" src="img/oscar-session.webp" width="800" height="900" alt="Oscar Olguin working with a client at AIMS">
  {button('Meet the therapists','therapists/','light')}</div>
  <img class="detail-shot" src="img/shoulder.webp" alt="" loading="lazy" decoding="async">
  </div>

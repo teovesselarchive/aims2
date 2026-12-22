@@ -9,7 +9,7 @@
 - [x] Collapse secondary links on phones and keep both studio phone numbers visible.
 - [x] Use native desktop motion. Keep mobile page navigation instant and show a fixed image beside each first-visit step.
 - [x] Use a compact phone header and tap feedback. Group treatments into three expandable lists.
-- [x] Serve smaller studio frames to phones. Use a text-first reading list with four relevant in-article images.
+- [x] Serve smaller studio frames to phones. Use a text-first reading list with three relevant in-article images.
 - [x] Use the Google Maps ZIP code 95814 for 1210 G St in addresses, directions and structured data.
 - [x] Keep Acuity for scheduling and use tap-to-call for CJ.
 - [x] Include both location maps, exact addresses, directions, phone numbers and weekday hours.

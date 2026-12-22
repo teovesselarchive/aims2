@@ -16,7 +16,6 @@ POSTS = [comparison[0],everyday[1],local[0],comparison[1],everyday[0],local[1]] 
 PHOTOS = {
  'sports-massage-vs-deep-tissue':('contact.webp','Hands applying pressure during sports massage at AIMS','55% 52%'),
  'first-sports-massage':('consultation.webp','Oscar and a client discussing movement goals at a first visit','50% 33%'),
- 'sports-massage-tight-calves-running':('manual.webp','An AIMS therapist working on a client’s calf','50% 49%'),
  'assisted-stretching-vs-sports-massage':('mobility.webp','A therapist guiding a client’s arm through a supported stretch','55% 48%')
 }
 TOPICS = {'Booking':(2,4,5,8,9), 'Training':(3,10,11,12,13),

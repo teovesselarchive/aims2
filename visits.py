@@ -86,10 +86,7 @@ def render_visits(write, button, icon, tel, LOCATIONS, BOOK):
   <figure class="vr-photo">
     <div>
       <template data-photo-for="start"><img data-visit-photo="start" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals at the start of a visit"></template>
-      <template data-photo-for="intro"><picture>
-       <source media="(max-width:800px)" srcset="img/manual-sm.webp" width="850" height="786">
-       <img data-visit-photo="intro" src="img/manual.webp" width="1440" height="1330" alt="Hands-on calf treatment at AIMS" aria-hidden="true">
-      </picture></template>
+      <template data-photo-for="intro"><img data-visit-photo="intro" src="img/assessment.webp" width="920" height="988" alt="Oscar reviewing a movement assessment with a client" aria-hidden="true"></template>
       <noscript><img loading="lazy" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals"></noscript>
     </div>
     <figcaption>
