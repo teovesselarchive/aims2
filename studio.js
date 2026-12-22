@@ -32,6 +32,25 @@ if (film) {
     else film.pause();
     sync();
   }
+  // The source loop is square. On wide screens, follow the point of
+  // contact at the four cuts, without panning or grading the footage.
+  let crop = null;
+  function frameShot(t) {
+    const focus = t < 2.29 ? '74%' : t < 5.5 ? '53%' : t < 7.708 ? '95%' : '89%';
+    if (focus === crop) return;
+    crop = focus;
+    film.style.setProperty('--contact', focus);
+  }
+  frameShot(film.currentTime);
+  if ('requestVideoFrameCallback' in film) {
+    const reframe = (_,frame) => {
+      frameShot(frame.mediaTime);
+      film.requestVideoFrameCallback(reframe);
+    };
+    film.requestVideoFrameCallback(reframe);
+  } else {
+    film.addEventListener('timeupdate',()=>frameShot(film.currentTime));
+  }
   film.muted = true;
   film.autoplay = false;
   ['play','pause','error','playing'].forEach(event => film.addEventListener(event,sync));

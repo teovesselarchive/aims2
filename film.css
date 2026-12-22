@@ -2,7 +2,7 @@
    The studio footage runs under it without any tint or text layer. */
 .page-home main{margin-top:-82px}
 .studio-film{position:relative;isolation:isolate;overflow:hidden;height:clamp(380px,60svh,56vw);background:var(--stone)}
-.studio-film video{display:block;position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 52%;will-change:transform}
+.studio-film video{display:block;position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% var(--contact,74%);will-change:transform}
 .film-toggle{position:absolute;right:clamp(20px,3vw,58px);bottom:clamp(18px,2vw,36px);width:44px;height:44px;display:grid;place-items:center;color:var(--deep);border-radius:50%;background:rgb(243 240 230/.78);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.76)}
 .film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
 .film-toggle:hover{background:var(--cream)}

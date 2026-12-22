@@ -97,7 +97,7 @@ def write(route,main):
     path.mkdir(exist_ok=True)
     css = ['styles','dock'] + (['film'] if not route else ['inside'] if route in ('therapists','locations','appointments') else [])
     js = ['studio','vendor/gsap.min','vendor/CustomEase.min','dock'] + (['vendor/ScrollTrigger.min','vendor/SplitText.min','film'] if not route else [])
-    version='motion3'
+    version='motion4'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-diagonal-transition>
@@ -127,6 +127,9 @@ def write(route,main):
 {footer}
 <dialog id="player" aria-label="AIMS video"><div class="watch"><a href="https://vimeo.com" target="_blank" rel="noopener">Watch on Vimeo</a><button aria-label="Close video">{icon('close')}</button></div><div class="screen"></div></dialog>
 </body></html>"""
+    # In-page anchors must preserve the current query (including preview links).
+    if not route:
+        html=html.replace('<base href="./">','').replace('href="./#','href="#')
     (path/'index.html').write_text(html,encoding='utf-8')
 def movie(num,label,alt,cls=''):
     return f'<a class="movie {cls}" data-film="{num}" href="https://vimeo.com/{num}" aria-label="{label}"><img loading="lazy" src="img/{num}.jpg" width="640" height="360" alt="{alt}"><span class="movie-control">{icon("play")}<span>{label}</span></span></a>'
@@ -163,7 +166,7 @@ write('',f"""
       <h1>Sports massage &amp;<br>manual therapy</h1>
     </div>
     <div class="intro-detail">
-      <p>Your first 90 minutes include a movement assessment and hands-on treatment tailored to your goals.</p>
+      <p>Your first 90 minutes include a movement assessment and hands‑on treatment tailored to your goals.</p>
       <div class="actions">{liquid_button('Book intro · $150')}{call('Free 10-min call')}</div>
     </div>
   </div>
