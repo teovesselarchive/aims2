@@ -39,6 +39,17 @@ def check(folder,live):
         assert not list(folder.rglob('*.py'))
         assert (folder/'404.html').exists() and '/home / 301!' in (folder/'_redirects').read_text()
         assert '/services /treatments/ 301!' in (folder/'_redirects').read_text()
+        headers=json.loads((folder/'vercel.json').read_text())['headers']
+        policies={r['source']:r['headers'][0]['value'] for r in headers}
+        assert policies['/']=='public, max-age=0, must-revalidate'
+        assert policies['/robots.txt']==policies['/sitemap.xml']==policies['/']
+        raw=(folder/'_headers').read_text()
+        for asset in folder.rglob('*'):
+            if asset.is_file() and asset.suffix in ('.css','.js','.webp','.jpg','.jpeg','.svg','.png','.mp4','.woff2'):
+                url='/'+str(asset.relative_to(folder))
+                assert policies[url].startswith('public, max-age=604800'),url
+                assert f'{url}\n  Cache-Control: {policies[url]}\n' in raw,url
+
     articles=0
     titles=set()
     descriptions=set()

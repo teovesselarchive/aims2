@@ -365,7 +365,7 @@ error_home='https://www.aimssportsrecovery.com/' if args.production else 'https:
 (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | AIMS</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#f4f2e9;color:#0e3623;margin:0}main{max-width:650px;margin:12vh auto;padding:24px}a{color:inherit}h1{font-size:clamp(38px,7vw,68px);line-height:1.1}</style><main><h1>Page not found</h1><p>The requested page could not be found.</p><p><a href="https://www.aimssportsrecovery.com/">Return to AIMS</a></p><p><a href="https://www.aimssportsrecovery.com/appointments/">Book a session</a></p></main></html>'.replace('https://www.aimssportsrecovery.com/',error_home))
 if args.production:
     (OUT/'_redirects').write_text(''.join(f'/{alias} /{target} 301!\n/{alias}/ /{target} 301!\n' for alias,target in aliases.items()))
-    (OUT/'vercel.json').write_text(json.dumps({'cleanUrls':True,'redirects':[{'source':'/'+alias,'destination':'/'+target,'statusCode':301} for alias,target in aliases.items()]},indent=2)+'\n')
+    vercel={'cleanUrls':True,'redirects':[{'source':'/'+alias,'destination':'/'+target,'statusCode':301} for alias,target in aliases.items()]}
     (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # Only ship referenced assets. Build scripts and development files stay in the project.
     markup='\n'.join(path.read_text() for path in OUT.rglob('*.html'))
@@ -375,4 +375,19 @@ if args.production:
     for name in sorted(files):
         (OUT/name).parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(BASE/name,OUT/name)
+    # CDN/host response headers. Only fingerprinted filenames are immutable.
+    # HTML stays fresh; replaceable media has a bounded browser cache lifetime.
+    rules={}
+    for name in sorted(files):
+        policy='public, max-age=604800'
+        if re.fullmatch(r'aims-bundle-[a-f0-9]{16}\.(css|js)',name):
+            policy='public, max-age=31536000, immutable'
+        rules['/'+name]=policy
+    for route in PAGES:
+        rules['/'+(route+'/' if route else '')]='public, max-age=0, must-revalidate'
+    for name in ('robots.txt','sitemap.xml','404.html'):
+        rules['/'+name]='public, max-age=0, must-revalidate'
+    (OUT/'_headers').write_text(''.join(f'{url}\n  Cache-Control: {policy}\n' for url,policy in rules.items()))
+    vercel['headers']=[{'source':url,'headers':[{'key':'Cache-Control','value':policy}]} for url,policy in rules.items()]
+    (OUT/'vercel.json').write_text(json.dumps(vercel,indent=2)+'\n')
     print('Generated',len(PAGES),'indexable pages and',len(files),'web assets in',OUT)

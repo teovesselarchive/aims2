@@ -10,7 +10,7 @@
 - [x] Use native desktop motion. Keep mobile page navigation instant and show a fixed image beside each first-visit step.
 - [x] Use a compact phone header and tap feedback. Group treatments into three expandable lists.
 - [x] Serve smaller studio frames to phones. Use a text-first reading list with three relevant in-article images.
-- [x] Use 95814 consistently (also listed in the California HCD address inventory) as the provisional ZIP code for 1210 G St in addresses, directions and structured data.
+- [x] Use 95814 consistently (also listed in the California HCD address inventory) as the USPS-confirmed ZIP code for 1210 G St in addresses, directions and structured data.
 - [x] Keep Acuity for scheduling and use tap-to-call for CJ.
 - [x] Include both location maps, exact addresses, directions, phone numbers and weekday hours.
 - [x] Add 18 sourced articles with topic filters, related reading, booking links and article metadata.
@@ -39,9 +39,15 @@ The first command generates the preview files. Pushing them to main updates GitH
 - [x] Generate production-domain canonical and image URLs and an indexable production robots.txt.
 - [x] Include /home and /services along with the six earlier redirects and generate a static 404 page.
 - [ ] Before DNS cutover, select a static host that honors server redirects and 404 status codes. Netlify: deploy the production output directly; _redirects provides forced HTTP 301 rules and 404.html handles missing routes. Vercel: deploy the production output as a static site using the included vercel.json. Do not add an SPA catch-all rewrite. Test every URL, including a made-up path. Lovable's older Vite hosting does not honor these files.
-- [ ] Confirm the exact Sacramento ZIP through USPS and the studio, and reconcile 95811 on the existing site with 95814 in the California housing address inventory: https://www.hcd.ca.gov/housing-elements/docs/sacramento-6th-draft040821.pdf#page=654.
+- [x] USPS ZIP Code Lookup confirmed 1210 G ST, SACRAMENTO CA 95814-1516. Reconcile the existing site’s 95811 at launch. The California address inventory also supports 95814: https://www.hcd.ca.gov/housing-elements/docs/sacramento-6th-draft040821.pdf#page=654.
 - [ ] Ask Oscar or CJ to review the 18 articles and approve their named authorship or review credit. The visible company byline reflects the current record; do not add unverified review claims or invent dates.
 - [ ] Verify each studio's Google Business Profile and update its website link to the corresponding city landing page at domain cutover.
+
+## Browser caching and hosting
+
+- [x] Generate Netlify/Cloudflare Pages `_headers` and Vercel `vercel.json` rules for all shipped assets. Replaceable images, fonts, video, styles and scripts have a seven-day browser cache. HTML, robots and sitemap revalidate at every request.
+- [ ] After deployment, verify HTTP response headers from the production domain with `curl -I` for HTML, an image, a CSS file, a JS file, a font and a video. Cache-Control max-age is the modern equivalent of Expires; a fixed Expires date would grow stale. Third-party resources and GitHub Pages/Lovable host-controlled caching may still be flagged by older audit tools.
+- [ ] Do not use a service worker or HTML meta tags to simulate server-side response headers.
 
 ## Domain cutover
 
