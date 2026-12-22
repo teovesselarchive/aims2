@@ -250,7 +250,7 @@
     price.fromTo('.new-rate',{clipPath:'inset(0% 8% 0% 8% round 24px)'},
       {clipPath:'inset(0% 0% 0% 0% round 0px)'},0)
       .fromTo('.price-scene img',{scale:1.09},{scale:1},0);
-    gsap.fromTo('.followup',{y:0},{y:-26,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
+    gsap.fromTo('.followup',{y:26},{y:0,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
     gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
     gsap.fromTo('.last-frame img',{scale:1.1},{scale:1,ease:'none',
       scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center center',scrub:.25}});

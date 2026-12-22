@@ -133,7 +133,7 @@ def write(route,main):
         js+=['player']
     if route in ('','faqs','therapists','locations'):
         css+=['depth']
-    version='studio9'
+    version='studio10'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">
@@ -185,7 +185,7 @@ def close_section():
     <div class="last-frame" aria-hidden="true"><img src="img/studio-wide.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
      <h2>Get back to <span>moving.</span></h2>
-     <p>Start with a 90-minute session in Elk Grove or Sacramento.</p>
+     <p>Start with a 90-minute session in Elk&nbsp;Grove or Sacramento.</p>
      <div class="actions">{intro('Book my first visit · $150','light')}</div>
     </div></section>"""
 

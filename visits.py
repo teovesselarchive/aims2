@@ -60,7 +60,7 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
 
     <div data-visit-panel="intro" data-title="Intro session" data-step="2" hidden>
       <p class="vr-lead"><strong>90 minutes · $150</strong> for a movement assessment, hands-on treatment and exercises to take home.</p>
-      <p class="vr-note">Our therapists share the same approach to treatment. Most clients simply choose the appointment time that works best for them.</p>
+      <p class="vr-note">All three therapists are trained in the AIMS approach. Most clients choose the appointment time that works best for them.</p>
       <div class="vr-team">
         <article>
           <div><h2>Oscar Olguin</h2><p>{studios}</p></div>
@@ -88,7 +88,10 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
   <figure class="vr-photo">
     <div>
       <img data-visit-photo="start" class="active" src="img/consultation.webp" width="1600" height="1422" alt="Oscar talking through a client’s goals at the start of a visit">
-      <img data-visit-photo="intro" src="img/neck-close.webp" width="1600" height="926" alt="Hands-on neck work during an AIMS session" aria-hidden="true">
+      <picture>
+       <source media="(max-width:800px)" srcset="img/neck-close.webp" width="1600" height="926">
+       <img data-visit-photo="intro" src="img/neck-stretch.webp" width="1120" height="1400" alt="A therapist supporting a client’s neck during treatment" aria-hidden="true">
+      </picture>
     </div>
     <figcaption>
       <a href="locations/">{icon('pin')} {studios}</a>

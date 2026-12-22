@@ -209,7 +209,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .categories button{font-size:14px}
 }
 @media(max-width:500px){
- .categories button{font-size:13px;padding-inline:7px}
+ .categories button{font-size:13px;padding-inline:7px;word-break:keep-all}
  .method-picture{aspect-ratio:1.4}
  .method summary{font-size:17px}
  .method-visual p{font-size:15.5px}
@@ -298,7 +298,7 @@ body:has(#all-reviews[open]){overflow:hidden}
 .rate-amount{margin:clamp(24px,2vw,50px) 0 13px}
 .rate-amount strong{font:400 clamp(126px,12vw,230px)/.86 var(--display);letter-spacing:-.03em}
 .new-rate p{margin-bottom:1.75em;max-width:min(35ch,39vw);font-size:clamp(17px,1.35vw,25px);line-height:1.45;text-wrap:pretty}
-.followup{position:relative;isolation:isolate;margin-top:-32px;background:var(--cream) url(img/grain.svg);border-radius:32px 32px 0 0;padding:clamp(38px,4.4vw,86px) 0;box-shadow:0 -12px 34px #02100b22}
+.followup{position:relative;isolation:isolate;margin-top:-58px;clip-path:inset(-68px 0 0);background:var(--cream) url(img/grain.svg);border-radius:32px 32px 0 0;padding:clamp(38px,4.4vw,86px) 0;box-shadow:0 -12px 34px #02100b22}
 .return-rate,.return-prices,.return-prices>div{display:flex;align-items:center;gap:24px;justify-content:space-between}
 .return-prices{margin:0;gap:clamp(30px,6vw,120px)}
 .return-prices>div{display:grid;gap:0}
@@ -321,7 +321,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .new-rate p{max-width:35ch;font-size:16px}
  .rate-amount{margin:16px 0 8px}
  .rate-amount strong{font-size:clamp(92px,24vw,127px)}
- .followup{border-radius:20px 20px 0 0;margin-top:-20px}
+ .followup{border-radius:20px 20px 0 0;margin-top:-46px}
  .return-rate{display:flex;align-items:start;flex-direction:column;gap:24px}
  .return-rate h3{font-size:28px}
  .return-prices{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}

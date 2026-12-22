@@ -15,7 +15,7 @@ TREATMENTS = [
     ('plunge','Cold plunge','You spend a short time in a tub of chilled water. Ask the Elk Grove team about the temperature, timing and extra cost before adding it to your visit.'),
     ('sauna','Infrared sauna','You sit in a cabin where infrared panels warm your body directly. The Elk Grove team can explain how a session works and what it costs to add one.'),
 ]
-GROUPS = [('Hands-on care',0,4),('Tools & taping',4,9),('Elk Grove extras',9,11)]
+GROUPS = [('Hands‑on care',0,4),('Tools & taping',4,9),('Elk Grove extras',9,11)]
 
 # The four tools without a clear studio photograph are illustrated to avoid
 # representing equipment from another provider as the studio's own.
