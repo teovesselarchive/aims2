@@ -2,6 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, parse_qs
+import hashlib
 import json
 import re
 import subprocess
@@ -52,6 +53,21 @@ def check(folder,live):
         if live:
             assert 'teovesselarchive.github.io' not in page.html,url
         page.one('h1')
+        # Every page in the sitemap shares the same mobile menu and moving banner.
+        page.one('header',**{'class':'mast'})
+        menu=page.one('button',**{'class':'header-menu'})
+        page.one('div',id=menu['aria-controls'])
+        page.one('div',**{'class':'ribbon-window'})
+        page.one('button',**{'class':'ribbon-control'})
+        assert 'phone-locations' not in page.html
+        services=page.find('a',**{'class':'service'})
+        assert len(services)==len({a['href'] for a in services})==11
+        links=[urljoin(SITE,a['href']) for a in page.find('a') if 'data-nav-page-word' in a]
+        assert links==[SITE+k for k in ('#process','#google-reviews','#treatments','#pricing','therapists/','locations/','blog/','faqs/')],(url,links)
+        for name in ('styles.css','dock.css','studio.js','dock.js'):
+            key=hashlib.sha256((folder/name).read_bytes()).hexdigest()[:10]
+            assert f'"{name}?v={key}"' in page.html,(url,name)
+
         titles.add(re.search(r'<title>(.*?)</title>',page.html).group(1))
         descriptions.add(page.one('meta',name='description')['content'])
         base=urljoin(url,page.one('base')['href']) if page.find('base') else url
@@ -132,8 +148,23 @@ def check(folder,live):
     for css in folder.glob('*.css'):
         for resource in re.findall(r'url\(([^)]+)\)',css.read_text()):
             assert (folder/resource).is_file(),resource
-    for name in ['faqs-1','instructors','contact','book','store','membership-subscriptions']:
-        assert (folder/name/'index.html').is_file()
+    # Legacy URLs are immediate redirects. Check the destination and fallback
+    # link, and require its complete page (including header) to pass above.
+    redirects={'contact':'locations/','faqs-1':'faqs/','instructors':'therapists/',
+               'book':'appointments/','store':'appointments/','membership-subscriptions':''}
+    known={folder/url[len(SITE):]/'index.html' for url in urls}
+    for name,target in redirects.items():
+        path=folder/name/'index.html'
+        legacy=Checks(path)
+        expected=SITE+target
+        refresh=legacy.one('meta',**{'http-equiv':'refresh'})['content']
+        assert refresh.startswith('0; url=') and expected in urls,(name,refresh)
+        assert urljoin(SITE+name+'/',refresh[7:])==expected,(name,refresh)
+        assert urljoin(SITE+name+'/',legacy.one('a')['href'])==expected
+        assert legacy.one('link',rel='canonical')['href']==expected
+        known.add(path)
+    assert set(folder.rglob('index.html'))==known,'Unexpected page outside of sitemap or legacy redirects'
+    print(f'{len(urls)} mobile headers with 11 treatments each, {len(redirects)} legacy redirects checked including /contact -> /locations/')
     print('Production' if live else 'Preview',len(urls),'pages,',articles,'cited articles,',len(references),'references checked')
 
 if __name__=='__main__':

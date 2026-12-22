@@ -91,7 +91,6 @@ def announcement():
         return ''.join(f'<a class="service" href="./#tech-{key}">{escape(name)}</a>' for key,name,_ in TREATMENTS[a:b])
     return f"""
 <div class="announce" role="region" aria-label="Studio information">
- <a class="phone-locations" href="locations/">{icon('pin')} Elk Grove &amp; Sacramento</a>
  <div class="ribbon-window"><div class="ribbon">
  <div class="ribbon-part">
    {items(0,3)}
@@ -107,7 +106,12 @@ def announcement():
 def nav(route):
     def menu_group(items,kind):
         return ''.join('<li><a href="'+h+'" data-nav-'+kind+'-word'+(' aria-current="page"' if route+'/'==h else '')+'><span class="word">'+label+'</span></a></li>' for h,label in items)
-    pages = menu_group([('./#process','Our process'),('./#treatments','Treatments'),('./#google-reviews','Reviews'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('blog/','Blog'),('faqs/','FAQs')],'page')
+    links = [('./#process','Our process'),('./#google-reviews','Reviews'),('./#treatments','Treatments'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('blog/','Blog'),('faqs/','FAQs')]
+    pages = menu_group(links,'page')
+    site_links = ''.join(f'<a href="{href}">{text}</a>' for href,text in links)
+    brand = logo('black')
+    if not route:
+        brand = brand.replace('</a>','<img class="on-film" src="img/logo-white.png" width="64" height="64" alt=""></a>')
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=(BASE/'dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Home</a>' if route=='appointments' else button('Book now','appointments/','compact')
@@ -116,9 +120,10 @@ def nav(route):
 {announcement()}
 <header class="mast">
  <div class="liquid" data-persistent-header>
-  {logo('black')}
-  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#treatments">Treatments</a><a href="./#google-reviews">Reviews</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></nav>
-  <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false"><span class="sr-only">Menu</span></button></div>
+  <button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false"><span>Menu</span></button>
+  {brand}
+  <nav aria-label="Site">{site_links}</nav>
+  <div class="nav-actions">{action}</div>
  </div>
 </header>
 {dock}

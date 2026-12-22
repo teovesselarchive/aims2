@@ -230,31 +230,6 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
 @media(max-width:1100px){
  .mast{width:calc(100% - 48px)}
 }
-@media(max-width:1050px){
- .liquid nav{display:none}
- .nav-actions{margin-left:auto;gap:8px}
- .liquid{padding-left:9px}
- .liquid .brand{display:grid;place-items:center;min-width:44px;min-height:44px}
- .header-menu{
-  position:relative;display:grid;place-items:center;flex:0 0 44px;
-  width:44px;height:44px;border-radius:9px;color:var(--deep);
-  background:rgb(14 54 35/.065);box-shadow:inset 0 0 0 1px rgb(14 54 35/.08)
- }
- .header-menu::before,.header-menu::after{
-  content:"";position:absolute;display:block;width:22px;height:2px;
-  background:currentColor;border-radius:2px;transform:translateY(-3.5px);
-  transition:transform .38s var(--ease)
- }
- .header-menu::after{transform:translate(3px,3.5px) scaleX(.73)}
- .header-menu:focus-visible{outline-offset:1px}
- .header-menu:active{transform:scale(.93)}
- .header-menu[aria-expanded=true]::before{transform:rotate(45deg)}
- .header-menu[aria-expanded=true]::after{transform:rotate(-45deg)}
-}
-@media(hover:hover) and (max-width:1050px){
- .header-menu:hover{background:rgb(14 54 35/.13)}
- .header-menu[aria-expanded=false]:hover::after{transform:translateY(3.5px)}
-}
 @media(max-width:767px){
  :root{--nav-h:58px;--nav-gap:12px;--ticker:34px;--gutter:5.25vw;--space:64px}
  .announce{font-size:12px}
@@ -517,29 +492,41 @@ body:has(#quick-visit[open]){overflow:hidden}
  .button-01:is(:hover,:active){scale:1}
 }
 
-@media(max-width:360px){
- .liquid{gap:5px}
- .nav-actions{gap:5px}
- .button-04.compact{padding-inline:13px}
-}
-
-/* Phones get one quiet studio link. No scrolling ticker or layout changes. */
-.phone-locations{display:none}
-@media(max-width:820px),(max-width:1050px) and (pointer:coarse){
- :root{--nav-h:52px;--nav-gap:10px;--ticker:32px;scroll-padding-top:63px;--space:50px}
- .announce{position:relative;justify-content:center}
- body:not(.page-home) .announce,.ribbon-window{display:none}
- .phone-locations{display:flex;align-items:center;gap:6px;font-size:12px;min-height:32px}
- .phone-locations svg{width:14px;height:14px}
- .ribbon-control{position:absolute;inset:0 5px 0 auto;width:44px}
+/* The rotating strip belongs to the page, only the navigation can stick. */
+.on-film{display:none}
+@media(max-width:1050px){
+ :root{--nav-h:54px;--nav-gap:12px;--ticker:32px;scroll-padding-top:66px;--space:clamp(50px,7vw,72px);--side-action:clamp(84px,24vw,104px)}
+ .announce{font-size:12px}
+ .ribbon-part a{padding-inline:18px;gap:7px}
+ .ribbon-part .stars svg{width:12px;height:12px}
+ .ribbon-control{width:36px}
  .ribbon-control .ic{width:14px;height:14px}
  .mast{top:max(7px,env(safe-area-inset-top));margin-top:var(--nav-gap);width:calc(100% - 24px);transition:transform .22s ease-out}
  .mast.out-of-way:not(:has(:focus-visible)):not(:has([aria-expanded=true])){transform:translateY(calc(-100% - 32px - env(safe-area-inset-top)));pointer-events:none}
- .liquid{border-radius:13px;padding:4px 5px 4px 6px;background-color:rgb(243 240 230/.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
- .liquid .brand img{width:38px;height:38px}
- .nav-actions{gap:4px}
- .header-menu{box-shadow:none;background:transparent}
- .button-04.compact{min-height:44px;padding:7px 16px;font-size:14px}
+ .mast[inert]{visibility:hidden}
+ .liquid nav{display:none}
+ .liquid{transition:background-color .18s,box-shadow .18s;display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:5px;border-radius:17px;background:rgb(243 240 230/.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .liquid .brand{display:grid;place-items:center;width:44px;height:44px}
+ .liquid .brand img{width:42px;height:42px}
+ .nav-actions{justify-self:end}
+ .liquid .nav-actions a,.liquid .header-menu{
+  display:flex;justify-content:center;align-items:center;
+  width:var(--side-action);min-height:44px;height:44px;border-radius:12px;
+  padding:0;gap:8px;font-size:14px;line-height:1;font-weight:600;letter-spacing:-.025em
+ }
+ .liquid .header-menu{position:relative}
+ .liquid .header-menu::before{
+  content:"";width:16px;height:5px;border-block:1.6px solid currentColor;box-sizing:content-box
+ }
+ .liquid .header-menu:is(:active,.pressing){background:#0e36231a}
+ .page-home .mast:not(.on-page) .liquid{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .page-home .mast:not(.on-page) .header-menu{color:white;background:rgb(9 34 23/.44);box-shadow:inset 0 0 0 1px #ffffff73;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+ .page-home .mast:not(.on-page) .header-menu:is(:active,.pressing){background:var(--deep)}
+ .page-home .mast:not(.on-page) .brand img:not(.on-film){display:none}
+ .page-home .mast:not(.on-page) .brand .on-film{display:block;width:50px;height:50px;max-width:none}
+ .page-home .mast:not(.on-page) .brand{width:50px;height:44px;align-content:center}
+ .page-home .mast:not(.on-page) .compact{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
+ .page-home .mast:not(.on-page) :focus-visible{outline-color:white}
  .reveal{animation:none}
  .play-disc,.review-head button{backdrop-filter:none;-webkit-backdrop-filter:none}
 }

@@ -5,14 +5,18 @@
   const panel=one('[data-nav-panel]',root), content=one('[data-nav-content]',root);
   const background=all('body > :is(header,main,footer,.announce,.skip)');
   const links=all('a',root);
-  const targets=[...links,toggle];
+  const targets=[toggle,one('.logo',root),one('.dock-book',root),...links.filter(a=>a.closest('li'))];
   const wide=matchMedia('(min-width:1051px)');
   let previousOverflow='';
   let opened=false;
-  all('li',content).forEach((el,i)=>el.style.setProperty('--delay', (65+i*22)+'ms'));
+  all('li',content).forEach((el,i)=>el.style.setProperty('--delay', (30+i*11)+'ms'));
   opener.setAttribute('aria-haspopup','dialog');
   function setMenu(open){
     if(opened===open)return;
+    if(open){
+      const top=one('.mast').getBoundingClientRect().top;
+      root.style.setProperty('--start', Math.max(7,Math.round(top))+'px');
+    }
     opened=open;
     root.dataset.open=String(open);
     opener.setAttribute('aria-expanded',String(open));
@@ -37,6 +41,13 @@
   opener.addEventListener('click',()=>setMenu(true));
   root.addEventListener('click',e=>{
     if(e.target.closest('a,[data-nav-backdrop],[data-nav-toggle]'))setMenu(false);
+    if(!e.target.closest('.dock-book') || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.button!==0)return;
+    const launch=one('.nav-actions [aria-controls="quick-visit"]');
+    if(launch){
+      e.preventDefault();
+      launch.focus({preventScroll:true});
+      launch.click();
+    }
   });
   window.addEventListener('keydown',e=>{
     if(!opened)return;

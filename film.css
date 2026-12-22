@@ -60,13 +60,13 @@
  .under:hover{color:var(--deep)}
 }
 body:has(#all-reviews[open]){overflow:hidden}
-#all-reviews{background:var(--cream);border:none;border-radius:18px;color:var(--ink);padding:0;width:min(1000px,94vw);max-height:86svh;overscroll-behavior:contain}
+#all-reviews{background:var(--cream);border:none;border-radius:18px;color:var(--ink);padding:0;width:min(1000px,94vw);max-height:86svh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #all-reviews[open]{animation:enter .45s var(--ease)}
 #all-reviews::backdrop{background:rgb(3 22 14/.67);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .review-head{position:sticky;top:0;z-index:5;justify-content:space-between;background:var(--cream);border-bottom:1px solid var(--line);padding:18px clamp(14px,3vw,40px)}
 .review-head h2{font-size:clamp(24px,4vw,48px)}
 .review-head button{flex:none}
-.review-feed{padding:22px clamp(14px,3vw,40px)}
+.review-feed{padding:22px clamp(18px,3vw,40px);overflow-x:clip}
 .fallback{gap:8px 20px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 
 /* Separate interviews from the attributed Google review reader. */
@@ -256,6 +256,11 @@ body:has(#all-reviews[open]){overflow:hidden}
 #all-reviews :is(.es-rating-item-filled,.es-rating-item-filled path,.es-rating-stars-item-filled,.es-rating-stars-item-filled svg,.es-rating-stars-item-filled path){color:var(--primary)!important;fill:var(--primary)!important}
 #all-reviews .es-text-shortener-control{color:var(--primary)!important;font-weight:600!important}
 #all-reviews .es-carousel-arrow-control{background:var(--deep)!important}
+@media(max-width:820px){
+ #all-reviews[open]{animation:enter .22s var(--ease)}
+ #all-reviews::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .review-head{padding-block:10px}
+}
 #all-reviews :is(.es-review-author-name,.es-rating-value){color:var(--deep)!important}
 #stories,.process,#pricing{scroll-margin-top:-42px}
 #reviews-title{scroll-margin-top:30px}
@@ -319,7 +324,11 @@ body:has(#all-reviews[open]){overflow:hidden}
 
 @media(max-width:820px){
  .page-home #treatments,.page-home #google-reviews,.page-home .process,.page-home #pricing,.page-home #stories{scroll-margin-top:0}
- .film-foot{display:none}
+
+ .film-foot{bottom:12px}
+ .film-places{font-size:13px;gap:10px}
+ .film-places a{display:flex;align-items:center;min-height:44px}
+ .film-places .ic{display:none}
  .help .concerns{margin:20px 0 8px}
  .help .concerns summary{font-size:17px;padding-block:16px}
  .help .section-head,.help h2{letter-spacing:-.05em}
@@ -348,4 +357,10 @@ body:has(#all-reviews[open]){overflow:hidden}
  .methods{padding-block:44px}
  .methods .method-intro h2,.help h2{font-size:clamp(31px,8.5vw,48px)}
  .method p,.concerns details p{font-size:16px}
+}
+
+@media(max-height:610px) and (max-width:820px){.film-foot{display:none}}
+
+@media(max-width:1050px){
+ .opening::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:158px;background:linear-gradient(#031b11a6,transparent)}
 }

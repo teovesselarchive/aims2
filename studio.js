@@ -10,11 +10,19 @@ fitFooter();
 shortFooter.addEventListener('change',fitFooter);
 // Keep the header's place in layout. Bring it back when the reader scrolls up.
 const mast=one('.mast');
-const compactHeader=matchMedia('(max-width:820px), (max-width:1050px) and (pointer:coarse)');
-let edge=0, tucked=false;
+const compactHeader=matchMedia('(max-width:1050px)');
+let edge=0, tucked=false, onPage=false;
+function headerSurface(y){
+  const past=y>100;
+  if(onPage===past)return;
+  onPage=past;
+  mast.classList.toggle('on-page',past);
+}
 function tuckHeader(){
   const y=Math.max(0,window.scrollY);
   const hide=y>100 && (tucked?y>edge-26:y>edge+18);
+  // Keep the film treatment during the exit. Change it before re-entry.
+  if(!hide)headerSurface(y);
   if(hide!==tucked){
     tucked=hide;
     edge=y;
@@ -25,6 +33,7 @@ function trackHeader(){
   window.removeEventListener('scroll',tuckHeader);
   edge=Math.max(0,window.scrollY);
   tucked=false;
+  headerSurface(edge);
   mast.classList.remove('out-of-way');
   if(compactHeader.matches)window.addEventListener('scroll',tuckHeader,{passive:true});
 }
@@ -156,7 +165,8 @@ windowEl.addEventListener('focusout',e=>{
   if(!windowEl.contains(e.relatedTarget)) windowEl.scrollLeft=0;
 });
 function tickerSpeed(){
-  if(!compactHeader.matches) strip.style.setProperty('--speed',segment.offsetWidth/44+'s');
+  const pxPerSecond=compactHeader.matches?34:44;
+  strip.style.setProperty('--speed',segment.offsetWidth/pxPerSecond+'s');
 }
 document.fonts.ready.then(tickerSpeed);
 compactHeader.addEventListener('change',tickerSpeed);
@@ -184,12 +194,13 @@ all('.liquid nav a').forEach(a=>{
     picker.style.setProperty('--q-right',Math.max(14,document.documentElement.clientWidth-rect.right)+'px');
     picker.style.setProperty('--q-top',rect.bottom+10+'px');
   }
-  launch.addEventListener('click',e=>{
+  function showPicker(e){
     if(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.button!==0)return;
     e.preventDefault();
     position();
     picker.showModal();
-  });
+  }
+  launch.addEventListener('click',showPicker);
   picker.addEventListener('click',e=>{
     if(e.target===picker || e.target.closest('button')) picker.close();
   });
@@ -254,7 +265,7 @@ all('.accordion input.toggle').forEach(input=>{
 // layout on scroll. The header has no section links on smaller screens.
 if(film && 'IntersectionObserver' in window){
   const links=all('.liquid nav a[href^="#"]');
-  const sections=all('#process,#treatments,#google-reviews,#pricing,#faq');
+  const sections=all('#process,#google-reviews,#treatments,#pricing,#faq');
   const desktop=matchMedia('(min-width:1051px)');
   let marker,height,previous;
   function highlight(key){
