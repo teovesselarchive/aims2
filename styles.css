@@ -195,22 +195,38 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
 }
 @media(max-width:1050px){
  .liquid nav{display:none}
- .header-menu{display:flex;min-height:44px;align-items:center;font-size:15px;font-weight:600;padding:0 6px}
- .header-menu::after{content:"";width:16px;height:6px;border-block:1.6px solid currentColor;margin-left:10px}
- .nav-actions{width:100%;flex-direction:row-reverse}
+ .nav-actions{margin-left:auto;gap:8px}
  .liquid{padding-left:9px}
- .nav-actions .header-menu{margin-right:auto;padding:0}
+ .liquid .brand{display:grid;place-items:center;min-width:44px;min-height:44px}
+ .header-menu{
+  position:relative;display:grid;place-items:center;flex:0 0 44px;
+  width:44px;height:44px;border-radius:9px;color:var(--deep);
+  background:rgb(14 54 35/.065);box-shadow:inset 0 0 0 1px rgb(14 54 35/.08)
+ }
+ .header-menu::before,.header-menu::after{
+  content:"";position:absolute;display:block;width:22px;height:2px;
+  background:currentColor;border-radius:2px;transform:translateY(-3.5px);
+  transition:transform .38s var(--ease)
+ }
+ .header-menu::after{transform:translate(3px,3.5px) scaleX(.73)}
+ .header-menu:focus-visible{outline-offset:1px}
+ .header-menu:active{transform:scale(.93)}
+ .header-menu[aria-expanded=true]::before{transform:rotate(45deg)}
+ .header-menu[aria-expanded=true]::after{transform:rotate(-45deg)}
  .credits a:last-child{margin-left:0}
+}
+@media(hover:hover) and (max-width:1050px){
+ .header-menu:hover{background:rgb(14 54 35/.13)}
+ .header-menu[aria-expanded=false]:hover::after{transform:translateY(3.5px)}
 }
 @media(max-width:767px){
  :root{--nav-h:58px;--nav-gap:12px;--ticker:34px;--gutter:5.25vw;--space:64px}
  .announce{font-size:12px}
- .mast{width:calc(100% - 28px);top:10px;margin-top:var(--nav-gap)}
+ .mast{width:calc(100% - 28px);top:max(10px,env(safe-area-inset-top));margin-top:var(--nav-gap)}
  .liquid{border-radius:12px;gap:12px;padding:6px 7px 6px 10px}
  .liquid .brand img{width:41px;height:41px;max-width:none}
  .button-04.compact{min-height:44px;padding:8px 15px}
  .button-04{font-size:14px;gap:13px;min-height:50px;padding-inline:19px}
- .header-menu{font-size:14px}
  .play-disc{width:42px;height:42px;bottom:11px;left:11px}
  .play-disc .ic{width:20px;height:20px}
  .section-head,.payment{gap:8px;flex-direction:column;align-items:start}
@@ -233,10 +249,6 @@ footer::before{opacity:.14;background-size:91% auto;mask-image:linear-gradient(t
   footer{padding-bottom:40px}
 }
 
-@media(max-width:360px){
- .nav-actions{gap:8px}
- .header-menu::after{display:none}
-}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .ribbon-window{overflow:auto;scrollbar-width:none}

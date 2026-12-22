@@ -24,6 +24,7 @@ function navigation03(scope = document) {
   const toggle = root.querySelector("[data-nav-toggle]");
 
   if (
+    !headerMenu ||
     !backdrop ||
     !panel ||
     !dock ||
@@ -126,11 +127,20 @@ function navigation03(scope = document) {
     isOpen = open;
     root.dataset.open = String(open);
     syncDock();
+    if (open) {
+      root.setAttribute("role", "dialog");
+      root.setAttribute("aria-modal", "true");
+      root.setAttribute("aria-label", "Site menu");
+    } else {
+      root.removeAttribute("role");
+      root.removeAttribute("aria-modal");
+      root.removeAttribute("aria-label");
+    }
     headerMenu.setAttribute('aria-expanded',String(open));
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    panel.setAttribute("aria-hidden", String(!open));
     panel.inert = !open;
+    panel.setAttribute("aria-hidden", String(!open));
     document.documentElement.style.overflow = open ? "hidden" : originalOverflow;
   };
 
@@ -273,9 +283,10 @@ function navigation03(scope = document) {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const outside = [...document.querySelectorAll('body > :is(header,main,footer,.announce,.skip)')];
   let opener;
-  const open = () => {
+  const open = (trigger) => {
     if (isOpen) return;
-    opener = document.activeElement === headerMenu ? headerMenu : toggle;
+    // Touch activation on Safari need not move focus to the pressed button.
+    opener = trigger;
     setState(true);
     toggle.focus({preventScroll:true});
     outside.forEach(el=>el.inert=true);
@@ -288,8 +299,10 @@ function navigation03(scope = document) {
     if (!isOpen) return;
     setState(false);
     outside.forEach(el=>el.inert=false);
-    opener?.focus({preventScroll:true});
-    syncDock();
+    const returnTo = opener === headerMenu && headerMenu.offsetWidth
+      ? headerMenu
+      : scope.querySelector(".mast .nav-actions a");
+    returnTo?.focus({preventScroll:true});
     if (reduceMotion.matches) syncVisuals();
     else createClosingAnimation().play(0);
   };
@@ -306,20 +319,28 @@ function navigation03(scope = document) {
     resizeFrame = window.requestAnimationFrame(syncVisuals);
   };
 
-  toggle.addEventListener("click", () => (isOpen ? close() : open()), {
+  toggle.addEventListener("click", () => (isOpen ? close() : open(toggle)), {
     signal,
   });
   allLinks.forEach(link=>link.addEventListener("click",close,{signal}));
+  logo.addEventListener("click",close,{signal});
   root.querySelector(".dock-book").addEventListener("click",close,{signal});
-  headerMenu.addEventListener("click",open,{signal});
+  headerMenu.setAttribute("aria-haspopup", "dialog");
+  headerMenu.addEventListener("click",()=>open(headerMenu),{signal});
   backdrop.addEventListener("click", close, { signal });
   window.addEventListener("resize", onResize, { signal });
   window.addEventListener(
     "keydown",
     (event) => {
       if (!isOpen) return;
-      if (event.key === "Escape") close();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
       if (event.key === "Tab") {
+        // Finish the reveal before keyboard focus can land on a clipped row.
+        if (activeTimeline?.isActive()) syncVisuals();
         const focusable = [...allLinks,logo,root.querySelector(".dock-book"),toggle];
         const at = focusable.indexOf(document.activeElement);
         const next = (at + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length;

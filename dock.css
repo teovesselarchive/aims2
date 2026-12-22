@@ -4,7 +4,7 @@
   --link-hover-ease: cubic-bezier(0.19, 1, 0.22, 1);
   --link-dim-duration: 300ms;
   --link-dim-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --link-dim-opacity: 0.32;
+  --link-dim-opacity: 0.74;
   --bar-height: 54px;
   --closed-width: 320px;
   --open-width: 500px;
@@ -59,7 +59,10 @@
     z-index: 1;
     visibility: hidden;
     pointer-events: none;
-    background: transparent;
+    background: rgb(5 24 16 / .34);
+    opacity: 0;
+    transition: opacity .25s, visibility .25s;
+    touch-action: none;
   }
 
   .dock {
@@ -104,20 +107,21 @@
         .menu-content {
           position: absolute;
           inset: 0;
-          padding: 42px 44px calc(var(--bar-height) + 32px);
+          padding: 32px 36px 12px;
           visibility: hidden;
           pointer-events: none;
           opacity: 0;
 
           @media (max-width: 767px) {
-            padding: 40px 32px calc(var(--bar-height) + 28px);
+            padding: 24px clamp(14px,5vw,28px) 12px;
           }
 
           .pages,
           .socials {
-            &:has(a:hover) a:not(:hover) .word,
-            &:has(a:focus-visible) a:not(:focus-visible) .word {
-              opacity: var(--link-dim-opacity);
+            @media (hover: hover) {
+              &:has(a:hover) a:not(:hover,[aria-current]) .word {
+                opacity: var(--link-dim-opacity);
+              }
             }
 
             li {
@@ -128,17 +132,24 @@
               --hover-line-width: 0.45em;
               --hover-link-shift: 0.7em;
               position: relative;
-              display: inline-block;
+              display: flex;
+              align-items: center;
+              min-height: 44px;
+              padding-inline: 8px;
+              border-radius: 7px;
+              transition: background-color .22s;
               overflow: visible;
               color: inherit;
               line-height: inherit;
               pointer-events: auto;
-              vertical-align: top;
+
+              &:focus-visible { outline-offset: -2px; }
+              &:active { background-color: rgb(255 255 255 / .1); }
 
               &::before {
                 position: absolute;
                 top: 50%;
-                left: 0;
+                left: 8px;
                 width: var(--hover-line-width);
                 height: 2px;
                 content: "";
@@ -183,24 +194,25 @@
             display: block;
             width: 100%;
             height: 1px;
-            margin-top: 28px;
+            margin-top: 16px;
             background: rgb(255 255 255 / 24%);
             transform: scaleX(0);
             transform-origin: left center;
             will-change: transform;
 
             @media (max-width: 767px) {
-              margin-top: 24px;
+              margin-top: 12px;
             }
           }
 
           .socials {
-            margin-top: 32px;
+            margin-top: 16px;
+            a { color: var(--sage); }
             font-size: 18px;
             line-height: 1.45;
 
             @media (max-width: 767px) {
-              margin-top: 28px;
+              margin-top: 12px;
               font-size: 17px;
             }
           }
@@ -225,14 +237,16 @@
       border-radius: 999px;
 
       .logo {
-        display: block;
-        width: 38px;
-        height: 38px;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
         will-change: transform;
         img {
           display: block;
-          width: 100%;
-          height: 100%;
+          width: 38px;
+          height: 38px;
           fill: currentColor;
         }
       }
@@ -280,6 +294,7 @@
     .backdrop {
       visibility: visible;
       pointer-events: auto;
+      opacity: 1;
     }
 
     .dock {
@@ -303,15 +318,14 @@
 .navigation-03 .dock-book svg{width:14px;transition:transform .35s var(--ease)}
 .navigation-03 .dock-book:hover svg{transform:translate(2px,-2px)}
 .navigation-03 .toggle{font-size:15px!important;font-weight:600!important}
-.navigation-03 .socials a{color:var(--sage)}
 .navigation-03 .bar{font-size:14px}
-.navigation-03 .pages [aria-current=page]{color:var(--accent)}
+.navigation-03 .dock .menu-shell .surface .menu-content .pages a[aria-current=page]{color:var(--accent)}
 .navigation-03[data-open=true] .dock-book{transform:translateY(-12px)}
 .navigation-03 .dock-book{transition:transform .5s var(--ease)}
 .navigation-03 .dock .menu-shell .surface .menu-content{bottom:calc(var(--bar-height) + 27px);padding-bottom:12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
 @media(max-width:767px){
  .navigation-03 .dock{bottom:max(16px,env(safe-area-inset-bottom))}
- .navigation-03{--panel-height:min(540px, calc(100svh - 22px - max(16px,env(safe-area-inset-bottom))))}
+ .navigation-03{--panel-height:min(540px, calc(100svh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom))))}
  .navigation-03 .dock .bar .toggle{padding-inline:17px}
 }
 @media(max-height:570px){

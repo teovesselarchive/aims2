@@ -236,7 +236,15 @@
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
     gsap.from('.hero-body > *',{y:12,opacity:.8,duration:.5,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'});
-    gsap.from('.interview',{y:36,clipPath:'inset(10% 0 0 0 round 12px)',duration:1.05,stagger:.12,ease:'power3.out',clearProps:'transform,clipPath',scrollTrigger:{trigger:'.voices',start:'top 92%',once:true}});
+    // The portraits travel independently from the woven strip behind them.
+    all('.interview').forEach((shot,i)=>{
+      gsap.fromTo(shot,{yPercent:i?9:4},{yPercent:i?-6:-2,ease:'none',
+        scrollTrigger:{trigger:shot,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    gsap.fromTo('.sweep > div',{yPercent:-1},{yPercent:7,ease:'sine.inOut',
+      scrollTrigger:{trigger:'.proof',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo('.detail-shot',{yPercent:10},{yPercent:-9,ease:'none',
+      scrollTrigger:{trigger:'.help',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.fromTo('.sequence',{clipPath:'inset(0% 9% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.process',start:'top 96%',end:'top 40%',scrub:.35}});
     gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
@@ -246,7 +254,13 @@
       gsap.from(card.children,{y:18,opacity:0,duration:.7,stagger:.055,delay:i*.065,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:card,start:'top 93%',once:true}});
     });
     gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
-    gsap.from('.closer .wrap',{y:36,duration:.9,opacity:0,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.closer',start:'top 91%',once:true}});
+    // Open the last frame as the visitor reaches the booking link.
+    const finish=gsap.timeline({defaults:{ease:'sine.inOut'},
+      scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center 61%',scrub:true}});
+    finish.fromTo('.last-frame',{clipPath:'polygon(26% 0%, 85% 0%, 78% 100%, 19% 100%)'},
+      {clipPath:'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'},0)
+      .fromTo('.last-frame img',{scale:1.12},{scale:1},0)
+      .fromTo('.closer .wrap',{y:24,opacity:0},{y:0,opacity:1,duration:.25},.17);
   });
   document.fonts.ready.then(()=>{
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
@@ -279,11 +293,11 @@
       section.dataset.stY=String(ctx.conditions.mobile?Math.round(wide*.3):wide);
     }
     sectionTransition01();
-    // Open each green section from the same rounded crop as the image frame.
-    all('.process,#faq').forEach(panel=>{
+    // The walkthrough opens from a framed still to a full-bleed image.
+    all('.process').forEach(panel=>{
       const gutter=ctx.conditions.mobile?3:5.2;
-      gsap.fromTo(panel,{clipPath:'inset(0% '+gutter+'% 0% '+gutter+'% round 24px)'},
-        {clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',
+      gsap.fromTo(panel,{clipPath:'inset(30px '+gutter+'% 0px '+gutter+'% round 24px)'},
+        {clipPath:'inset(0px 0% 0px 0% round 0px)',ease:'none',
         scrollTrigger:{trigger:panel,start:'top 100%',end:'top 58%',scrub:.18}});
     });
   });

@@ -91,7 +91,7 @@ def nav(route):
  <div class="liquid" data-persistent-header>
   {logo('black')}
   <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#treatments">Treatments</a><a href="./#google-reviews">Reviews</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
-  <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
+  <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false"><span class="sr-only">Menu</span></button></div>
  </div>
 </header>
 {dock}
@@ -131,7 +131,9 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='studio5'
+    if route in ('','faqs','therapists','locations'):
+        css+=['depth']
+    version='studio6'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">
@@ -179,9 +181,11 @@ def questions(faq):
         </div>""")
     return '<div class="accordion questions"><div class="list">'+''.join(rows)+'</div></div>'
 def close_section():
-    return f"""<section class="closer"><div class="wrap">
+    return f"""<section class="closer">
+    <div class="last-frame" aria-hidden="true"><img src="img/work.webp" width="825" height="1467" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
     <h2>Book your first visit</h2><div><p>90 minutes for a movement assessment, hands-on treatment and exercises to take home.</p>
-    <div class="actions">{intro('Book my intro session · $150')}</div></div>
+    <div class="actions">{intro('Book my intro session · $150','light')}</div></div>
     </div></section>"""
 
 def interview(num,name,length):
@@ -220,7 +224,9 @@ write('',f"""
  </div>
 </section>
 
-<section id="stories" class="proof" aria-labelledby="stories-title"><div class="wrap">
+<section id="stories" class="proof" aria-labelledby="stories-title">
+ <div class="sweep" aria-hidden="true"><div></div></div>
+ <div class="wrap">
  <h2 id="stories-title">Client stories</h2>
  <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
 </div></section>
@@ -236,7 +242,7 @@ write('',f"""
 </section>
 {treatment_guide(icon)}
 <section class="stone voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
- <div class="proof-title"><h2 id="reviews-title">Google reviews</h2>
+ <div class="proof-title"><h2 class="sr-only" id="reviews-title">Google reviews</h2>
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
  </div>
    <div class="reviews" aria-label="Featured Google reviews" aria-roledescription="carousel" role="region">
@@ -264,13 +270,16 @@ write('',f"""
   </div>
   <a class="link" href="#treatments">Explore treatments</a>
  </div>
- <div class="photo-team"><img loading="lazy" src="img/calf.webp" alt="An AIMS therapist working on a client’s calf in the Elk Grove studio">
+ <div class="treatment-pair"><div class="photo-team"><img loading="lazy" src="img/calf.webp" alt="An AIMS therapist working on a client’s calf in the Elk Grove studio">
  {button('Meet the therapists','therapists/','light')}</div>
+ <img class="detail-shot" src="img/hand.webp" width="825" height="1467" alt="" loading="lazy" decoding="async">
+ </div>
 </section>
 <section id="pricing" class="space" aria-labelledby="rates-title"><div class="wrap">
  <div class="section-head"><h2 id="rates-title">Session pricing</h2><p>Pay per visit. No memberships.</p></div>
  <div class="rate-sheet">
   <article class="rate new-rate dark woven">
+   <img class="rate-emblem" width="68" height="68" alt="" loading="lazy" src="img/logo-white.png">
    <h3>First visit</h3>
    <p>Start with an assessment, hands-on treatment and exercises to take home.</p>
    <div class="rate-amount"><strong>$150</strong><span>90 minutes</span></div>
@@ -279,7 +288,7 @@ write('',f"""
   </article>
   <article class="rate return-rate">
    <h3>Return visit</h3>
-   <p>Choose 60 minutes for $125 or 90 minutes for $175. We’ll pick up where you left off.</p>
+   <p>We’ll check what’s changed since your last visit. Choose 60 minutes for $125 or 90 minutes for $175.</p>
    <div class="rate-amount" aria-live="polite" aria-atomic="true">
     <strong data-total>$125</strong><span data-duration>60 minutes</span>
    </div>
