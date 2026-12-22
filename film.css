@@ -164,7 +164,7 @@ body:has(#all-reviews[open]){overflow:hidden}
 #all-reviews .es-header-write-review-button{background:var(--deep)!important;border-radius:7px!important;color:white!important}
 #all-reviews .es-header-write-review-button:hover{background:var(--primary)!important}
 #all-reviews .es-review-background-container{background:white!important;border-radius:10px!important}
-#all-reviews :is(.es-rating-item-filled,.es-rating-stars-item-filled,.es-rating-stars-item-filled svg,.es-rating-stars-item-filled path){color:var(--primary)!important;fill:var(--primary)!important}
+#all-reviews :is(.es-rating-item-filled,.es-rating-item-filled path,.es-rating-stars-item-filled,.es-rating-stars-item-filled svg,.es-rating-stars-item-filled path){color:var(--primary)!important;fill:var(--primary)!important}
 #all-reviews .es-text-shortener-control{color:var(--primary)!important;font-weight:600!important}
 #all-reviews .es-carousel-arrow-control{background:var(--deep)!important}
 #all-reviews :is(.es-review-author-name,.es-rating-value){color:var(--deep)!important}

@@ -23,6 +23,11 @@
       if (!score || !count) return;
       all('[data-score]').forEach(el=>el.textContent=score[1]+' on Google');
       all('[data-count]').forEach(el=>el.textContent=count[1]+' reviews');
+      all('[data-score]').forEach(el=>{
+        all('.stars svg',el.parentElement).forEach((star,i)=>{
+          star.style.setProperty('--unfilled',Math.min(100,Math.max(0,(i+1-Number(score[1]))*100))+'%');
+        });
+      });
       observer.disconnect();
     });
     observer.observe(widget,{childList:true,subtree:true});
