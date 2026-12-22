@@ -32,6 +32,14 @@
     indicator.textContent = 'Step ' + step + ' of ' + total;
     back.hidden = current === 'start';
     const previous = history.state?.aimsVisitFrom;
+    const shortcut = !previous && (current === 'intro' || current === 'returning');
+    progress.hidden = shortcut;
+    if (shortcut) indicator.textContent = current === 'intro' ? 'First visit' : 'Return visit';
+    guide.querySelectorAll('[data-visit-photo]').forEach(photo=>{
+      const isShown = photo.dataset.visitPhoto === current;
+      photo.classList.toggle('active',isShown);
+      photo.setAttribute('aria-hidden',!isShown);
+    });
     back.href = urlFor(panels.has(previous) ? previous : 'start');
     back.querySelector('span').textContent = previous ? 'Back' : 'Change visit type';
 

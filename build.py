@@ -73,16 +73,16 @@ def announcement():
 </div>"""
 def nav(route):
     def menu_group(items,kind):
-        return ''.join('<li><a href="'+h+'" data-nav-'+kind+'-word'+(' aria-current="page"' if route==h else '')+'><span class="word">'+label+'</span></a></li>' for h,label in items)
-    pages = menu_group([('appointments/','Book a session'),('./#process','Our process'),('./#pricing','Pricing'),('therapists','Therapists'),('locations','Locations'),('faqs','FAQs')],'page')
+        return ''.join('<li><a href="'+h+'" data-nav-'+kind+'-word'+(' aria-current="page"' if route+'/'==h else '')+'><span class="word">'+label+'</span></a></li>' for h,label in items)
+    pages = menu_group([('./#stories','Reviews'),('./#process','Our process'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('faqs/','FAQs')],'page')
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=Path('dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Home</a>' if route=='appointments' else button('Book now','appointments/','compact','arrow')
     return f"""
 <a class="skip" href="{route+'/' if route else './'}#content">Skip to content</a>
 {announcement()}
-<header class="mast" data-persistent-header>
- <div class="liquid">
+<header class="mast">
+ <div class="liquid" data-persistent-header>
   {logo('black')}
   <nav aria-label="Site"><a href="./#stories">Reviews</a><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
   <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
@@ -124,7 +124,7 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='studio5'
+    version='studio6'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-fade-transition>
@@ -176,7 +176,7 @@ def case_photo(n):
     # The existing cover includes oversized yellow lettering across the wall.
     # Crop to the interview portrait, following the subject's silhouette at the top.
     return """<svg class="interview-b" viewBox="205 0 288 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><clipPath id="portrait-crop"><path d="M0 156 H280 Q283 152 292 151 Q290 130 302 112 L312 101 L321 93 L324 78 Q320 58 331 46 Q344 32 365 31 Q385 30 400 50 L403 79 L421 108 Q437 122 427 151 L425 159 Q433 177 416 199 L408 203 L407 237 L451 253 L479 268 L509 274 L542 357 L550 360 H0 Z"/></clipPath>
+      <defs><clipPath id="portrait-crop"><path d="M0 156 H280 Q283 152 292 151 Q290 130 302 112 L312 101 L321 93 L324 78 Q320 58 331 46 Q344 32 362 32 Q383 34 399 52 L402 79 L421 108 Q437 122 427 151 L425 159 Q433 177 416 199 L408 203 L407 237 L451 253 L479 268 L509 274 L542 357 L550 360 H0 Z"/></clipPath>
       <linearGradient id="wall"><stop stop-color="#103f54"/><stop offset="1" stop-color="#0c354b"/></linearGradient></defs>
       <rect x="205" width="288" height="360" fill="url(#wall)"/>
       <image href="img/1213406676.jpg" width="640" height="360" clip-path="url(#portrait-crop)"/>
@@ -207,7 +207,7 @@ write('',f"""
  <div class="hero-body">
   <h1 id="studio-title"><span>AIMS Sports</span> <span>Recovery</span></h1>
   <p>Assessment-first sports massage &amp; manual therapy</p>
-  <div class="actions">{intro('Book 90 min · $150','light')}{call('Free 10-min call')}</div>
+  <div class="actions">{intro('Book 90-min intro · $150','light')}{call('Free 10-min call')}</div>
  </div>
  <div class="film-foot">
   <div class="film-places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
@@ -220,7 +220,7 @@ write('',f"""
 
 <section id="stories" class="proof wrap" aria-label="Clients at AIMS">
  <div class="proof-title">
-   <h2>In their words</h2>
+   <h2 id="reviews-title">In their words</h2>
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
  </div>
  <div class="social-proof">
@@ -232,8 +232,8 @@ write('',f"""
     <button class="under" data-all-reviews>Read more reviews</button></div>
    </div>
  </div>
- <dialog id="all-reviews" aria-labelledby="reviews-title">
-  <div class="review-head"><h2 id="reviews-title">Google reviews</h2><button aria-label="Close reviews">{icon('close')}</button></div>
+ <dialog id="all-reviews" aria-labelledby="feed-title">
+  <div class="review-head"><h2 id="feed-title">Google reviews</h2><button aria-label="Close reviews">{icon('close')}</button></div>
   <div class="review-feed"><div class="elfsight-app-7a53d1b5-dc8c-4929-8df3-22d00d682f90" data-elfsight-app-lazy></div>
   <p class="fallback"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Elk+Grove+CA">Elk Grove on Google {icon('arrow')}</a>
   <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=AIMS+Sports+Recovery+Sacramento+CA">Sacramento on Google {icon('arrow')}</a></p></div>

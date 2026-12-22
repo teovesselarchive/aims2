@@ -1,4 +1,4 @@
-/* Appointments */
+/* Therapist and studio directories */
 .directory {
   --hairline: 1px solid rgb(14 54 35 / .25);
   --space: clamp(24px,4vw,80px);
@@ -121,12 +121,6 @@
   min-height: 235px;
   background: var(--stone);
 }
-@media (prefers-reduced-motion:no-preference) {
-
-
-
-  @keyframes visit-in { from { opacity: 0; transform: translateY(8px); } }
-}
 @media (max-width: 1050px) {
 
   .studio-info { flex-direction: column; }
@@ -135,8 +129,6 @@
   .studio-list,.team-list,.profile:first-child { grid-template-columns: minmax(0,1fr); }
 
   .directory h1 { font-size: 16.3vw; font-size: 18.5cqi; }
-
-
   .directory-head { flex-direction: column; align-items: flex-start; padding-bottom: 6px; }
   .directory-head nav { margin-top: 4px; }
   .directory h2,.profile:first-child h2 { font-size: 13vw; font-size: 15cqi; }
@@ -147,9 +139,4 @@
   .studio-info { flex-direction: row; margin-top: .8rem; }
   .studio .actions { padding-block: 1.25rem; }
   .studio .actions { gap: 14px 20px; }
-}
-@media (max-width: 420px) {
-
-
-
 }

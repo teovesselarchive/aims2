@@ -12,7 +12,7 @@
 .hero-body p{font-size:clamp(17px,1.48vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.35;text-wrap:balance;margin:10px auto 0;text-shadow:0 2px 12px #0009,0 1px 3px #0006}
 .hero-body .actions{margin-top:clamp(26px,2.6vw,48px);gap:10px;justify-content:center;text-shadow:none}
 .hero-body .button-04,.hero-body .call{min-height:54px}
-.hero-body .call,.film-toggle{background:rgb(14 54 35/.35);box-shadow:inset 0 0 0 1px #ffffff73,inset 0 1px 1px #ffffff40;color:white;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-body .call,.film-toggle{background:rgb(14 54 35/.5);box-shadow:inset 0 0 0 1px #ffffff73,inset 0 1px 1px #ffffff40;color:white;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .hero-body .call{padding:0 23px;border-radius:7px;text-shadow:0 1px 2px #0002}
 .hero-body .call:hover,.film-toggle:hover{background:var(--deep)}
 .hero-body .call span{background:none}
@@ -91,7 +91,7 @@ body:has(#all-reviews[open]){overflow:hidden}
 .steps summary,.concerns summary{padding:1em 0}
 .steps details p,.concerns details p{max-width:52ch;font-size:clamp(15px,1.1vw,20px);line-height:1.54}
 .steps details p{padding-left:calc(1.35em + 20px);color:var(--sage)}
-.photo-team{display:flex;align-items:end;justify-content:start;padding:5%;border-radius:14px;aspect-ratio:1.12}
+.photo-team{display:flex;align-items:end;justify-content:start;padding:5%;border-radius:14px;min-width:0;width:100%;min-height:0;align-self:stretch}
 .photo-team img{height:110%;top:-5%}
 .help-copy>.call{font-size:clamp(15px,1.2vw,20px)}
 @media(max-width:1050px){
@@ -115,8 +115,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .process{padding-top:var(--gutter)}
  .first{padding-top:36px}
  .first h2 br,.help h2 br{display:none}
- .first h2 br:after,.help h2 br:after{content:" "}
- .photo-team{aspect-ratio:1.35;margin-top:26px}
+  .photo-team{aspect-ratio:1.35;margin-top:26px;align-self:start}
  .steps,.concerns{margin-bottom:22px}
 }
 @media(max-width:650px){
@@ -125,7 +124,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .hero-body h1{font-size:clamp(69px,18.4vw,104px);line-height:.87}
  .hero-body h1 span{display:block}
  .hero-body p{font-size:16px;margin-top:14px;max-width:29ch}
- .hero-body .actions{flex-direction:column;gap:8px;width:min(75%,235px);margin-top:23px}
+ .hero-body .actions{flex-direction:column;gap:8px;width:min(88%,253px);margin-top:23px}
  .hero-body .button-04,.hero-body .call{justify-content:center;min-height:49px;width:100%}
  .film-places{font-size:13px;gap:9px}
  .film-toggle{width:42px;height:42px}
@@ -138,6 +137,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .proof-title{margin-bottom:14px}
  .proof{padding-top:48px}
  .proof-title h2,.first h2,.help h2{font-size:13.2vw}
+ .first h2{font-size:12.15vw}
  .quote figcaption{margin-top:18px}
  .quote-tools{padding-top:15px;gap:12px}
  .under{font-size:13px}
@@ -153,6 +153,24 @@ body:has(#all-reviews[open]){overflow:hidden}
  .film-places{gap:8px}
  .under,.score{font-size:12px}
  .hero-body h1{font-size:18.8vw}
+ .hero-body .button-04{padding-inline:10px;font-size:13px}
  .first .button-04{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.timeline{display:none}}
+
+/* The widget owns its review text, attribution, Google marks and links. */
+#all-reviews .es-embed-root{font-family:Inter,sans-serif!important}
+#all-reviews .es-header-container{background:var(--stone)!important;border-radius:10px!important}
+#all-reviews .es-header-write-review-button{background:var(--deep)!important;border-radius:7px!important;color:white!important}
+#all-reviews .es-header-write-review-button:hover{background:var(--primary)!important}
+#all-reviews .es-review-background-container{background:white!important;border-radius:10px!important}
+#all-reviews :is(.es-rating-item-filled,.es-rating-stars-item-filled,.es-rating-stars-item-filled svg,.es-rating-stars-item-filled path){color:var(--primary)!important;fill:var(--primary)!important}
+#all-reviews .es-text-shortener-control{color:var(--primary)!important;font-weight:600!important}
+#all-reviews .es-carousel-arrow-control{background:var(--deep)!important}
+#all-reviews :is(.es-review-author-name,.es-rating-value){color:var(--deep)!important}
+#stories,.process,#pricing{scroll-margin-top:-42px}
+#reviews-title{scroll-margin-top:30px}
+@media(max-width:767px){
+ #stories,.process,#pricing{scroll-margin-top:-20px}
+ .film-places a{text-shadow:0 1px 5px #0008}
+}

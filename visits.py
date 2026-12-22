@@ -65,7 +65,7 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
         <div><span>90 minutes</span><strong>$150</strong></div>
       </div>
       <p class="vr-lead">We’ll assess how you move, work on the areas that bother you and practice exercises you can do at home.</p>
-      <p class="vr-note">Choose the Intro Session, studio, therapist and time on the booking page.</p>
+      <p class="vr-note">On the calendar, choose the Intro Session and your preferred studio, therapist and time.</p>
       <div class="vr-actions">
         {button('Book my intro session',BOOK)}
         <a class="link" href="appointments/?visit=team" data-visit-to="team">Meet the therapists</a>
@@ -77,14 +77,19 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
         <div><span>60 minutes</span><strong>$125</strong></div>
         <div><span>90 minutes</span><strong>$175</strong></div>
       </div>
-      <p class="vr-lead">Choose your session length, studio, therapist and time on the booking page.</p>
+      <p class="vr-lead">Choose your session length, studio, therapist and time on the calendar.</p>
       <div class="vr-actions">{button('Book my next session',BOOK)}</div>
     </div>
 
     <div class="vr-help">Questions first? {call('Book a free 10-minute call')}</div>
   </div>
   <figure class="vr-photo">
-    <div><img src="img/assessment.webp" width="920" height="988" alt="Oscar reviewing a movement assessment with a client"></div>
+    <div>
+      <img data-visit-photo="start" class="active" src="img/assessment.webp" width="920" height="988" alt="Oscar reviewing a movement assessment with a client">
+      <img data-visit-photo="team" src="img/calf.webp" alt="Oscar working with a client in Elk Grove" aria-hidden="true">
+      <img data-visit-photo="intro" src="img/hands.webp" alt="Hands-on work during a sports massage" aria-hidden="true">
+      <img data-visit-photo="returning" src="img/exercise.webp" alt="A client practicing a supported exercise" aria-hidden="true">
+    </div>
     <figcaption>
       <a href="locations">{icon('pin')} {studios}</a>
       <span>Mon to Fri, 9am to 6pm</span>
