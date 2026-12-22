@@ -1,4 +1,10 @@
-/* Appointment guide */
+/* Keep the booking controls live throughout the entrance animation.
+   Cross-document snapshots can swallow a tap on the new document. */
+@view-transition {navigation:none}
+@media(prefers-reduced-motion:no-preference){
+  .visit-guide{animation:vr-arrive .27s ease-out both}
+  @keyframes vr-arrive{from{opacity:.4}to{opacity:1}}
+}
 .visit-guide {
   --vr-space: clamp(20px, 1.95vw, 36px);
   --vr-rule: 1px solid var(--line);
@@ -123,7 +129,7 @@
   .vr-options a::before {transition: transform .33s var(--ease);}
   .vr-options a .ic {transition: transform .35s var(--ease);}
   .vr-options a:is(:hover,:focus-visible) .ic {transform: translateX(3px);}
-  [data-visit-panel]:not([hidden]) {animation: vr-appear .38s var(--ease) both;}
+  [data-visit-panel]:not([data-visit-panel="start"],[hidden]) {animation: vr-appear .38s var(--ease) both;}
   @keyframes vr-appear {from {opacity:0; transform:translateY(8px);}}
 }
 @media(max-width:1070px) {
