@@ -12,4 +12,4 @@ The hero plays `videos/hero.mp4` when it exists (a muted, looping clip, ideally 
 
 - Hero: Details Vault "Hero Section 5", a film that opens from a small tilted box, then the title rises line by line.
 - How it works: the Understory sticky step stack from Details (three cards that slide over each other as you scroll).
-- Closing call to action: the Understory photo with a coloured panel over it.
+- The homepage and FAQ page close with a centered booking invitation on solid green.

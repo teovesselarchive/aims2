@@ -226,10 +226,6 @@ def questions(faq):
     return '<div class="accordion questions"><div class="list">'+''.join(rows)+'</div></div>'
 def close_section():
     return f"""<section class="closer dark">
-    <picture class="last-frame" aria-hidden="true">
-      <source media="(max-width:780px)" srcset="img/reach-sm.webp" width="984" height="634">
-      <img src="img/reach.webp" alt="" loading="lazy" decoding="async">
-    </picture>
     <div class="wrap">
      <h2>Get back to <span>moving.</span></h2>
      <p>Start with a 90-minute session in Elk&nbsp;Grove or Sacramento.</p>

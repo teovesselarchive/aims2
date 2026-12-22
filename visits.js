@@ -20,7 +20,11 @@
   }
 
   function render(focus) {
-    const name = new URL(location.href).searchParams.get('visit');
+    // A relative skip link would reset the visit type under the site's <base>.
+    const url = new URL(location.href);
+    url.hash = 'content';
+    document.querySelector('.skip').href = url.href;
+    const name = url.searchParams.get('visit');
     // Old bookmarks may include a duration. The scheduler handles that choice.
     if (name === 'returning') {
       location.replace(guide.querySelector('[data-return-booking]').href);

@@ -94,8 +94,13 @@ def check(folder,live):
             assert len(page.find('button',**{'class':'turn'}))==2
             assert not page.find('span',**{'class':'counter'})
             assert not any('data-wide-motion' in tag for tag in scripts)
-            for name in ['intake','manual','reach']:
+            for name in ['intake','manual']:
                 assert f'src="img/{name}.webp"' in page.html and f'srcset="img/{name}-sm.webp"' in page.html
+        if url in (SITE,SITE+'faqs/'):
+            page.one('section',**{'class':'closer dark'})
+            closing=page.html.split('<section class="closer dark">',1)[1].split('</section>',1)[0]
+            assert not re.search(r'<(?:img|picture|video)\b',closing),url
+            assert 'href="appointments/?visit=intro"' in closing,url
         if url==SITE+'appointments/':
             returning=[a['href'] for a in page.find('a') if 'data-return-booking' in a]
             assert returning==['https://aimssportsrecovery.as.me/schedule/35fb547c']
@@ -163,7 +168,11 @@ def check(folder,live):
         assert urljoin(SITE+name+'/',legacy.one('a')['href'])==expected
         assert legacy.one('link',rel='canonical')['href']==expected
         known.add(path)
-    assert set(folder.rglob('index.html'))==known,'Unexpected page outside of sitemap or legacy redirects'
+    pages=set(folder.rglob('index.html'))
+    # The separate built-to-move demo has its own sitemap and is never shipped.
+    if not live and (folder/'built-to-move'/'sitemap.xml').is_file():
+        pages.difference_update((folder/'built-to-move').rglob('index.html'))
+    assert pages==known,'Unexpected page outside of sitemap or legacy redirects'
     print(f'{len(urls)} mobile headers with 11 treatments each, {len(redirects)} legacy redirects checked including /contact -> /locations/')
     print('Production' if live else 'Preview',len(urls),'pages,',articles,'cited articles,',len(references),'references checked')
 
