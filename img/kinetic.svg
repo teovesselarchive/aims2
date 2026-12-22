@@ -21,11 +21,11 @@
       <path d="M0 0H6M0 2H6" stroke="#0e3623" stroke-opacity=".35" stroke-width="1.1"/>
       <path d="M0 0v2M3 2v2" stroke="#f3f0e6" stroke-opacity=".45" stroke-width="1.8"/>
     </pattern>
-    <path id="under" d="M-45 8C367 67 393 672 840 609L813 749C277 883 279 258-45 181Z"/>
+    <path id="under" d="M-40 2C195 37 246 432 623 650L595 704Q490 704 420 634C180 345 144 224-40 187Z"/>
     <path id="over" d="M420 634C778 920 898 -31 1336 83C1511 129 1525 273 1660 310L1660 500C1453 470 1426 276 1305 262C952 221 770 1056 420 634Z"/>
     <path id="end" d="M1305 262C1426 276 1453 470 1660 500L1660 622C1494 721 1437 289 1305 262Z"/>
     <g id="seam" stroke="#fff" stroke-opacity=".62" stroke-width="2" stroke-dasharray="5 2.5" fill="none">
-      <path d="M-45 16C367 75 393 680 840 617M-45 173C279 250 277 875 813 741"/>
+      <path d="M-40 10C191 45 242 441 616 657M-40 179C144 216 190 346 433 635"/>
     </g>
   </defs>
   <use href="#under" fill="url(#back)"/><use href="#under" fill="url(#knit)" opacity=".59"/><use href="#seam"/>

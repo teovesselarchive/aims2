@@ -133,7 +133,7 @@ def write(route,main):
         js+=['player']
     if route in ('','faqs','therapists','locations'):
         css+=['depth']
-    version='studio6'
+    version='studio7'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">

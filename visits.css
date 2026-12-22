@@ -187,3 +187,18 @@
  .vr-team h2{font-size:22px}
  #vr-title{font-size:min(10.8cqi,56px)}
 }
+
+/* Let the session photo turn like a print as the visitor moves between steps. */
+.vr-photo>div{
+ border:clamp(5px,.5vw,9px) solid white;border-radius:6px;
+ box-shadow:0 2px 4px #0e36232e,0 15px 28px -9px #0e362339
+}
+.vr-photo figcaption{padding-top:12px}
+.vr-meter progress{height:6px;border-radius:8px;overflow:hidden}
+.vr-meter progress::-webkit-progress-bar{box-shadow:inset 0 1px 2px #0e362324}
+.vr-meter progress::-webkit-progress-value{background:linear-gradient(90deg,var(--deep),var(--primary));transition:width .45s var(--ease)}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+ .vr-photo>div{rotate:1.6deg;transition:rotate .75s var(--ease)}
+ .vr-photo>div:has(.active[data-visit-photo=team]){rotate:-1.5deg}
+ .vr-photo>div:has(.active[data-visit-photo=returning],.active[data-visit-photo=intro]){rotate:0deg}
+}
