@@ -350,9 +350,9 @@ render_inside(write, button, movie, icon, tel, LOCATIONS, BOOK)
 render_local(write,button,icon,tel,LOCATIONS)
 write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{intro("Book my first visit")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
 def linked(s):
-    return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy/">Privacy Policy</a>')
+    return escape(s).replace('(916) 245-0495',tel(LOCATIONS[0][-1])).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy/">Privacy Policy</a>')
 for route,rows,date in [('terms-and-conditions',TERMS,TERMS_DATE),('privacy-policy',PRIVACY,PRIVACY_DATE)]:
-    copy=''.join(f'<h2>{escape(q)}</h2><p>{linked(a)}</p>' for q,a in rows)
+    copy=''.join(f'<section aria-labelledby="legal-{i}"><h2 id="legal-{i}">{i}. {escape(q)}</h2>'+''.join(f'<p>{linked(para)}</p>' for para in a.split('\n\n'))+'</section>' for i,(q,a) in enumerate(rows,1))
     write(route,f'<article class="wrap legal space"><h1>{PAGES[route][0]}</h1><p>Updated {date}</p>{copy}</article>')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{canonical(r)}</loc></url>\n' for r in PAGES)+'</urlset>\n')
 for alias,target in [('faqs-1','faqs'),('book','appointments'),('store','appointments'),('contact','locations'),('instructors','therapists'),('membership-subscriptions',''),('home',''),('services','treatments')]:

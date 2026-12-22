@@ -49,6 +49,13 @@ The first command generates the preview files. Pushing them to main updates GitH
 - [ ] After deployment, verify HTTP response headers from the production domain with `curl -I` for HTML, an image, a CSS file, a JS file, a font and a video. Cache-Control max-age is the modern equivalent of Expires; a fixed Expires date would grow stale. Third-party resources and GitHub Pages/Lovable host-controlled caching may still be flagged by older audit tools.
 - [ ] Do not use a service worker or HTML meta tags to simulate server-side response headers.
 
+## Policy review before publication
+
+- [x] Expanded terms and privacy disclosures using Elysian Tattoo Gallery's policy structure as a reference, AIMS' existing website policies and the current site's booking and integration configuration.
+- [ ] AIMS owner and qualified California counsel should confirm cancellation/deposit/refund arrangements, minors and consent procedures, liability wording, actual payment and message providers, record retention, health data handling and photo/testimonial consent. No new cancellation fees or fixed refund restrictions were invented.
+- [ ] Verify the production Google Ads configuration, any Meta/Analytics integrations and the advertising partners' data practices. Confirm no intake/health data is included in advertising events. Determine applicable privacy laws and required notice/opt-out mechanisms, including California GPC handling, before making the new policy effective. The current build does not implement a dedicated browser-level GPC control; the policy invites direct requests. Confirm the SMS consent and independent marketing restrictions with the provider.
+- [ ] Check that privacy requests can be received and answered at the listed email/phone. Review the updated policy date on actual publication.
+
 ## Domain cutover
 
 - [ ] Confirm the client has reviewed public pricing, policies, tracking disclosures and article copy.
