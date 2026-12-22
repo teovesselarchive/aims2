@@ -25,13 +25,13 @@
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=7fef3a48eb">
 <link rel="stylesheet" href="dock.css?v=3319acf74a">
-<link rel="stylesheet" href="film.css?v=6ff2aaab45">
+<link rel="stylesheet" href="film.css?v=4d6ddc853d">
 <link rel="stylesheet" href="player.css?v=aef3dbee0f">
-<link rel="stylesheet" href="depth.css?v=aa0438ab98">
+<link rel="stylesheet" href="depth.css?v=6481bfd2f2">
 <link rel="stylesheet" href="blog.css?v=bb7db89182">
 <script defer src="studio.js?v=bc957202d8"></script>
 <script defer src="dock.js?v=57753ca4e3"></script>
-<script defer src="film.js?v=1490455401"></script>
+<script defer src="film.js?v=7b9c0f309f"></script>
 <script defer src="player.js?v=9c6dc8188a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.aimssportsrecovery.com/#organization","name":"AIMS Sports Recovery","url":"https://www.aimssportsrecovery.com","email":"aims.sportsrecovery@outlook.com","logo":"https://teovesselarchive.github.io/aims2/img/logo-black.png"},{"@type":"LocalBusiness","@id":"https://www.aimssportsrecovery.com/#elk-grove","url":"https://www.aimssportsrecovery.com/locations/#elk-grove","name":"AIMS Sports Recovery Elk Grove","parentOrganization":{"@id":"https://www.aimssportsrecovery.com/#organization"},"telephone":"+19162450495","image":"https://teovesselarchive.github.io/aims2/img/elk.webp","priceRange":"$125 - $175","address":{"@type":"PostalAddress","streetAddress":"10471 Grant Line Rd, Unit 170","addressLocality":"Elk Grove","addressRegion":"CA","postalCode":"95624","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"makesOffer":[{"@type":"Offer","price":150,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"90-minute Intro Session","provider":{"@id":"https://www.aimssportsrecovery.com/#elk-grove"}}},{"@type":"Offer","price":125,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"60-minute sports massage","provider":{"@id":"https://www.aimssportsrecovery.com/#elk-grove"}}},{"@type":"Offer","price":175,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"90-minute sports massage","provider":{"@id":"https://www.aimssportsrecovery.com/#elk-grove"}}}],"hasMap":"https://www.google.com/maps/search/?api=1&query=10471+Grant+Line+Rd%2C+Unit+170%2C+Elk+Grove%2C+CA+95624","currenciesAccepted":"USD"},{"@type":"LocalBusiness","@id":"https://www.aimssportsrecovery.com/#sacramento","url":"https://www.aimssportsrecovery.com/locations/#sacramento","name":"AIMS Sports Recovery Sacramento","parentOrganization":{"@id":"https://www.aimssportsrecovery.com/#organization"},"telephone":"+19169701327","image":"https://teovesselarchive.github.io/aims2/img/sac.webp","priceRange":"$125 - $175","address":{"@type":"PostalAddress","streetAddress":"1210 G St","addressLocality":"Sacramento","addressRegion":"CA","postalCode":"95814","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"makesOffer":[{"@type":"Offer","price":150,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"90-minute Intro Session","provider":{"@id":"https://www.aimssportsrecovery.com/#sacramento"}}},{"@type":"Offer","price":125,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"60-minute sports massage","provider":{"@id":"https://www.aimssportsrecovery.com/#sacramento"}}},{"@type":"Offer","price":175,"priceCurrency":"USD","url":"https://www.aimssportsrecovery.com/appointments/","itemOffered":{"@type":"Service","name":"90-minute sports massage","provider":{"@id":"https://www.aimssportsrecovery.com/#sacramento"}}}],"hasMap":"https://www.google.com/maps/search/?api=1&query=1210+G+St%2C+Sacramento%2C+CA+95814","currenciesAccepted":"USD"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.aimssportsrecovery.com/#webpage","url":"https://www.aimssportsrecovery.com/","name":"AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento","description":"Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","@id":"https://www.aimssportsrecovery.com/#website","url":"https://www.aimssportsrecovery.com/","name":"AIMS Sports Recovery","publisher":{"@id":"https://www.aimssportsrecovery.com/#organization"}},"mainEntity":{"@id":"https://www.aimssportsrecovery.com/#organization"}}</script>
@@ -144,9 +144,11 @@ aria-controls="navigation-03-panel"
 </section>
 
 <section class="wrap help" id="goals" aria-labelledby="goals-title">
-<div class="help-copy">
+<div class="help-intro">
 <h2 id="goals-title">What brings you in?</h2>
 <p class="goals-intro">These are just a few reasons people come in. Tell us what you’re noticing and what you’d like to get back to.</p>
+</div>
+<div class="help-copy">
 <div class="concerns">
 <details name="goal" open><summary>Everyday aches and stiffness <svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Maybe it’s turning your head to check a blind spot or reaching overhead. Show us where you feel the tightness and when you notice it.</p></details>
 <details name="goal"><summary>Training and recovery <svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Sore calves after a run or tight hips in a squat? We’ll look at the movements you repeat in training and what you’re working toward.</p></details>
@@ -154,14 +156,10 @@ aria-controls="navigation-03-panel"
 <details name="goal"><summary>Returning after injury or surgery <svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Tell your therapist which movements you’re working on and share any restrictions from your care team. We’ll use that guidance to plan your session.</p></details>
 <details name="goal"><summary>Something else? <svg class="ic plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>You can book a first visit without choosing a treatment or knowing which muscle is involved. Describe it in your own words, and we’ll take it from there.</p></details>
 </div>
+<div class="help-links">
 <a class="link" href="#pricing">See session pricing <svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+<a class="link" href="therapists/">Meet the therapists <svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
 </div>
-<div class="treatment-pair"><div class="photo-team">
-<img loading="lazy" decoding="async" src="img/oscar-session.webp" width="800" height="900" alt="Oscar Olguin working with a client at AIMS">
-<a class="button-04 button-01 light" href="therapists/">
-<span class="button-label" data-btn-01="stagger">Meet the therapists</span>
-</a></div>
-<img width="720" height="900" class="detail-shot" src="img/shoulder.webp" alt="" loading="lazy" decoding="async">
 </div>
 </section>
 <section class="process dark space" id="process" aria-labelledby="visit-title">

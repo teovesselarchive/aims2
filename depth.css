@@ -117,24 +117,8 @@
  .quote figcaption span{display:none}
 }
 
-/* Wide shot and detail on the same light table. */
-.help{padding-bottom:calc(var(--space) + 3vw)}
-.treatment-pair{position:relative;display:flex;margin-right:6%;height:clamp(460px,43vw,790px);align-self:center;isolation:isolate}
-.photo-team{border-radius:49% 49% 12px 12px / 39% 39% 12px 12px;box-shadow:var(--lift)}
-.photo-team .button-01{z-index:2}
-.detail-shot{position:absolute;right:-9%;bottom:10%;width:39%;height:auto;aspect-ratio:.83;object-fit:cover;object-position:50% 44%;border:var(--paper);box-shadow:var(--lift);rotate:6deg;pointer-events:none}
-@media(max-width:1100px){.detail-shot{bottom:18%}}
 @media(max-width:820px){
- .treatment-pair{height:auto;aspect-ratio:1.08;margin:27px 7% 0 0}
- .photo-team{margin:0;aspect-ratio:auto}
- .treatment-pair{margin:20px 0 0;aspect-ratio:1.13}
- .photo-team{border-radius:12px;box-shadow:none;padding:18px}
- .photo-team img{height:100%;top:0;object-position:61% 50%}
- .photo-team .button-04{min-height:46px}
- .detail-shot{display:none}
- .help{padding-bottom:var(--space)}
  .profile .portrait,.profile:nth-child(2) .portrait{rotate:none;box-shadow:none;border:0;border-radius:12px}
-
 }
 
 /* Keep the final booking invitation centered above the studio information. */

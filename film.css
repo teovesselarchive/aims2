@@ -217,17 +217,18 @@ body:has(#all-reviews[open]){overflow:hidden}
  .method p{font-size:16px}
 }
 
-/* People and movement */
-.help{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:var(--space)}
-.goals-intro{margin-top:1em;max-width:48ch;font-size:clamp(16px,1.22vw,21px);line-height:1.45;text-wrap:pretty}
-.concerns{margin-top:27px;margin-bottom:20px;border-top:1px solid var(--line)}
+/* Reasons to visit */
+.help{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,112px);align-items:start;padding-block:var(--space)}
+.help-intro h2{max-width:12ch;text-wrap:balance}
+.goals-intro{margin-top:1em;max-width:37ch;font-size:clamp(16px,1.22vw,21px);line-height:1.45;text-wrap:pretty}
+.concerns{margin:0 0 20px;border-top:1px solid var(--line)}
 .concerns summary{padding:1em 0}
 .concerns details p{max-width:52ch;font-size:clamp(15px,1.1vw,20px);line-height:1.54}
-.photo-team{position:relative;display:flex;align-items:end;justify-content:start;overflow:hidden;background:var(--stone);padding:5%;border-radius:16px;min-width:0;width:100%;align-self:stretch}
-.photo-team img{object-position:64% 46%;position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover}
+.help-links{display:flex;flex-wrap:wrap;gap:4px 26px}
 @media(max-width:820px){
  .help{display:block}
- .photo-team{aspect-ratio:1.5;margin-top:22px}
+ .help-intro h2{max-width:none}
+ .help .concerns{margin-top:26px}
 }
 @media(max-width:650px){
  .opening{height:clamp(max(535px,400px + 24vw),calc(93svh - var(--ticker)),820px)}

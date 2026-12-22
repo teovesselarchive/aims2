@@ -98,6 +98,9 @@ def check(folder,live):
             assert len(page.find('button',**{'class':'turn'}))==2
             assert not page.find('span',**{'class':'counter'})
             assert not any('data-wide-motion' in tag for tag in scripts)
+            goals=page.html.split('<section class="wrap help" id="goals"',1)[1].split('</section>',1)[0]
+            assert not re.search(r'<(?:img|picture|video)\b',goals)
+            assert 'Something else?' in goals and 'href="therapists/"' in goals
             pricing=page.html.split('<section id="pricing"',1)[1].split('</section>',1)[0]
             assert not re.search(r'<(?:img|picture|video)\b',pricing)
             assert 'href="appointments/?visit=intro"' in pricing and 'Book return visit' in pricing

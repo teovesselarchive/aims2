@@ -265,9 +265,11 @@ write('',f"""
 </section>
 
 <section class="wrap help" id="goals" aria-labelledby="goals-title">
- <div class="help-copy">
+ <div class="help-intro">
   <h2 id="goals-title">What brings you in?</h2>
   <p class="goals-intro">These are just a few reasons people come in. Tell us what you’re noticing and what you’d like to get back to.</p>
+ </div>
+ <div class="help-copy">
   <div class="concerns">
    <details name="goal" open><summary>Everyday aches and stiffness {icon("plus")}</summary><p>Maybe it’s turning your head to check a blind spot or reaching overhead. Show us where you feel the tightness and when you notice it.</p></details>
    <details name="goal"><summary>Training and recovery {icon("plus")}</summary><p>Sore calves after a run or tight hips in a squat? We’ll look at the movements you repeat in training and what you’re working toward.</p></details>
@@ -275,12 +277,10 @@ write('',f"""
    <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>Tell your therapist which movements you’re working on and share any restrictions from your care team. We’ll use that guidance to plan your session.</p></details>
    <details name="goal"><summary>Something else? {icon("plus")}</summary><p>You can book a first visit without choosing a treatment or knowing which muscle is involved. Describe it in your own words, and we’ll take it from there.</p></details>
   </div>
-  <a class="link" href="#pricing">See session pricing {icon("right")}</a>
- </div>
- <div class="treatment-pair"><div class="photo-team">
- <img loading="lazy" decoding="async" src="img/oscar-session.webp" width="800" height="900" alt="Oscar Olguin working with a client at AIMS">
- {button('Meet the therapists','therapists/','light')}</div>
- <img class="detail-shot" src="img/shoulder.webp" alt="" loading="lazy" decoding="async">
+  <div class="help-links">
+   <a class="link" href="#pricing">See session pricing {icon("right")}</a>
+   <a class="link" href="therapists/">Meet the therapists {icon("right")}</a>
+  </div>
  </div>
 </section>
 <section class="process dark space" id="process" aria-labelledby="visit-title">

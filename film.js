@@ -261,8 +261,6 @@
     all('.interview').forEach((card,i)=>{
       move(card,card,i?'translateY(6%)':'translateY(3%)',i?'translateY(-4%)':'translateY(-2%)');
     });
-    move(one('.detail-shot'),one('.help'),'translateY(7%)','translateY(-6%)');
-    move(one('.photo-team img'),one('.photo-team'),'translateY(-3%)','translateY(3%)');
     const price=one('.new-rate');
     move(price,price,'scale(.95)','scale(1)','entry 0%','entry 65%');
     const follow=one('.followup');
