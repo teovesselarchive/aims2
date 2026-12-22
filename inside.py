@@ -4,15 +4,15 @@ from urllib.parse import quote_plus
 
 def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
     people = [
+        ('rodrigo', 'Rodrigo', 'Recovery specialist',
+         'As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.',
+         movie(1216811317,'Meet Rodrigo','Rodrigo at work','rodrigo')),
         ('oscar', 'Oscar Olguin', 'Owner &amp; sports manual therapist',
          'Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.',
          '<img src="img/oscar-session.webp" width="800" height="900" fetchpriority="high" alt="Oscar Olguin working with a client in Elk Grove">'),
         ('cj', 'CJ', 'Board Certified Athletic Trainer',
          'CJ studied Health Science at Baylor University and earned her master’s in Athletic Training at the University of Texas at Arlington. She works with athletes of all ages and abilities, with a particular interest in corrective exercise.',
-         movie(1216811318,'Meet CJ','CJ at the studio','cj')),
-        ('rodrigo', 'Rodrigo', 'Recovery specialist',
-         'As a former athlete, Rodrigo knows what it’s like to fit recovery around a demanding training schedule. He works with clients on the movements that matter to them, from getting back on the field to getting through a shift.',
-         movie(1216811317,'Meet Rodrigo','Rodrigo at work','rodrigo'))
+         movie(1216811318,'Meet CJ','CJ at the studio','cj'))
     ]
 
     profiles = ''.join(f"""
@@ -21,8 +21,9 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
       <div class="profile-info">
         <h2 id="name-{slug}">{name}</h2>
         <strong>{role}</strong>
+        <span class="profile-place">{icon('pin')} {'Elk Grove &amp; Sacramento' if slug=='oscar' else 'Elk Grove'}{' · By phone only' if slug=='cj' else ''}</span>
         <p>{bio}</p>
-        {button('Book a session')}
+        {button('Call to book with CJ','tel:+1'+LOCATIONS[0][-1],'','phone') if slug=='cj' else button('Book online',BOOK)}
       </div>
     </article>""" for slug,name,role,bio,pic in people)
 
@@ -31,9 +32,9 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
   <div class="directory-head dark woven"><div class="wrap">
     <h1 id="team-title">Meet your therapists</h1>
     <nav aria-label="Jump to a therapist">
+      <a href="therapists/#rodrigo">Rodrigo</a>
       <a href="therapists/#oscar">Oscar</a>
       <a href="therapists/#cj">CJ</a>
-      <a href="therapists/#rodrigo">Rodrigo</a>
     </nav>
   </div></div>
   <div class="team-list wrap">{profiles}</div>

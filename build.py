@@ -16,7 +16,7 @@ LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),
 PAGES = {
     '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento, or schedule a free 10-minute call.'),
-    'therapists': ('Our therapists', 'Meet Oscar Olguin, CJ and Rodrigo, the team behind AIMS Sports Recovery.'),
+    'therapists': ('Our therapists', 'Meet Rodrigo, Oscar Olguin and CJ, the team behind AIMS Sports Recovery.'),
     'locations': ('Our locations', 'Find our Elk Grove and Sacramento studios, get directions, call the team and check hours.'),
     'faqs': ('Frequently asked questions', 'Learn about your first visit, session prices, payment options, preparation and recovery services.'),
     'terms-and-conditions': ('Terms and conditions', 'Terms for using the AIMS Sports Recovery site and services.'),
@@ -75,7 +75,7 @@ def announcement():
    <a class="service" href="./#tech-sauna">Infrared sauna <span>Elk Grove add-on</span></a>
  </div>
  </div></div>
- <button type="button" class="ribbon-control" aria-label="Pause announcements">{icon('pause')}{icon('play')}</button>
+ <button type="button" class="ribbon-control" aria-label="Pause page motion" title="Pause page motion">{icon('pause')}{icon('play')}</button>
 </div>"""
 def nav(route):
     def menu_group(items,kind):
@@ -95,7 +95,7 @@ def nav(route):
  </div>
 </header>
 {dock}
-{quick_visit(icon,call) if route!='appointments' else ''}"""
+{quick_visit(icon,call,BOOK) if route!='appointments' else ''}"""
 def address(i):
     name,st,z,n=LOCATIONS[i]
     return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
@@ -133,7 +133,7 @@ def write(route,main):
         js+=['player']
     if route in ('','faqs','therapists','locations'):
         css+=['depth']
-    version='studio7'
+    version='studio8'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en">
@@ -208,8 +208,8 @@ panels=''.join(f"""<article class="step" data-step="{i}">
  <p id="phase-{i}">{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
 pictures=''.join(f'<img loading="lazy" src="img/{source}.webp" alt="{alt}" data-picture="{i}" class="{"current" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">' for i,(source,_,_,alt) in enumerate(steps))
 write('',f"""
-<section data-st-01="parallax" data-st-y="155" class="opening" aria-labelledby="studio-title">
- <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4" aria-label="Sports massage and mobility work at AIMS"></video>
+<section class="opening" aria-labelledby="studio-title">
+ <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4?v=996ada6" aria-label="Sports massage and mobility work at AIMS"></video>
  <div class="hero-body">
   <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
   <p><span>Neck pain at your desk or tight hips on a run?</span> <span>We assess how you move, then tailor your treatment.</span></p>
@@ -217,15 +217,10 @@ write('',f"""
  </div>
  <div class="film-foot">
   <div class="film-places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
-  <div class="film-tools">
-   <span class="timeline" aria-hidden="true"><span></span></span>
-   <button class="film-toggle paused" aria-controls="treatment" aria-label="Play video">{icon('pause')}{icon('play')}</button>
-  </div>
  </div>
 </section>
 
 <section id="stories" class="proof" aria-labelledby="stories-title">
- <div class="sweep" aria-hidden="true"><div></div></div>
  <div class="wrap">
  <h2 id="stories-title">Client stories</h2>
  <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
@@ -246,7 +241,7 @@ write('',f"""
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
  </div>
    <div class="reviews" aria-label="Featured Google reviews" aria-roledescription="carousel" role="region">
-    <div class="quotes" aria-live="polite">{quotes}</div>
+    <div class="quotes" aria-live="off" aria-atomic="true">{quotes}</div>
     <div class="quote-tools"><div class="turn"><button aria-label="Previous review">{icon('right')}</button><button aria-label="Next review">{icon('right')}</button></div>
     <span class="progress"><span class="counter">01</span><i></i>0{len(REVIEWS)}</span>
     <button class="under" data-all-reviews>Read more reviews</button></div>
@@ -288,19 +283,13 @@ write('',f"""
   </article>
   <article class="rate return-rate">
    <h3>Return visit</h3>
-   <p>We’ll check what’s changed since your last visit. Choose 60 minutes for $125 or 90 minutes for $175.</p>
-   <div class="rate-amount" aria-live="polite" aria-atomic="true">
-    <strong data-total>$125</strong><span data-duration>60 minutes</span>
-   </div>
+   <p>Pick up where you left off. We’ll check what’s changed since your last visit.</p>
+   <dl class="return-prices">
+    <div><dt>60 minutes</dt><dd>$125</dd></div>
+    <div><dt>90 minutes</dt><dd>$175</dd></div>
+   </dl>
    <div class="rule"></div>
-   <div class="booking-line">
-    <div class="duration" role="group" aria-label="Return session length">
-     <button type="button" aria-pressed="true" data-length="60" data-amount="125">60 min</button>
-     <button type="button" aria-pressed="false" data-length="90" data-amount="175">90 min</button>
-    </div>
-    {button("Book return visit","appointments/?visit=returning&amp;minutes=60")}
-   </div>
-   <noscript><a class="link" href="appointments/?visit=returning&amp;minutes=90">90 minutes · $175</a></noscript>
+   <div class="booking-line">{button("Book return visit",BOOK)}</div>
   </article>
  </div>
  <div class="payment"><p>We don’t bill insurance. HSA and FSA cards may be accepted.</p></div>

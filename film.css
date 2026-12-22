@@ -24,19 +24,13 @@
 .hero-body p span{display:block}
 .hero-body .actions{margin-top:clamp(26px,2.6vw,48px);gap:27px;justify-content:center;text-shadow:none}
 .hero-body .button-04{min-height:54px}
-.film-toggle{background:rgb(14 54 35/.5);box-shadow:inset 0 0 0 1px #ffffff73,inset 0 1px 1px #ffffff40;color:white;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.film-toggle:hover{background:var(--deep)}
-.film-foot,.film-places,.film-tools,.film-toggle{display:flex;align-items:center}
-.film-foot{position:absolute;bottom:clamp(24px,2.45vw,58px);left:var(--gutter);right:var(--gutter);justify-content:space-between}
+.film-foot,.film-places{display:flex;align-items:center}
+.film-foot{position:absolute;bottom:clamp(18px,3.5vw,48px);inset-inline:var(--gutter);justify-content:center}
 .film-places{gap:13px;filter:drop-shadow(0 1px 4px #0007);font-size:15px;font-weight:600}
 .film-places a{padding-block:12px;text-shadow:0 1px 6px #0005}
 .film-places a:hover{text-decoration:underline}
 .film-places span{width:4px;height:4px;border-radius:50%;background:currentColor}
 .film-places .ic{margin-right:-6px}
-.film-tools{gap:16px}
-.film-toggle{width:46px;height:46px;border-radius:50%;justify-content:center}
-.timeline{width:clamp(90px,10vw,170px);height:2px;background:#fff6;border-radius:3px;overflow:hidden}
-.timeline span{display:block;height:100%;background:white;transform-origin:left;transform:scaleX(0)}
 .opening :focus-visible{outline-color:white}
 .score,.quote-tools,.turn,.progress,.review-head,.fallback{display:flex;align-items:center}
 .score{gap:12px;font-size:clamp(15px,1.18vw,20px);font-weight:600;min-height:44px;color:var(--deep)}
@@ -46,8 +40,12 @@
 .score .ic{width:1em;transition:transform .45s var(--ease)}
 .score:hover .ic{transform:translate(2px,-2px)}
 .reviews{color:var(--deep);align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.quotes{position:relative;margin-block:auto;touch-action:pan-y}
-.quote{margin:0;padding:.5em 0 1.5em}
+.quotes{display:grid;position:relative;margin-block:auto;touch-action:pan-y}
+.quote{grid-area:1/1;align-self:center;margin:0;padding:.5em 0 1.5em}
+.quote[aria-hidden]{transition:opacity .56s ease,transform .66s var(--ease),visibility 0s}
+.quote[aria-hidden="true"]{visibility:hidden;opacity:0;transform:translateY(-8px);transition-duration:.28s,.32s,0s;transition-delay:0s,0s,.32s;pointer-events:none}
+.quote[aria-hidden="false"]{animation:quote-in .7s var(--ease) .24s backwards}
+@keyframes quote-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .quote blockquote{margin:0;font-size:clamp(25px,2.4vw,46px);line-height:1.15;font-weight:500;letter-spacing:-.047em;text-wrap:pretty}
 .quote figcaption{font-size:clamp(15px,1.15vw,20px);font-weight:600;margin-top:1.45em}
 .quote figcaption span{display:block;color:var(--primary);font-weight:400;font-size:.9em}
@@ -122,12 +120,12 @@ body:has(#all-reviews[open]){overflow:hidden}
 .step .num{color:var(--accent);font:400 1.04em/1 var(--display);letter-spacing:.02em}
 .step p{max-width:47ch;font-size:clamp(16px,1.14vw,21px);line-height:1.5;color:var(--cream);margin-top:12px;text-wrap:pretty}
 .first .actions{margin-top:32px}
-.process.tracking{height:215svh;min-height:1420px}
-.tracking .walkthrough::before{background-position:120% var(--phase,0%)}
+.process.tracking{height:232svh}
+
 .tracking .walkthrough{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding:84px 0 28px}
 .tracking .walkthrough .wrap{display:grid;grid-template-columns:47% 1fr;gap:7%;align-items:center}
 .tracking .sequence{display:block;position:relative;height:min(73svh,54vw,880px);border-radius:18px;overflow:hidden;background:var(--deep)}
-.sequence img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s,transform 1.1s var(--ease)}
+.sequence img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .48s ease-in-out,transform .76s var(--ease)}
 .sequence img.current{opacity:1;transform:scale(1)}
 .phase-meter{position:absolute;inset:auto 6% 4%;display:flex;gap:6px}
 .phase-meter i{height:4px;background:rgb(255 255 255/.55);flex:1;border-radius:6px}
@@ -135,14 +133,18 @@ body:has(#all-reviews[open]){overflow:hidden}
 .phase-meter .passed:before{transform:scaleX(1)}
 .tracking .first h2{font-size:min(5.1vw,8.9svh,88px);line-height:1;margin-bottom:clamp(18px,3.8svh,55px)}
 .tracking .first h2 span{display:block}
-.tracking .steps{display:block;border-top:1px solid var(--line)}
-.tracking .step{border-bottom:1px solid var(--line);position:relative}
+/* Keep step buttons stationary. The longest description reserves the
+   copy area, so switching steps cannot change the panel height. */
+.tracking .steps{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:repeat(3,auto) auto;gap:0;border-top:1px solid var(--line)}
+.tracking .step{display:contents}
 .tracking .step img{display:none}
-.tracking .step h3 button{padding-block:clamp(12px,2.1svh,25px);color:var(--sage);transition:color .36s,transform .6s var(--ease)}
+.tracking .step h3{grid-column:1;font-size:min(2.15vw,3.65svh,39px);border-bottom:1px solid var(--line)}
+.tracking .step h3 button{position:relative;padding-block:clamp(12px,2.1svh,25px);color:var(--sage);transition:color .32s}
+.tracking .step h3 button::after{content:"";position:absolute;inset:auto auto -1px 0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease)}
+.tracking .step.active h3 button::after{transform:scaleX(1)}
 .tracking .step h3 button:is(:hover,:focus-visible),.tracking .step.active h3 button{color:var(--cream)}
-.tracking .step h3{font-size:min(2.15vw,3.65svh,39px)}
-.tracking .step p{margin:0;overflow:hidden;max-height:0;opacity:0;transition:opacity .25s,max-height .56s var(--ease),padding-bottom .56s var(--ease);font-size:clamp(15px,min(1.21vw,2.35svh),21px)}
-.tracking .step.active p{max-height:10em;padding-bottom:2.25svh;opacity:1;transition:opacity .42s .15s,max-height .56s var(--ease),padding-bottom .56s var(--ease)}
+.tracking .step p{grid-area:4/1;margin:clamp(14px,2.3svh,29px) 0 0;max-width:none;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s,transform .17s,visibility 0s .16s}
+.tracking .step.active p{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .3s .12s,transform .35s var(--ease) .1s}
 .tracking .first .actions{margin-top:clamp(20px,3.6svh,43px)}
 @media(max-width:900px){
  .steps{grid-template-columns:1fr;gap:36px}
@@ -212,10 +214,6 @@ body:has(#all-reviews[open]){overflow:hidden}
  .hero-body .actions{flex-direction:column;gap:2px;width:min(88%,253px);margin-top:23px}
  .hero-body .button-04{justify-content:center;min-height:49px;width:100%}
  .film-places{font-size:13px;gap:9px}
- .film-toggle{width:42px;height:42px}
- .film-tools{gap:10px}
- .film-foot{bottom:18px}
- .timeline{width:10vw}
  .score{font-size:14px;gap:8px}
  .score [data-count]{padding-left:8px}
  .score .stars svg{width:14px}
@@ -227,13 +225,12 @@ body:has(#all-reviews[open]){overflow:hidden}
  .turn button{width:43px;height:43px}
 }
 @media(max-width:360px){
- .timeline,.progress,.score .ic{display:none}
+ .progress,.score .ic{display:none}
  .film-places{gap:8px}
  .under,.score{font-size:12px}
  .hero-body .button-04{padding-inline:10px;font-size:13px}
  .first .button-04{font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.timeline{display:none}}
 
 /* The widget owns its review text, attribution, Google marks and links. */
 #all-reviews .es-embed-root{font-family:Inter,sans-serif!important}
@@ -255,8 +252,6 @@ body:has(#all-reviews[open]){overflow:hidden}
 /* Adjacent panels travel at slightly different speeds with native scroll. */
 .page-home main,.page-home main>section{position:relative}
 .page-home main{isolation:isolate}
-.proof{border-radius:clamp(18px,2.15vw,38px) clamp(18px,2.15vw,38px) 0 0;margin-top:-22px}
-.film-foot{bottom:clamp(42px,3.9vw,74px)}
 #pricing,.closer{background:var(--cream) url(img/grain.svg)}
 #pricing{background-color:var(--stone)}
 #pricing,#faq,.closer,.process{isolation:isolate}
@@ -280,22 +275,17 @@ body:has(#all-reviews[open]){overflow:hidden}
 .booking-line{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
 .new-rate .booking-line .button-01{width:100%}
 .return-rate .booking-line .button-01{flex:1}
-.duration{position:relative;display:flex;background:var(--stone);border-radius:8px;padding:4px;isolation:isolate}
-.duration:before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:6px;background:var(--deep);transform:translateX(0);transition:transform .5s cubic-bezier(.2,.93,.3,1.1)}
-.duration:has(button:nth-child(2)[aria-pressed=true]):before{transform:translateX(100%)}
-.duration button{font-size:14px;font-weight:600;min-height:44px;min-width:clamp(75px,6.25vw,128px);transition:color .32s,scale .36s var(--ease);border-radius:5px}
-.duration button:focus-visible{outline-offset:1px}
-.duration button[aria-pressed=true]{color:white}
-.duration button[aria-pressed=false]:hover{color:var(--primary);scale:1.05}
-.duration button:active{scale:.93}
-.rate-amount .wheel{display:inline-block;position:relative}
-.rate-amount .wheel b{font-weight:400;display:inline-block}
+/* Prices are informational. The booking calendar handles session length. */
+.return-prices{display:flex;margin:auto 0 0;width:100%;align-items:flex-end}
+.return-prices div{display:flex;flex-direction:column;flex:1;gap:5px}
+.return-prices div+div{padding-left:9%;border-left:1px solid var(--line)}
+.return-prices dt{font-size:clamp(15px,1.3vw,25px);font-weight:520;letter-spacing:-.035em}
+.return-prices dd{font:400 clamp(64px,6.4vw,122px)/.94 var(--display);letter-spacing:-.035em;margin:0}
+@media(max-width:600px){.return-prices dd{font-size:clamp(52px,14vw,84px)}}
 .payment p{text-wrap:pretty}
 .rate strong{white-space:nowrap}
 @media(max-width:1050px){
- .booking-line{flex-direction:column;align-items:stretch}
- .duration button{flex:1}
- .new-rate .booking-line{margin-top:64px}
+ .booking-line .button-01{width:100%}
 }
 @media(max-width:720px){
  .rate-sheet{grid-template-columns:100%}
@@ -304,11 +294,9 @@ body:has(#all-reviews[open]){overflow:hidden}
  .rate>p{font-size:15px;margin:10px 0 24px}
  .rate-amount strong{font-size:clamp(78px,21vw,96px)}
  .rate .rule{margin:8px 0 18px}
- .new-rate .booking-line{margin-top:0}
  .payment p{max-width:35ch}
 }
 @media(max-width:365px){.rate{padding:22px}}
-@media(prefers-reduced-motion:reduce){.duration button:hover,.duration button:active{scale:1;transform:none}}
 
 @media(min-width:901px) and (max-height:720px){
  .tracking .first h2{font-size:min(5vw,8.3svh);margin-bottom:18px}

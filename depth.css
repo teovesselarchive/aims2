@@ -17,23 +17,14 @@
  :is(.hero-body,.closer,.new-rate) .button-01:hover{translate:0 -3px;scale:1;box-shadow:var(--edge),0 4px 0 #698e79,0 12px 16px -6px #06180f88,0 20px 34px -4px #06180f51}
 }
 :is(.hero-body,.closer,.new-rate) .button-01:active{translate:0 2px;box-shadow:var(--edge),0 1px 0 #698e79,0 2px 4px #06180f5c}
-.film-foot{bottom:clamp(55px,5.8vw,96px)}
-.film-toggle{min-width:44px;min-height:44px}
-
-/* Two separate video prints, one continuous length of kinesiology tape. */
+/* The treatment film settles into the same paper as the client portraits. */
 .proof{
- isolation:isolate;margin-top:-14px;border-radius:0;
- background: url(img/grain.svg),linear-gradient(140deg,#fff 0%,var(--cream) 42%,var(--stone));
- padding-block:clamp(105px,9.7vw,190px) clamp(92px,8vw,172px);
- box-shadow:0 -12px 44px #07170b24
-}
-.sweep{position:absolute;inset:max(-5.1vw,-75px) 0 0;overflow:clip;z-index:-1;pointer-events:none}
-.sweep>div{
- position:absolute;inset:0 -1%;background:url(img/kinetic.svg?v=2) center/100% 100% no-repeat;
- filter:drop-shadow(0 2px 1px #0e362329) drop-shadow(0 18px 15px #0e36233d)
+ isolation:isolate;margin-top:0;
+ background:linear-gradient(transparent,var(--stone));
+ padding-block:clamp(36px,4.2vw,88px) clamp(92px,8vw,172px)
 }
 .proof .wrap{display:grid;grid-template-columns:53% 37%;align-items:start;column-gap:6%;justify-content:center;row-gap:clamp(36px,3.5vw,68px)}
-#stories-title{font-size:clamp(34px,5.5vw,102px);margin-inline-start:26%;line-height:1;letter-spacing:-.075em;align-self:end}
+#stories-title{font-size:clamp(34px,5.5vw,102px);margin-inline-start:1%;line-height:1;letter-spacing:-.075em;align-self:end}
 .voices{display:contents}
 .interview{
  border:var(--paper);border-radius:5px;background:var(--deep);rotate:-2.75deg;
@@ -60,12 +51,9 @@
  .opening{height:clamp(max(552px,410px + 24vw),calc(94svh - var(--ticker)),850px)}
  .hero-body{padding-top:22px}
  .hero-body h1{font-size:10.3vw;line-height:1.06}
- .film-foot{bottom:40px}
- .proof{padding:55px 0 74px}
- .sweep{inset:-26px 0 0}
- .sweep>div{inset:0 -14% 0 -2%;filter:drop-shadow(0 8px 6px #0e362333)}
+ .proof{padding:26px 0 72px}
  .proof .wrap{display:flex;flex-direction:column;gap:26px}
- #stories-title{font-size:clamp(32px,10.5vw,58px);margin:0 auto 0 11%}
+ #stories-title{font-size:clamp(32px,10.5vw,58px);margin:0 auto 0 1%}
  .interview{width:93%;align-self:flex-start;aspect-ratio:1.35;rotate:-2deg;margin-left:1%}
  .interview:nth-child(2){width:77%;align-self:flex-end;margin:-10px 2% 0 0;aspect-ratio:.91;rotate:3deg}
  .interview .movie-name{font-size:clamp(18px,5.25vw,26px)}
@@ -75,7 +63,7 @@
 
 /* First visit: the photo spans the stage, behind an optically separate reading surface. */
 .tracking .walkthrough{padding-block:82px 20px;background:radial-gradient(ellipse at 22% 22%,#296449,transparent 58%)}
-.tracking .walkthrough::before{background-position:-16vw var(--phase);opacity:.22;mask-image:linear-gradient(to right,black,transparent 70%)}
+.tracking .walkthrough::before{background-position:-16vw 45%;opacity:.18;mask-image:linear-gradient(to right,black,transparent 70%)}
 .tracking .walkthrough .wrap{display:block}
 .tracking .sequence{
  position:absolute;inset:0 0 0 auto;width:76%;height:100%;
@@ -129,8 +117,8 @@
  background:linear-gradient(90deg,#0004,#fff3 .9%,transparent 2.4%,#0003 3%,#fff2 3.4%,transparent 4.8%);
  box-shadow:inset 0 0 0 1px #0e362326;border-radius:inherit
 }
-.categories,.duration{box-shadow:inset 0 2px 4px #0e362329,0 1px 2px #fff}
-.categories::before,.duration::before{box-shadow:inset 0 1px 2px #fff5,0 2px 5px #0a2b1a42}
+.categories{box-shadow:inset 0 2px 4px #0e362329,0 1px 2px #fff}
+.categories::before{box-shadow:inset 0 1px 2px #fff5,0 2px 5px #0a2b1a42}
 @media(max-width:900px){
  .guide-photo{min-height:clamp(168px,50vw,318px);border-radius:4px 14px 14px 4px}
 }
@@ -217,15 +205,12 @@
 }
 @media(min-width:1051px) and (max-width:1210px){
  .return-rate .button-01{padding-inline:14px;font-size:14px}
- .duration button{min-width:67px}
 }
-@media(max-width:1050px){.new-rate .booking-line{margin-top:60px}}
 @media(max-width:720px){
  #pricing .section-head{margin-bottom:25px}
  .rate-sheet{padding:0}
  .new-rate{padding:26px;margin:0;rotate:-1.65deg}
  .new-rate>p{max-width:88%}
- .new-rate .booking-line{margin-top:0}
  .rate-emblem{top:21px;right:22px}
  .return-rate{padding:54px 24px 26px;margin:-24px 2% 0}
  .payment{margin-top:26px}
@@ -271,29 +256,32 @@
 .page-therapists .directory-head nav a::after{border-color:var(--primary)}
 .page-therapists .directory-head nav a:is(:hover,:focus-visible){color:var(--primary)}
 .page-therapists .directory-head::after,.page-locations .directory-head::after{
- inset:0 -10% 0 auto;width:66%;
- mask-image:linear-gradient(90deg,transparent 8%,black 34%);opacity:1;
- background:url(img/kinetic.svg?v=2) 100% 2% / 125% 170% no-repeat;
- filter:drop-shadow(0 12px 12px #04120b2e)
+ inset:0 0 0 auto;width:62%;opacity:1;
+ mask-image:linear-gradient(90deg,transparent 1%,black 44%);
+ background:linear-gradient(80deg,transparent 48%,#0e36231a),url(img/tape.webp) center 51% / cover no-repeat
 }
+.directory-head.reveal::after{animation:studio-frame .95s var(--ease) both}
+@keyframes studio-frame{from{transform:scale(1.045);clip-path:inset(0 0 0 24% round 24px)}to{transform:none;clip-path:inset(0 0 0 0 round 0px)}}
+.profile-place{display:flex;gap:6px;align-items:center;color:inherit;font-size:clamp(15px,1.12vw,19px);margin-top:.6em}
+.profile-place .ic{width:17px;height:17px}
 .team-list{margin-top:clamp(-92px,-5vw,-54px);padding-top:0;position:relative}
 .profile{position:relative;isolation:isolate}
 .profile .portrait{border:var(--paper);box-shadow:var(--lift);rotate:-2.4deg;border-radius:6px;transition:rotate .6s var(--ease)}
 .profile:nth-child(2) .portrait{rotate:2.5deg}
 .profile+.profile{border:none;margin-top:var(--space);padding:0 3%}
-#oscar .profile-info{padding-top:clamp(60px,6vw,100px)}
-#cj::before{
+.profile:first-child .profile-info{padding-top:clamp(60px,6vw,100px)}
+.profile:nth-child(2)::before{
  content:"";position:absolute;inset:4% -20vw;z-index:-1;rotate:-2.5deg;
  background:url(img/grain.svg),linear-gradient(136deg,#153f2d,#0b281b)
 }
-#cj h2,#cj p{color:var(--cream)}
-#cj strong{color:var(--sage)}
-#cj .button-01{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
+.profile:nth-child(2) h2,.profile:nth-child(2) p,.profile:nth-child(2) .profile-place{color:var(--cream)}
+.profile:nth-child(2) strong{color:var(--sage)}
+.profile:nth-child(2) .button-01{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .profile .portrait:is(:hover,:focus-within){rotate:0deg}
 }
 .page-locations .directory-head{background:url(img/grain.svg),linear-gradient(130deg,#0e3623,#061f15);padding-bottom:clamp(120px,12vw,200px)}
-.page-locations .directory-head::after{width:59%;inset:-8% -6% -16% auto;rotate:-12deg;background-size:125% 110%}
+.page-locations .directory-head::after{background:linear-gradient(90deg,#0e3623b5,#0e362325),url(img/consult.webp) 50% 43% / cover no-repeat}
 .studio-list{position:relative;margin-top:clamp(-154px,-9vw,-88px);padding-top:0}
 .studio-photo{aspect-ratio:1.25;border-radius:22px;box-shadow:var(--lift)}
 .studio-photo h2{bottom:clamp(60px,5.7vw,104px);left:8%}
@@ -308,7 +296,7 @@
 .studio .map-panel summary{border-top:1px solid var(--line)}
 .studio .map-panel iframe{margin-bottom:0;padding-bottom:15px}
 @media(min-width:801px) and (max-width:1190px){
- #cj::before{inset:-7% -20vw}
+ .profile:nth-child(2)::before{inset:-7% -20vw}
  .studio .actions{gap:12px;flex-direction:column;align-items:stretch}
  .studio .link{justify-content:center}
  .studio-info{flex-direction:column}
@@ -317,13 +305,13 @@
 }
 @media(max-width:800px){
  .page-therapists .directory-head h1{max-width:10ch}
- .page-therapists .directory-head::after,.page-locations .directory-head::after{width:70%;right:-29%;mask-image:linear-gradient(90deg,transparent 6%,black 49%);background-size:175% 96%}
- .page-locations .directory-head::after{width:59%;right:-28%}
+ .page-therapists .directory-head::after,.page-locations .directory-head::after{width:52%;mask-image:linear-gradient(90deg,transparent 7%,black 85%);opacity:.7}
+ .page-locations .directory-head::after{width:48%;opacity:.55}
  .profile,.profile+.profile{padding-inline:1%;gap:29px}
  .profile-info{padding-inline:1%}
- #oscar .profile-info{padding-top:0}
- #cj::before{inset:10% -15vw -35px}
- .profile#rodrigo{margin-top:95px}
+ .profile:first-child .profile-info{padding-top:0}
+ .profile:nth-child(2)::before{inset:10% -15vw -35px}
+ .profile:last-child{margin-top:95px}
  .studio-photo{aspect-ratio:1.18}
  .studio-photo h2{bottom:58px;left:7%}
  .studio-info,.studio p,.studio .actions,.studio .map-panel{width:92%;padding-inline:5%}

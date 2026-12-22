@@ -10,7 +10,7 @@ if ('IntersectionObserver' in window) {
       obs.unobserve(target);
     }
   },{threshold:.08});
-  all('.profile,.studio,.help-copy,.allfaq .questions,.step,.directory-head,.voices-print').forEach(el=>observer.observe(el));
+  all('.profile,.studio,.help-copy,.allfaq .questions,.directory-head,.voices-print').forEach(el=>observer.observe(el));
 }
 const floating=one('[data-navigation-03]');
 function syncDock(){
@@ -18,25 +18,34 @@ function syncDock(){
 }
 syncDock();
 const film = one('#treatment');
+const news = one('.announce');
+const motionControl = one('.ribbon-control');
+const motionPaused = () => motion.matches || news.classList.contains('paused');
+function syncMotionControl(){
+  const name = motionPaused() ? 'Resume page motion' : 'Pause page motion';
+  motionControl.hidden = motion.matches;
+  motionControl.title = name;
+  motionControl.setAttribute('aria-label',name);
+}
+motionControl.addEventListener('click',()=>{
+  news.classList.toggle('paused');
+  syncMotionControl();
+  document.dispatchEvent(new Event('aimsmotion'));
+});
+motion.addEventListener('change',syncMotionControl);
+syncMotionControl();
 if (film) {
-  const control = one('.film-toggle');
-  let wantsPlay = !motion.matches;
   let visible = true;
-  function sync() {
-    control.classList.toggle('paused',film.paused);
-    control.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
-    if (film.error) control.hidden=true;
-  }
-  function playback() {
-    if (visible && wantsPlay && !document.hidden) film.play().catch(sync);
+  function playback(){
+    if (visible && !motionPaused() && !document.hidden) film.play().catch(()=>{});
     else film.pause();
-    sync();
   }
   // The source loop is square. On wide screens, follow the point of
   // contact at the four cuts, without panning or grading the footage.
   let crop = null;
   function frameShot(t) {
-    const focus = t < 2.29 ? '70%' : t < 5.5 ? '53%' : t < 7.708 ? '87%' : '81%';
+    const frame = Math.round(t * 24);
+    const focus = frame < 55 ? '70%' : frame < 131 ? '53%' : frame < 178 ? '87%' : '81%';
     if (focus === crop) return;
     crop = focus;
     film.style.setProperty('--contact', focus);
@@ -53,9 +62,8 @@ if (film) {
   }
   film.muted = true;
   film.autoplay = false;
-  ['play','pause','error','playing'].forEach(event => film.addEventListener(event,sync));
-  control.addEventListener('click',()=>{wantsPlay = film.paused;playback();});
-  motion.addEventListener('change',()=>{wantsPlay = !motion.matches;playback();});
+  motion.addEventListener('change',playback);
+  document.addEventListener('aimsmotion',playback);
   document.addEventListener('visibilitychange',playback);
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
     visible = entry.isIntersecting;
@@ -86,7 +94,6 @@ if (['www.aimssportsrecovery.com','aimssportsrecovery.com'].includes(location.ho
 
 
 // One accessible set of links, repeated visually to keep the loop continuous.
-const news = one('.announce');
 const strip = one('.ribbon');
 const segment = one('.ribbon-part');
 const clone = segment.cloneNode(true);
@@ -98,10 +105,6 @@ windowEl.addEventListener('focusout',e=>{
   if(!windowEl.contains(e.relatedTarget)) windowEl.scrollLeft=0;
 });
 document.fonts.ready.then(()=>strip.style.setProperty('--speed',segment.offsetWidth/44+'s'));
-one('.ribbon-control').addEventListener('click',e=>{
-  const stopped = news.classList.toggle('paused');
-  e.currentTarget.setAttribute('aria-label', stopped ? 'Play announcements' : 'Pause announcements');
-});
 all('.liquid nav a').forEach(a=>{
   if (a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'') && !a.hash)
     a.setAttribute('aria-current','page');

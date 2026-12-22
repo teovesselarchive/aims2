@@ -126,7 +126,7 @@ footer a:hover{color:white!important;text-decoration:underline}
 }
 @keyframes ring{25%{transform:rotate(-18deg)}48%{transform:rotate(10deg)}72%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
 .quick-options a,.vr-options a{transition:scale .34s var(--ease),background .3s,color .3s}
-.quick-options a:active,.vr-options a:active,.call:active,.turn button:active,.score:active,.film-toggle:active,.ribbon-control:active,.play-disc:active{scale:.97}
+.quick-options a:active,.vr-options a:active,.call:active,.turn button:active,.score:active,.ribbon-control:active,.play-disc:active{scale:.97}
 .quick-options a span,.quick-options a strong,.vr-options a span,.vr-options a strong{transition:transform .46s var(--ease)}
 .quick-options a:is(:hover,:focus-visible,:active){color:white}
 .quick-options a{position:relative;isolation:isolate}
@@ -161,7 +161,7 @@ footer a:hover{color:white!important;text-decoration:underline}
 .ribbon-control{width:40px;height:100%;justify-content:center;color:var(--cream)}
 .ribbon-control .ic{width:16px;height:16px}
 .announce:is(.paused,:has(.ribbon-window a:focus-visible)) .ribbon{animation-play-state:paused}
-.announce.paused .pause,.announce:not(.paused) .play,.film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
+.announce.paused .pause,.announce:not(.paused) .play{display:none}
 @media(hover:hover){.ribbon-window:hover .ribbon{animation-play-state:paused}}
 @keyframes pass{to{transform:translateX(-50%)}}
 .liquid{height:var(--nav-h)}
