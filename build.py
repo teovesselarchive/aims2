@@ -3,6 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 from urllib.parse import quote_plus
+from visits import render_visits, quick_visit
 from content import FAQ, TERMS, TERMS_DATE, PRIVACY, PRIVACY_DATE
 
 SITE = 'https://www.aimssportsrecovery.com'
@@ -88,7 +89,8 @@ def nav(route):
   <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
  </div>
 </header>
-{dock}"""
+{dock}
+{quick_visit(icon,call) if route!='appointments' else ''}"""
 def address(i):
     name,st,z,n=LOCATIONS[i]
     return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
@@ -124,7 +126,7 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='studio8' if route=='appointments' else 'studio7'
+    version='studio9'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-fade-transition>
@@ -275,7 +277,6 @@ write('',f"""
 </div></section>
 <section class="dark space" id="faq"><div class="wrap split"><div><h2>Common<br>questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
 {close_section()}""")
-from visits import render_visits
 render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)
 from inside import render_inside
 render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK)

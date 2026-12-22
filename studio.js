@@ -102,3 +102,29 @@ all('.liquid nav a').forEach(a=>{
   if (a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'') && !a.hash)
     a.setAttribute('aria-current','page');
 });
+
+// Open the same first choice used on /appointments, without navigating
+// away from the page until the visitor has chosen their visit type.
+(() => {
+  const picker = one('#quick-visit');
+  const launch = one('.nav-actions .compact');
+  if (!picker?.showModal || !launch) return;
+  launch.setAttribute('aria-haspopup','dialog');
+  launch.setAttribute('aria-controls',picker.id);
+  function position(){
+    const rect = one('.mast').getBoundingClientRect();
+    picker.style.setProperty('--q-right',Math.max(14,document.documentElement.clientWidth-rect.right)+'px');
+    picker.style.setProperty('--q-top',rect.bottom+10+'px');
+  }
+  launch.addEventListener('click',e=>{
+    if(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.button!==0)return;
+    e.preventDefault();
+    position();
+    picker.showModal();
+  });
+  picker.addEventListener('click',e=>{
+    if(e.target===picker || e.target.closest('button')) picker.close();
+  });
+  window.addEventListener('resize',()=>{if (picker.open)position()});
+  window.addEventListener('pagehide',()=>{if(picker.open)picker.close()});
+})();

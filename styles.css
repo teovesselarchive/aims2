@@ -337,3 +337,43 @@ footer .endmark{white-space:nowrap;overflow:clip;letter-spacing:-.025em;font-siz
  .ribbon-control,.ribbon-part[aria-hidden=true]{display:none}
  html[data-fade-transition]::view-transition-new(root),html[data-fade-transition]::view-transition-old(root){animation:none}
 }
+
+/* Booking options, aligned with the lower edge of the glass navigation. */
+body:has(#quick-visit[open]){overflow:hidden}
+#quick-visit{
+  width:min(445px,calc(100% - 28px));color:var(--deep);
+  margin:0;padding:0;border:0;position:fixed;inset:var(--q-top,100px) var(--q-right,14px) auto auto;
+  max-height:calc(100dvh - var(--q-top,100px) - 14px);overscroll-behavior:contain;
+  background:var(--cream);border-radius:16px;box-shadow:0 20px 65px rgb(5 35 19/.24)
+}
+#quick-visit[open]{animation:quick-in .32s var(--ease) both}
+#quick-visit::backdrop{background:rgb(6 29 17/.27);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@keyframes quick-in{from{opacity:0;transform:translateY(-7px)}}
+.quick-body{padding:24px 26px 12px}
+.quick-title,.quick-call{display:flex;align-items:center;justify-content:space-between}
+.quick-title{margin-bottom:19px}
+.quick-title h2{font-size:50px;line-height:.98}
+.quick-title button{border-radius:50%;height:42px;width:42px;border:1px solid var(--line);display:grid;place-items:center}
+.quick-title button:hover{background:var(--stone)}
+.quick-options{border-top:1px solid var(--deep)}
+.quick-options a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.quick-options a:hover{color:var(--primary)}
+.quick-options span{font-size:13px}
+.quick-options b{display:block;font-size:19px;letter-spacing:-.035em;font-weight:600}
+.quick-options strong{font:400 38px/.95 var(--display);text-align:right}
+.quick-options small{display:block;font:600 12px/1 Inter,sans-serif}
+.quick-options .ic{width:23px;height:auto;transition:transform .35s var(--ease)}
+.quick-options a:hover .ic{transform:translateX(4px)}
+.quick-call{padding-top:10px;justify-content:center}
+.quick-call .call{font-size:14px}
+@media(max-width:455px){
+ .quick-body{padding:20px 17px 10px}
+ .quick-title h2{font-size:clamp(32px,10.7vw,45px)}
+ .quick-title{margin-bottom:13px}
+ .quick-options b{font-size:clamp(15px,4.55vw,19px)}
+ .quick-options span{font-size:12px}
+ .quick-options strong{font-size:32px}
+ .quick-options a{gap:8px;padding:17px 0}
+ .quick-options .ic{width:20px}
+}
+@media(max-height:510px){#quick-visit{--q-top:12px!important}}

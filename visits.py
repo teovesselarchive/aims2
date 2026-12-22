@@ -1,6 +1,29 @@
 """The AIMS appointment guide. Scheduling stays with the booking provider."""
 
 
+def visit_options(icon):
+    return f"""<a href="appointments/?visit=team" data-visit-to="team">
+          <span><b>I’m new to AIMS</b>90-minute Intro Session</span>
+          <strong>$150</strong>{icon('right')}
+        </a>
+        <a href="appointments/?visit=returning" data-visit-to="returning">
+          <span><b>I’m a returning client</b>60 or 90 minutes</span>
+          <strong><small>From</small> $125</strong>{icon('right')}
+        </a>"""
+
+
+def quick_visit(icon,call):
+    return f"""<dialog id="quick-visit" aria-labelledby="quick-title">
+      <div class="quick-body">
+        <div class="quick-title"><h2 id="quick-title">Book a session</h2>
+          <button type="button" aria-label="Close booking options">{icon('close')}</button>
+        </div>
+        <div class="quick-options">{visit_options(icon)}</div>
+        <div class="quick-call">{call('Book a free 10-minute call')}</div>
+      </div>
+    </dialog>"""
+
+
 def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
     def team_video(name, video):
         return f"""<a class="vr-watch" data-film="{video}" href="https://vimeo.com/{video}"
@@ -24,14 +47,7 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
     <div data-visit-panel="start" data-title="Book a session" data-step="1" data-total="3">
       <p class="vr-lead">Is this your first visit to AIMS?</p>
       <div class="vr-options">
-        <a href="appointments/?visit=team" data-visit-to="team">
-          <span><b>I’m new to AIMS</b>90-minute Intro Session</span>
-          <strong>$150</strong>{icon('right')}
-        </a>
-        <a href="appointments/?visit=returning" data-visit-to="returning">
-          <span><b>I’m a returning client</b>60 or 90 minutes</span>
-          <strong><small>From</small> $125</strong>{icon('right')}
-        </a>
+        {visit_options(icon)}
       </div>
       <noscript>
         <style>.visit-guide .vr-options,.visit-guide .vr-head {{display:none}}</style>
