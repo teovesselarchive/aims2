@@ -18,11 +18,6 @@ function fitFooter(){
 }
 fitFooter();
 shortFooter.addEventListener('change',fitFooter);
-const floating=one('[data-navigation-03]');
-function syncDock(){
-  floating.classList.toggle('await-header',floating.dataset.open!=='true');
-}
-syncDock();
 const film = one('#treatment');
 const news = one('.announce');
 const motionControl = one('.ribbon-control');

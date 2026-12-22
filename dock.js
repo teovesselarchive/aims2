@@ -15,7 +15,6 @@
     if(opened===open)return;
     opened=open;
     root.dataset.open=String(open);
-    syncDock();
     opener.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Close menu':'Open menu');

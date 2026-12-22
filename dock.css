@@ -6,7 +6,6 @@
   --link-dim-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --link-dim-opacity: 0.74;
   --bar-height: 54px;
-  --closed-width: 320px;
   --open-width: 500px;
   --dock-gutter: 32px;
   --panel-height: min(566px, calc(100dvh - 96px));
@@ -199,14 +198,17 @@
           }
 
           .socials {
-            margin-top: 16px;
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            margin-top: 10px;
             a { color: var(--sage); }
             font-size: 18px;
             line-height: 1.45;
 
             @media (max-width: 767px) {
-              margin-top: 12px;
-              font-size: 17px;
+              margin-top: 6px;
+              font-size: clamp(14px,4vw,16px);
             }
           }
         }
@@ -296,17 +298,13 @@
   }
 
   @media (max-width: 767px) {
-    --closed-width: 285px;
     --open-width: 560px;
     --dock-gutter: 24px;
-    --panel-height: min(540px, calc(100svh - 32px));
     --panel-radius: 28px;
   }
 }
 
 .navigation-03 .dock .dock-book{font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;letter-spacing:-.03em;min-height:44px}
-.navigation-03 .dock-book svg{width:14px;transition:transform .35s var(--ease)}
-.navigation-03 .dock-book:hover svg{transform:translate(2px,-2px)}
 .navigation-03 .toggle{font-size:15px!important;font-weight:600!important}
 .navigation-03 .bar{font-size:14px}
 .navigation-03 .dock .menu-shell .surface .menu-content .pages a[aria-current=page]{color:var(--accent)}
@@ -317,7 +315,14 @@
  .navigation-03 .dock .bar .toggle{padding-inline:17px}
 }
 @media(max-height:570px){
- .navigation-03 .dock .menu-shell .surface .menu-content{padding-top:24px}
+ .navigation-03 .dock .menu-shell .surface .menu-content{padding-top:16px}
+}
+@media(max-height:550px) and (min-width:450px){
+ .navigation-03 .dock .menu-shell .surface .menu-content{padding:14px 22px 0;bottom:68px}
+ .navigation-03 .dock .menu-shell .surface .menu-content .pages{display:grid;grid-template-columns:1fr 1fr;font-size:22px}
+ .navigation-03 .dock .menu-shell .surface .menu-content .divider{margin-top:4px}
+ .navigation-03 .dock .menu-shell .surface .menu-content .socials{margin-top:2px}
+ .navigation-03 .dock{bottom:max(12px,env(safe-area-inset-bottom));--panel-height:min(330px,calc(100svh - 24px - env(safe-area-inset-bottom)))}
 }
 
 /* Grow the whole menu from the bottom. Its contents never reflow during the animation. */
@@ -327,8 +332,8 @@
  box-shadow:inset 0 1px 0 #ffffff52,inset 0 0 0 1px #ffffff32,0 5px 28px #0e36232e;
  transform-origin:bottom;transform:scale(.93,.86);transition:transform .32s var(--ease)
 }
-.navigation-03.await-header .dock{opacity:0;translate:0 48px;visibility:hidden}
-.navigation-03.await-header .dock *{pointer-events:none}
+.navigation-03[data-open=false] .dock{opacity:0;translate:0 48px;visibility:hidden}
+.navigation-03[data-open=false] .dock *{pointer-events:none}
 .navigation-03[data-open=true] .dock .menu-shell .surface{transform:none}
 .navigation-03[data-open=true] .dock .menu-shell .surface .menu-content{visibility:visible;opacity:1}
 .navigation-03[data-open=true] .menu-content li{animation:link-in .38s var(--ease) var(--delay) backwards}

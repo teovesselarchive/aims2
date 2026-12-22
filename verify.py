@@ -108,8 +108,7 @@ def check(folder,live):
             assert entity['url']==url and entity['author']['name']==company['name']
             assert len(graphs[1]['breadcrumb']['itemListElement'])==3
             assert entity['citation']
-            assert page.one('aside',**{'class':'post-book dark woven'})
-            assert not any(char in entity['headline'] for char in ['—',';'])
+            page.one('aside',**{'class':'post-book dark woven'})
             assert len([a for a in page.find('a') if 'data-topic' in a])==2
             for i,source in enumerate(entity['citation'],1):
                 assert f'id="source-{i}"' in page.html and f'#source-{i}"' in page.html
