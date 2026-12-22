@@ -4,11 +4,11 @@
 def visit_options(icon):
     return f"""<a href="appointments/?visit=team" data-visit-to="team">
           <span><b>I’m new to AIMS</b>90-minute Intro Session</span>
-          <strong>$150</strong>{icon('right')}
+          <strong>$150</strong>
         </a>
         <a href="appointments/?visit=returning" data-visit-to="returning">
           <span><b>I’m a returning client</b>60 or 90 minutes</span>
-          <strong><small>From</small> $125</strong>{icon('right')}
+          <strong><small>From</small> $125</strong>
         </a>"""
 
 
@@ -39,7 +39,7 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
         <span id="vr-step">Step 1 of 3</span>
       </div>
       <a class="vr-back" href="appointments/" data-visit-back hidden>
-        {icon('right')} <span>Back</span>
+         <span>Back</span>
       </a>
     </div>
     <h1 tabindex="-1" aria-describedby="vr-step" id="vr-title">Book a session</h1>
@@ -90,8 +90,8 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
 
     <div data-visit-panel="returning" data-title="Welcome back" data-step="2" data-total="2" hidden>
       <div class="vr-rates">
-        <div><span>60 minutes</span><strong>$125</strong></div>
-        <div><span>90 minutes</span><strong>$175</strong></div>
+        <div data-rate="60"><span>60 minutes</span><strong>$125</strong></div>
+        <div data-rate="90"><span>90 minutes</span><strong>$175</strong></div>
       </div>
       <p class="vr-lead">Choose your session length, studio, therapist and time on the calendar.</p>
       <div class="vr-actions">{button('Book my next session',BOOK)}</div>

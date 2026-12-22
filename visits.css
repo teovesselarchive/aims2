@@ -45,7 +45,7 @@
   color: var(--primary);
   gap: 6px;
 }
-.vr-back .ic {transform: rotate(180deg);}
+
 .vr-back:hover,.vr-watch:hover,.vr-photo a:hover {text-decoration: underline;}
 #vr-title {
   font-size: 7.8vw;
@@ -66,7 +66,7 @@
 .vr-options a {
   display: grid;
   align-items: center;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   gap: clamp(10px,1.75vw,32px);
   position: relative;
   isolation: isolate;
@@ -98,10 +98,10 @@
   white-space: nowrap;
 }
 .vr-options small {font: 600 var(--vr-small)/1.2 Inter,sans-serif; letter-spacing: -.02em;}
-.vr-options .ic {width: clamp(24px,2.4vw,46px); height: auto;}
+
 .vr-options a:is(:hover,:focus-visible) {color: var(--cream);}
 .vr-options a:is(:hover,:focus-visible)::before {transform: scaleX(1);}
-.vr-options a:is(:hover,:focus-visible) .ic {color: var(--accent);}
+
 .vr-rates {color: var(--deep); margin-bottom: var(--vr-space);}
 .vr-rates>div {padding: 13px 0; border-bottom: var(--vr-rule);}
 .vr-rates span {font-size: clamp(20px,1.8vw,32px); letter-spacing: -.045em; font-weight: 600;}
@@ -127,8 +127,8 @@
 @media (prefers-reduced-motion:no-preference) {
   .vr-meter progress::-webkit-progress-value {transition: width .42s var(--ease);}
   .vr-options a::before {transition: transform .33s var(--ease);}
-  .vr-options a .ic {transition: transform .35s var(--ease);}
-  .vr-options a:is(:hover,:focus-visible) .ic {transform: translateX(3px);}
+
+
   [data-visit-panel]:not([data-visit-panel="start"],[hidden]) {animation: vr-appear .38s var(--ease) both;}
   @keyframes vr-appear {from {opacity:0; transform:translateY(8px);}}
 }
@@ -161,7 +161,7 @@
   .vr-head,.vr-photo figcaption {font-size: 12px;}
   .vr-options a {gap: 9px;}
   .vr-options strong {font-size: 32px;}
-  .vr-options .ic {width: 21px;}
+
   .vr-options b {font-size: 17px;}
   .vr-meter {gap: 6px;}
   .vr-meter progress {width: 38px;}
@@ -175,3 +175,8 @@
 .vr-photo img[data-visit-photo=returning]{object-position:65% 50%}
 .page-appointments .nav-actions .link{padding-inline:12px}
 .vr-team article>div{flex:1}
+
+.vr-rates .chosen{color:var(--primary);font-weight:600}
+.vr-rates .chosen span{display:flex;align-items:center;gap:10px}
+.vr-rates .chosen span::before{content:"";width:8px;height:15px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.vr-back span{border-bottom:1px solid var(--line)}

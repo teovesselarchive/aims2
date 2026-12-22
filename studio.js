@@ -10,7 +10,7 @@ if ('IntersectionObserver' in window) {
       obs.unobserve(target);
     }
   },{threshold:.08});
-  all('.section-head,.prices,.closer .wrap,.profile,.studio,.help-copy,.questions').forEach(el=>observer.observe(el));
+  all('.profile,.studio,.help-copy,.allfaq .questions').forEach(el=>observer.observe(el));
 }
 const floating=one('[data-navigation-03]');
 function syncDock(){
@@ -93,7 +93,7 @@ const clone = segment.cloneNode(true);
 clone.setAttribute('aria-hidden','true');
 all('a',clone).forEach(el=>el.tabIndex=-1);
 strip.appendChild(clone);
-document.fonts.ready.then(()=>strip.style.setProperty('--speed',segment.offsetWidth/40+'s'));
+document.fonts.ready.then(()=>strip.style.setProperty('--speed',segment.offsetWidth/44+'s'));
 one('.ribbon-control').addEventListener('click',e=>{
   const stopped = news.classList.toggle('paused');
   e.currentTarget.setAttribute('aria-label', stopped ? 'Play announcements' : 'Pause announcements');
@@ -128,3 +128,73 @@ all('.liquid nav a').forEach(a=>{
   window.addEventListener('resize',()=>{if (picker.open)position()});
   window.addEventListener('pagehide',()=>{if(picker.open)picker.close()});
 })();
+
+// Details Slide Text button. Keep one complete accessible name as characters roll.
+function button01(scope = document) {
+    const staggerDelay = 0.01;
+
+    scope.querySelectorAll('[data-btn-01="stagger"]').forEach((el) => {
+        const text = el.textContent.trim();
+        const control = el.closest('a,button');
+        if (!control.hasAttribute('aria-label')) control.setAttribute('aria-label',text);
+        el.setAttribute('aria-hidden','true');
+        control.addEventListener('pointerenter', e=>{
+            const bounds = control.getBoundingClientRect();
+            control.style.setProperty('--bx',(e.clientX-bounds.left)+'px');
+            control.style.setProperty('--by',(e.clientY-bounds.top)+'px');
+        });
+        el.innerHTML = "";
+        let charIndex = 0;
+
+        text.split(/\s+/).forEach((word, i) => {
+            if (i > 0) {
+                const spaceEl = document.createElement("span");
+                spaceEl.className = "word-space";
+                spaceEl.textContent = " ";
+                spaceEl.setAttribute("aria-hidden", "true");
+                el.appendChild(spaceEl);
+            }
+            const wordEl = document.createElement("span");
+            wordEl.className = "span-wrapper";
+
+            [...word].forEach((char) => {
+                const charEl = document.createElement("span");
+                charEl.className = "span-text";
+                charEl.textContent = char;
+                charEl.style.transitionDelay = `${charIndex * staggerDelay}s`;
+                wordEl.appendChild(charEl);
+                charIndex++;
+            });
+
+            el.appendChild(wordEl);
+        });
+    });
+}
+
+
+if (!motion.matches) button01();
+all('.accordion input.toggle').forEach(input=>{
+  const state=()=>input.setAttribute('aria-expanded',String(input.checked));
+  state();
+  input.addEventListener('change',state);
+  input.addEventListener('keydown',event=>{
+    if (event.key==='Enter') {event.preventDefault();input.click()}
+  });
+});
+// Ink follows the current section, including the longer treatment area.
+if (film && 'IntersectionObserver' in window) {
+  const links=all('.liquid nav a[href^="#"]');
+  const sections=all('#stories,#process,#treatments,#pricing,#faq');
+  const track=new IntersectionObserver(()=>{
+    const here=sections.find(s=>{
+      const r=s.getBoundingClientRect();
+      return r.top<=innerHeight*.35 && r.bottom>=innerHeight*.35;
+    });
+    const key=here?.id==='treatments'?'process':here?.id;
+    links.forEach(a=>{
+      if(a.hash==='#'+key) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  },{rootMargin:'-34% 0px -64% 0px'});
+  sections.forEach(el=>track.observe(el));
+}

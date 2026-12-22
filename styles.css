@@ -48,15 +48,6 @@ h3{font-size:clamp(38px,4.6vw,94px)}
 .closer p{font-size:clamp(19px,1.8vw,32px);line-height:1.28;letter-spacing:-.038em;max-width:25ch;margin-bottom:1.3em;text-wrap:pretty}
 .section-head{margin-bottom:clamp(25px,3vw,52px)}
 .section-head p,.payment p{padding-bottom:.5em;font-size:clamp(15px,1.15vw,20px)}
-.prices{border-top:1px solid var(--deep)}
-.price{display:grid;grid-template-columns:20% 39% 17% 17% 7%;align-items:center;padding:clamp(26px,2.25vw,43px) 1.5%;border-bottom:1px solid var(--line);color:var(--deep)}
-.price:first-of-type{background:var(--accent)}
-.price h3,.price strong{font:400 clamp(36px,4.15vw,87px)/.94 var(--display);letter-spacing:-.025em;color:inherit}
-.price strong{justify-self:end}
-.price span{font-size:clamp(14px,1.32vw,22px);font-weight:600}
-.price .ic{justify-self:end;width:clamp(26px,2.5vw,48px);height:auto;transition:transform .42s var(--ease)}
-.price:hover{background:var(--deep);color:var(--cream)}
-.price:hover .ic{transform:translate(3px,-3px)}
 .payment{margin-top:22px;align-items:baseline}
 .movie{display:block;position:relative;overflow:hidden;background:var(--deep);aspect-ratio:16/9}
 .movie img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
@@ -64,7 +55,7 @@ h3{font-size:clamp(38px,4.6vw,94px)}
 .movie:hover img{transform:scale(1.05)}
 .split{display:grid;grid-template-columns:40% 1fr;gap:7%}
 .split .link,.allfaq .call{margin-top:1.3em}
-.questions{border-top:1px solid var(--line)}
+
 details{border-bottom:1px solid var(--line)}
 summary{display:flex;align-items:center;justify-content:space-between;padding:1.25em 0;gap:20px;cursor:pointer;list-style:none;font-size:clamp(17px,1.42vw,28px);line-height:1.28;font-weight:600;letter-spacing:-.035em;color:var(--deep)}
 summary::-webkit-details-marker{display:none}
@@ -96,79 +87,50 @@ footer a:hover{color:white!important;text-decoration:underline}
 @keyframes enter{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .reveal{animation:enter .7s var(--ease) both}
 
-/* Details Color Fill Button, including the internal sliding label. */
-.button-04 {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color:var(--btn-text,#fff);
-    position: relative;
-    padding: 10px 28px;
-    z-index: 3;
-    overflow: hidden;
-    border-radius: 4px;
+/* Slide text and color fill, adapted from Details Button 01 and 04. */
+.button-01 {
+ display:inline-flex;align-items:center;justify-content:center;position:relative;
+ border-radius:8px;padding:12px 25px;min-height:52px;gap:12px;
+ line-height:1.35;font-size:15px;font-weight:600;letter-spacing:-.02em;
+ color:var(--btn-text,white);background:var(--btn-bg,var(--deep));
+ overflow:hidden;isolation:isolate;transition:scale .5s cubic-bezier(.165,.84,.44,1),box-shadow .4s;
 }
-
-.button-04::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--btn-bg,var(--deep));
-    border-radius: inherit;
-    transform-origin: 50% 90%;
-    transition: scale 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-    z-index: 1;
+.button-01::before{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:var(--btn-fill,var(--primary));clip-path:circle(0 at var(--bx,50%) var(--by,100%));
+ transition:clip-path .55s cubic-bezier(.165,.84,.44,1)
 }
-
-.button-04::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--btn-fill,var(--primary));
-    border-radius: inherit;
-    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-    z-index: 2;
-    transform: translateY(100%);
+.button-01:active{scale:.97}
+.button-01 .button-label{display:inline-flex;align-items:center;white-space:nowrap}
+.button-01 .word-space{flex-shrink:0;white-space:pre}
+.button-01 .span-wrapper{overflow:hidden;white-space:nowrap;display:inline-flex}
+.button-01 .span-text {
+ display:inline-block;position:relative;text-shadow:0 2em 0 currentColor;
+ transition:transform .5s cubic-bezier(.165,.84,.44,1)
 }
-
-.button-04:active {
-    scale: 0.99;
+.button-01 .ic{height:18px;width:18px}
+.button-01:is(:focus-visible,:active)::before{clip-path:circle(150% at var(--bx,50%) var(--by,100%))}
+.button-01:focus-visible .span-text{transform:translateY(-2em)}
+.button-01.light{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
+.button-01.mint{--btn-bg:var(--accent);--btn-text:var(--deep);--btn-fill:var(--cream)}
+.button-01.compact{min-height:46px;padding:10px 24px;font-size:14px}
+@media(hover:hover) and (pointer:fine){
+ .button-01:hover{scale:.98;box-shadow:0 3px 13px #0e362318}
+ .button-01:hover .span-text{transform:translateY(-2em)}
+ .button-01:hover::before{clip-path:circle(150% at var(--bx,50%) var(--by,100%))}
+ .call:hover .phone{animation:ring .54s var(--ease) both}
+ .quick-options a:hover span,.vr-options a:hover span{transform:translateX(5px)}
+ .quick-options a:hover strong,.vr-options a:hover strong{transform:translateX(-5px)}
+ .ribbon-part a.service:hover{color:var(--accent)}
 }
-
-.button-04 .span-wrapper {
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
-    z-index: 4;
-}
-
-.button-04 span {
-    display: inline-block;
-    position: relative;
-    text-shadow: 0 -2em 0 currentColor;
-    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.button-04:is(:hover,:focus-visible) .span-text {
-    transform: translateY(2em);
-}
-
-.button-04:is(:hover,:focus-visible)::before {
-    scale: 0.9;
-}
-
-.button-04:is(:hover,:focus-visible)::after {
-    transform: translateY(0%);
-}
-
-.button-04{gap:17px;min-height:52px;line-height:1.35;padding:12px 23px;letter-spacing:-.022em;text-align:center;border-radius:7px}
-.button-04 .span-text{display:block;transition-delay:0s}
-.button-04 .ic{z-index:4;width:18px;height:18px;transition:transform .38s var(--ease)}
-.button-04:hover .right{transform:translateX(3px)}
-.button-04.light{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
-.button-04.mint{--btn-bg:var(--accent);--btn-text:var(--deep);--btn-fill:var(--cream)}
-.button-04.compact{min-height:46px;padding:10px 19px;font-size:14px;gap:14px}
-.button-04.compact:hover .arrow{transform:translate(2px,-2px)}
+@keyframes ring{25%{transform:rotate(-18deg)}48%{transform:rotate(10deg)}72%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.quick-options a,.vr-options a{transition:scale .34s var(--ease),background .3s,color .3s}
+.quick-options a:active,.vr-options a:active,.call:active,.turn button:active,.score:active,.film-toggle:active,.ribbon-control:active,.play-disc:active{scale:.97}
+.quick-options a span,.quick-options a strong,.vr-options a span,.vr-options a strong{transition:transform .46s var(--ease)}
+.quick-options a:is(:hover,:focus-visible,:active){color:white}
+.quick-options a{position:relative;isolation:isolate}
+.quick-options a:before{content:"";position:absolute;inset:0 -10px;z-index:-1;border-radius:6px;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .47s var(--ease)}
+.quick-options a:is(:hover,:focus-visible,:active):before{transform:scaleX(1)}
 /* Details Fade Page Transition 2. Use the browser's cross-document snapshots
    and native page lifecycle, including the current route's head and scripts. */
 @view-transition {navigation:auto}
@@ -243,9 +205,12 @@ html[data-fade-transition]::view-transition-new(fade-header) {
 .ribbon,.ribbon-part,.ribbon-part a,.stars,.ribbon-control{display:flex;align-items:center}
 .ribbon,.ribbon-part{width:max-content}
 .ribbon{animation:pass var(--speed,56s) linear infinite;will-change:transform}
-.ribbon-part a{white-space:nowrap;height:var(--ticker);gap:9px;padding-inline:clamp(22px,2.35vw,54px);position:relative}
+.ribbon-part a{white-space:nowrap;height:var(--ticker);gap:9px;padding-inline:clamp(22px,1.7vw,38px);position:relative}
 .ribbon-part a:after{content:"";position:absolute;right:0;background:var(--sage);height:4px;width:4px;border-radius:50%}
-.ribbon b,.ribbon strong{font-weight:600}
+.ribbon b,.ribbon strong,.ribbon-part .service{font-weight:600}
+.ribbon-part .service span{color:var(--sage);font-weight:400}
+.ribbon-window:focus-within .ribbon{animation:none}
+.ribbon-window:focus-within{scrollbar-width:none;overflow:auto}
 .ribbon-part [data-count],.ribbon q+b{color:var(--sage)}
 .ribbon-part strong{text-decoration:underline;text-underline-offset:3px}
 .stars{gap:2px;color:var(--accent)}
@@ -301,13 +266,6 @@ footer .endmark{white-space:nowrap;overflow:clip;letter-spacing:-.025em;font-siz
  .section-head,.payment{gap:8px;flex-direction:column;align-items:start}
  .section-head p,.payment p{padding-bottom:0}
  .section-head h2,.split h2{font-size:14vw}
- .price{grid-template-columns:1fr auto 29px;gap:5px 12px;padding:20px 12px}
- .price span{font-size:13px}
- .price h3,.price strong{font-size:clamp(30px,7.8vw,46px)}
- .price h3{grid-area:2/1}
-  .price span:nth-child(3){grid-column:2;text-align:end}
-  .price .ic{grid-column:3;grid-row:1/3}
-  .price strong{grid-area:2/2}
 
  .split,.closer .wrap{display:grid;grid-template-columns:1fr;gap:22px}
  .split .link,.allfaq .call{margin-top:10px}
@@ -328,8 +286,6 @@ footer .endmark{white-space:nowrap;overflow:clip;letter-spacing:-.025em;font-siz
 @media(max-width:360px){
  .nav-actions{gap:8px}
  .header-menu::after{display:none}
- .price{gap:5px;padding-inline:8px}
- .price h3,.price strong{font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -356,14 +312,14 @@ body:has(#quick-visit[open]){overflow:hidden}
 .quick-title button{border-radius:50%;height:42px;width:42px;border:1px solid var(--line);display:grid;place-items:center}
 .quick-title button:hover{background:var(--stone)}
 .quick-options{border-top:1px solid var(--deep)}
-.quick-options a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-.quick-options a:hover{color:var(--primary)}
+.quick-options a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+
 .quick-options span{font-size:13px}
 .quick-options b{display:block;font-size:19px;letter-spacing:-.035em;font-weight:600}
 .quick-options strong{font:400 38px/.95 var(--display);text-align:right}
 .quick-options small{display:block;font:600 12px/1 Inter,sans-serif}
-.quick-options .ic{width:23px;height:auto;transition:transform .35s var(--ease)}
-.quick-options a:hover .ic{transform:translateX(4px)}
+
+
 .quick-call{padding-top:10px;justify-content:center}
 .quick-call .call{font-size:14px}
 @media(max-width:455px){
@@ -374,6 +330,199 @@ body:has(#quick-visit[open]){overflow:hidden}
  .quick-options span{font-size:12px}
  .quick-options strong{font-size:32px}
  .quick-options a{gap:8px;padding:17px 0}
- .quick-options .ic{width:20px}
+
 }
 @media(max-height:510px){#quick-visit{--q-top:12px!important}}
+
+/* Details FAQ 1, mapped to the AIMS palette. */
+.accordion {
+  --accordion-surface: var(--stone);
+  --accordion-text: var(--deep);
+  --accordion-muted: var(--ink);
+  --accordion-line: hsl(24 6% 17%);
+  --accordion-focus: var(--primary);
+  --accordion-columns: minmax(0, 2fr) minmax(0, 3fr);
+  --accordion-gap: 8px;
+  --accordion-radius: 12px;
+  --accordion-inline-padding: 24px;
+  --accordion-question-padding: 16px;
+  --accordion-open-question-end: 8px;
+  --accordion-answer-end: 16px;
+  --accordion-motion-duration: 700ms;
+  --accordion-motion-ease: linear(
+    0,
+    0.163 5%,
+    0.387 10%,
+    0.564 15%,
+    0.692 20%,
+    0.783 25%,
+    0.847 30%,
+    0.892 35%,
+    0.924 40%,
+    0.946 45%,
+    0.962 50%,
+    0.973 55%,
+    0.981 60%,
+    0.987 65%,
+    0.991 70%,
+    0.993 75%,
+    0.995 80%,
+    0.997 85%,
+    0.998 90%,
+    0.999 95%,
+    1
+  );
+
+}
+.accordion .list {
+  display: grid;
+  gap: var(--accordion-gap);
+}
+
+.accordion .item {
+  position: relative;
+  overflow: hidden;
+  background: var(--accordion-surface);
+  border-radius: var(--accordion-radius);
+}
+
+.accordion .toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.accordion .question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  padding: var(--accordion-question-padding)
+    var(--accordion-inline-padding);
+  color: var(--accordion-text);
+  font-weight:600;
+  font-size: clamp(17px,1.42vw,24px);
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+  transition: padding-block-end var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .toggle:focus-visible + .question {
+  outline: 2px solid var(--accordion-focus);
+  outline-offset: -2px;
+}
+
+.accordion .icon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .icon-mark {
+  position: absolute;
+  inset: 0;
+}
+
+.accordion .icon-mark::before,
+.accordion .icon-mark::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  content: "";
+  background: currentColor;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.accordion .icon-mark::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordion .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordion .answer-inner p {
+  max-width: 58ch;
+  padding: 0 var(--accordion-inline-padding) var(--accordion-answer-end);
+  margin: 0;
+  color: var(--accordion-muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  opacity: 0;
+  filter: blur(4px);visibility:hidden;
+  transition:
+    opacity var(--accordion-motion-duration) var(--accordion-motion-ease),
+    filter var(--accordion-motion-duration) var(--accordion-motion-ease), visibility .42s;
+}
+
+.accordion .toggle:checked + .question {
+  padding-block-end: var(--accordion-open-question-end);
+}
+
+.accordion .toggle:checked + .question .icon {
+  transform: rotate(-45deg);
+}
+
+.accordion .toggle:checked ~ .answer {
+  grid-template-rows: 1fr;
+}
+
+.accordion .toggle:checked ~ .answer p {
+  opacity: 1;
+  filter: blur(0);visibility:visible;
+}
+
+@media (hover: hover) {
+  .accordion .item:hover .icon-mark {
+    transform: rotate(90deg);
+    transition: transform var(--accordion-motion-duration)
+      var(--accordion-motion-ease);
+  }
+}
+.accordion{--accordion-question-padding:clamp(18px,1.6vw,32px);--accordion-answer-end:24px;--accordion-gap:10px}
+.dark .accordion{--accordion-surface:rgb(243 240 230/.07);--accordion-text:var(--cream);--accordion-muted:var(--sage);--accordion-focus:var(--accent)}
+.accordion .item{transition:background .45s var(--ease)}
+.accordion .item:has(.toggle:checked){--accordion-text:var(--deep);--accordion-muted:var(--ink);background:var(--cream);color:var(--deep)}
+.allfaq .accordion .item:has(.toggle:checked){background:var(--deep);--accordion-text:var(--cream);--accordion-muted:var(--sage);--accordion-focus:var(--accent)}
+.accordion .icon{background:var(--deep);color:var(--cream);flex-basis:34px;width:34px;height:34px;border-radius:50%}
+.dark .accordion .icon{background:var(--cream);color:var(--deep)}
+.accordion .toggle:checked + .question .icon{background:var(--accent);color:var(--deep)}
+.accordion .question{gap:16px;letter-spacing:-.032em}
+.accordion .icon-mark{transition:transform .6s var(--ease)}
+.accordion .toggle:focus-visible+.question{border-radius:10px}
+.accordion .answer-inner p{padding-right:clamp(42px,5vw,72px)}
+.accordion .question:active .icon{scale:.92}
+@media(hover:hover){.accordion .item:hover .question{color:var(--primary)}.dark .accordion .item:not(:has(:checked)):hover .question,.allfaq .accordion .item:has(:checked):hover .question{color:var(--sage)}}
+@media(min-width:768px){.faq-heading,.allfaq>div:first-child{align-self:start;position:sticky;top:120px}}
+@media(max-width:767px){
+ .accordion{--accordion-inline-padding:16px;--accordion-answer-end:18px;--accordion-question-padding:17px}
+ .accordion .icon{flex-basis:29px;width:29px;height:29px}
+ .accordion .answer-inner p{font-size:15px;padding-right:18px}
+ .accordion .question{font-size:16px}
+ .button-04.compact{padding-inline:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button-01:is(:hover,:focus-visible) .span-text{transform:none}
+ .button-01 .span-text{text-shadow:none}
+ .button-01:is(:hover,:active){scale:1}
+}

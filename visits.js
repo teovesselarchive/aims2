@@ -12,6 +12,7 @@
 
   function urlFor(name) {
     const url = new URL(location.href);
+    if (name !== 'returning') url.searchParams.delete('minutes');
     if (name === 'start') url.searchParams.delete('visit');
     else url.searchParams.set('visit', name);
     url.hash = '';
@@ -21,6 +22,15 @@
   function render(focus) {
     const name = new URL(location.href).searchParams.get('visit');
     const next = panels.has(name) ? name : 'start';
+    const length = new URL(location.href).searchParams.get('minutes');
+    const preferred = next==='returning' && ['60','90'].includes(length);
+    guide.querySelectorAll('[data-rate]').forEach(row=>{
+      row.classList.toggle('chosen',preferred && row.dataset.rate===length);
+    });
+    const instructions = panels.get('returning').querySelector('.vr-lead');
+    instructions.textContent = preferred
+      ? 'Select '+length+' minutes on the booking calendar, then choose your studio, therapist and time.'
+      : 'Choose your session length, studio, therapist and time on the calendar.';
     if (next === current) return;
     current = next;
     const { step, total, title: label } = panels.get(current).dataset;
