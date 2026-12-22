@@ -31,7 +31,7 @@ EMAIL = 'aims.sportsrecovery@outlook.com'
 LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95814','9169701327')]
 PAGES = {
     '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
-    'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento, or schedule a free 10-minute call.'),
+    'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento.'),
     'therapists': ('Our therapists', 'Meet Oscar Olguin, Rodrigo and CJ, the team behind AIMS Sports Recovery.'),
     'locations': ('Our locations', 'Find our Elk Grove and Sacramento studios, get directions, call the team and check hours.'),
     'faqs': ('Frequently asked questions', 'Learn about your first visit, session prices, payment options, preparation and recovery services.'),
@@ -64,8 +64,6 @@ def button(label='Book a session',href='appointments/',cls='',ic=''):
     return f'''<a class="button-04 button-01 {cls}" href="{href}">
       {mark}<span class="button-label" data-btn-01="stagger">{label}</span>{icon(ic) if ic else ""}
     </a>'''
-def call(label='Free 10-minute call'):
-    return f'<a class="call" href="{CALL}">{icon("phone")}<span>{label}</span></a>'
 def logo(color):
     return f'<a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-{color}.png" width="64" height="64" alt="AIMS Sports Recovery"></a>'
 def intro(label='Book my first visit',cls=''):
@@ -112,7 +110,7 @@ def nav(route):
     brand = logo('black')
     if not route:
         brand = brand.replace('</a>','<img class="on-film" src="img/logo-white.png" width="64" height="64" alt=""></a>')
-    secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
+    secondary = menu_group([('mailto:'+EMAIL,'Email us'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=(BASE/'dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Home</a>' if route=='appointments' else button('Book now','appointments/','compact')
     return f"""
@@ -127,7 +125,7 @@ def nav(route):
  </div>
 </header>
 {dock}
-{quick_visit(icon,call,BOOK) if route!='appointments' else ''}"""
+{quick_visit(icon,BOOK) if route!='appointments' else ''}"""
 def address(i):
     name,st,z,n=LOCATIONS[i]
     slug=name.lower().replace(' ','-')
@@ -140,7 +138,7 @@ footer=f"""
 <details class="foot-links" open><summary>Explore AIMS{icon("plus")}</summary>
 <nav aria-label="Footer"><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></nav></details>
 <details class="foot-links" open><summary>Get in touch{icon("plus")}</summary><div>
-<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div></details>
+<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Optional 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div></details>
 </div>
 <div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div>
 <div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions/">Terms &amp; conditions</a><a href="privacy-policy/">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
@@ -269,11 +267,13 @@ write('',f"""
 <section class="wrap help" id="goals" aria-labelledby="goals-title">
  <div class="help-copy">
   <h2 id="goals-title">What brings you in?</h2>
+  <p class="goals-intro">These are just a few reasons people come in. Tell us what you’re noticing and what you’d like to get back to.</p>
   <div class="concerns">
-   <details name="goal" open><summary>Training or competition {icon("plus")}</summary><p>Sore calves after a run or tight hips in a squat? We’ll look at the movements you repeat in training, on the court or on the field.</p></details>
-   <details name="goal"><summary>Long hours at a desk {icon("plus")}</summary><p>Tell us when your neck or lower back feels stiff. We’ll check the way you sit, turn and reach at work.</p></details>
-   <details name="goal"><summary>Long shifts on my feet {icon("plus")}</summary><p>Standing on concrete or lifting through a shift can leave your feet, legs or shoulders sore. Show us where you feel it most.</p></details>
-   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with <a href="{CALL}"><u>a free 10-minute call</u></a>. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
+   <details name="goal" open><summary>Everyday aches and stiffness {icon("plus")}</summary><p>Maybe it’s turning your head to check a blind spot or reaching overhead. Show us where you feel the tightness and when you notice it.</p></details>
+   <details name="goal"><summary>Training and recovery {icon("plus")}</summary><p>Sore calves after a run or tight hips in a squat? We’ll look at the movements you repeat in training and what you’re working toward.</p></details>
+   <details name="goal"><summary>Long hours sitting or standing {icon("plus")}</summary><p>Tell us how your body feels by the end of a shift. We’ll look at how you sit, stand, lift or reach throughout the day.</p></details>
+   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>Tell your therapist which movements you’re working on and share any restrictions from your care team. We’ll use that guidance to plan your session.</p></details>
+   <details name="goal"><summary>Something else? {icon("plus")}</summary><p>You can book a first visit without choosing a treatment or knowing which muscle is involved. Describe it in your own words, and we’ll take it from there.</p></details>
   </div>
   <a class="link" href="#pricing">See session pricing {icon("right")}</a>
  </div>
@@ -321,10 +321,6 @@ write('',f"""
 {treatments(icon)}
 <section id="pricing" aria-labelledby="rates-title">
  <article class="rate new-rate dark">
-  <picture class="price-scene">
-    <source media="(max-width:700px)" srcset="img/manual-sm.webp" width="850" height="786">
-    <img src="img/manual.webp" alt="" loading="lazy">
-  </picture>
   <div class="wrap">
    <h2 id="rates-title">Session pricing</h2>
    <h3>90-minute intro session</h3>
@@ -349,10 +345,10 @@ write('',f"""
 {journal(icon)}
 {close_section()}""")
 render_blog(write,intro,icon,button,BOOK)
-render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)
+render_visits(write, button, icon, tel, LOCATIONS, BOOK)
 from inside import render_inside
-render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK)
-write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{call("Free 10-minute call")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
+render_inside(write, button, movie, icon, tel, LOCATIONS, BOOK)
+write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{intro("Book my first visit")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
 def linked(s):
     return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy/">Privacy Policy</a>')
 for route,rows,date in [('terms-and-conditions',TERMS,TERMS_DATE),('privacy-policy',PRIVACY,PRIVACY_DATE)]:

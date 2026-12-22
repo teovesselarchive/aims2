@@ -12,19 +12,18 @@ def visit_options(BOOK):
         </a>"""
 
 
-def quick_visit(icon, call, BOOK):
+def quick_visit(icon, BOOK):
     return f"""<dialog id="quick-visit" aria-labelledby="quick-title">
       <div class="quick-body">
         <div class="quick-title"><h2 id="quick-title">Book a session</h2>
           <button type="button" aria-label="Close booking options">{icon('close')}</button>
         </div>
         <div class="quick-options">{visit_options(BOOK)}</div>
-        <div class="quick-call">{call('Book a free 10-minute call')}</div>
       </div>
     </dialog>"""
 
 
-def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
+def render_visits(write, button, icon, tel, LOCATIONS, BOOK):
     def team_video(name, video):
         return f"""<a class="vr-watch" data-film="{video}" href="https://vimeo.com/{video}"
             aria-label="Watch {name}’s introduction">{icon('play')} Watch</a>"""
@@ -83,7 +82,6 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
       </div>
     </div>
 
-    <div class="vr-help">Questions first? {call('Book a free 10-minute call')}</div>
   </div>
   <figure class="vr-photo">
     <div>

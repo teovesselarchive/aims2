@@ -134,7 +134,6 @@
  .detail-shot{display:none}
  .help{padding-bottom:var(--space)}
  .profile .portrait,.profile:nth-child(2) .portrait{rotate:none;box-shadow:none;border:0;border-radius:12px}
- .page-locations .directory-head::after{background-image:linear-gradient(90deg,#0e3623b5,#0e362325),url(img/intake-sm.webp)}
 
 }
 
@@ -166,7 +165,7 @@
 .page-therapists .directory-head h1{color:var(--deep);max-width:13ch}
 .page-therapists .directory-head nav a::after{border-color:var(--primary)}
 .page-therapists .directory-head nav a:is(:hover,:focus-visible){color:var(--primary)}
-.page-therapists .directory-head::after,.page-locations .directory-head::after{
+.page-therapists .directory-head::after{
  inset:0 0 0 auto;width:62%;opacity:1;
  mask-image:linear-gradient(90deg,transparent 1%,black 44%);
  background:linear-gradient(80deg,transparent 48%,#0e36231a),url(img/contact.webp) center 51% / cover no-repeat
@@ -191,8 +190,14 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .profile .portrait:is(:hover,:focus-within){rotate:0deg}
 }
-.page-locations .directory-head{background:url(img/paper-grain.webp),linear-gradient(130deg,#0e3623,#061f15);padding-bottom:clamp(120px,12vw,200px)}
-.page-locations .directory-head::after{background:linear-gradient(90deg,#0e3623b5,#0e362325),url(img/intake.webp) 50% 45% / cover no-repeat}
+/* Keep the two city links above the map cards on small screens. */
+.page-locations .directory-head{
+ background:var(--deep);
+ padding:calc(var(--nav-h) + var(--nav-gap) + clamp(42px,5vw,84px)) 0 calc(clamp(88px,9vw,154px) + clamp(26px,3.6vw,62px))
+}
+.page-locations .directory-head::after{content:none}
+.page-locations .directory-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+.page-locations .directory-head nav{margin:0;flex-wrap:wrap;row-gap:0}
 @media(min-width:801px) and (max-width:1190px){
  .profile:nth-child(2)::before{inset:-7% -20vw}
  .profile+.profile{padding-inline:0}
@@ -200,8 +205,7 @@
 }
 @media(max-width:800px){
  .page-therapists .directory-head h1{max-width:10ch}
- .page-therapists .directory-head::after,.page-locations .directory-head::after{width:52%;mask-image:linear-gradient(90deg,transparent 7%,black 85%);opacity:.7}
- .page-locations .directory-head::after{width:48%;opacity:.55}
+ .page-therapists .directory-head::after{width:52%;mask-image:linear-gradient(90deg,transparent 7%,black 85%);opacity:.7}
  .profile,.profile+.profile{padding-inline:1%;gap:29px}
  .profile-info{padding-inline:1%}
  .profile:first-child .profile-info{padding-top:0}

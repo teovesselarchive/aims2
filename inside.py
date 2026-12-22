@@ -2,7 +2,7 @@
 from urllib.parse import quote_plus
 
 
-def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
+def render_inside(write, button, movie, icon, tel, LOCATIONS, BOOK):
     people = [
         ('oscar', 'Oscar Olguin', 'Owner &amp; sports manual therapist',
          'Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.',

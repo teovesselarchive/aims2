@@ -5,7 +5,7 @@
 - [x] Preserve the public /appointments path and the intro-session link.
 - [x] List Oscar, Rodrigo and CJ in that order. Keep CJ’s booking link by phone.
 - [x] Label the treatment groups under Our treatments and explain how to choose a technique.
-- [x] Center Read more reviews, remove the slide counter and rotate reviews every six seconds.
+- [x] Center Read more reviews, remove the slide counter and rotate reviews every five seconds.
 - [x] Collapse secondary links on phones and keep both studio phone numbers visible.
 - [x] Use native desktop motion. Keep mobile page navigation instant and show a fixed image beside each first-visit step.
 - [x] Use a compact phone header and tap feedback. Group treatments into three expandable lists.

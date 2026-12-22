@@ -31,7 +31,7 @@ FAQ = [
     ),
     (
         "What do people come in for?",
-        "Common reasons include neck and shoulder tension, low back pain, tight hips, runner’s knee, shin splints, plantar fasciitis and soreness after training. If you’re recovering from an injury or surgery, ask about your situation on a free 10-minute call.",
+        "Common reasons include neck and shoulder tension, low back pain, tight hips, runner’s knee, shin splints, plantar fasciitis and soreness after training.",
     ),
     (
         "How often should I come back?",
@@ -42,8 +42,8 @@ FAQ = [
         "Elk Grove offers a cold plunge and an infrared sauna for an additional charge. Neither is available at our Sacramento studio.",
     ),
     (
-        "Can I talk to someone before booking?",
-        "Yes. Schedule a free 10-minute call to ask questions, discuss what’s going on and decide whether a session makes sense for you.",
+        "How do I book my first visit?",
+        "Choose “Book my first visit” to see your options. You can book a 90-minute Intro Session with Oscar or Rodrigo online. For CJ, use the Elk Grove number on the booking page.",
     ),
 ]
 

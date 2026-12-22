@@ -34,26 +34,40 @@
   // Keep the review footprint steady even when a longer quote comes in.
   const carousel = one('.reviews');
   const quotes = all('.quote',carousel), reader=one('.quotes',carousel);
-  let currentReview=0, rotation=0, inFrame=false, touching=false;
+  const reviewDelay=5000;
+  let currentReview=0, rotation=0, inFrame=false, start=null;
   quotes.forEach((item,i)=>{
     item.hidden=false;
     item.setAttribute('aria-hidden',String(i!==0));
   });
   const paused = () => motionPaused() || document.hidden || !inFrame ||
-    touching || carousel.querySelector(':focus-visible') || !!one('dialog[open]');
+    start || carousel.querySelector(':focus-visible') || !!one('dialog[open],[data-navigation-03][data-open=true]');
   function scheduleReview(){
     clearTimeout(rotation);
     const hold=paused();
     reader.setAttribute('aria-live',hold?'polite':'off');
     if (hold || quotes.length<2) return;
-    rotation=setTimeout(()=>{ if(!paused()) turn(1); },6000);
+    rotation=setTimeout(()=>{
+      if(paused())scheduleReview();
+      else turn(1);
+    },reviewDelay);
   }
   function turn(direction){
+    // Only the outgoing quote and its replacement animate, even on rapid taps.
+    one('.leaving',reader)?.classList.remove('leaving');
+    if(motionPaused())delete reader.dataset.direction;
+    else{
+      reader.dataset.direction=direction<0?'previous':'next';
+      quotes[currentReview].classList.add('leaving');
+    }
     quotes[currentReview].setAttribute('aria-hidden','true');
     currentReview=(currentReview+direction+quotes.length)%quotes.length;
     quotes[currentReview].setAttribute('aria-hidden','false');
     scheduleReview();
   }
+  reader.addEventListener('animationend',e=>{
+    if(e.animationName==='review-out')e.target.classList.remove('leaving');
+  });
   all('.turn',carousel).forEach((button,i)=>button.addEventListener('click',()=>turn(i?1:-1)));
   carousel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
@@ -62,32 +76,39 @@
   });
   carousel.addEventListener('focusin',scheduleReview);
   carousel.addEventListener('focusout',()=>queueMicrotask(scheduleReview));
-  let start;
+  function resumeReviews(){
+    start=null;
+    scheduleReview();
+  }
   reader.addEventListener('touchstart',e=>{
-    start=e.touches[0];touching=true;scheduleReview();
+    start=e.touches.length===1?e.touches[0]:null;
+    scheduleReview();
   },{passive:true});
   reader.addEventListener('touchend',e=>{
-    if(!start)return;
-    const dx=e.changedTouches[0].clientX-start.clientX;
-    const dy=e.changedTouches[0].clientY-start.clientY;
-    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5)turn(dx<0?1:-1);
-    start=null;touching=false;scheduleReview();
-  });
-  reader.addEventListener('touchcancel',()=>{start=null;touching=false;scheduleReview()});
+    const origin=start;
+    start=null;
+    if(!origin || !e.changedTouches.length)return scheduleReview();
+    const dx=e.changedTouches[0].clientX-origin.clientX;
+    const dy=e.changedTouches[0].clientY-origin.clientY;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5)turn(dx<0?1:-1);
+    else scheduleReview();
+  },{passive:true});
+  reader.addEventListener('touchcancel',resumeReviews);
   motion.addEventListener('change',scheduleReview);
   document.addEventListener('aimsmotion',scheduleReview);
-  document.addEventListener('visibilitychange',scheduleReview);
+  document.addEventListener('visibilitychange',resumeReviews);
   window.addEventListener('pagehide',()=>clearTimeout(rotation));
-  window.addEventListener('pageshow',scheduleReview);
+  window.addEventListener('pageshow',resumeReviews);
   const modalObserver = new MutationObserver(scheduleReview);
-  all('dialog').forEach(el=>modalObserver.observe(el,{attributes:true,attributeFilter:['open']}));
+  all('dialog,[data-navigation-03]').forEach(el=>modalObserver.observe(el,{attributes:true,attributeFilter:['open','data-open']}));
   if('IntersectionObserver' in window){
-    new IntersectionObserver(([entry])=>{
-      const visible=entry.intersectionRatio>=.25;
+    new IntersectionObserver(entries=>{
+      // Fast scrolling can batch an exit and an entry in the same callback.
+      const visible=entries[entries.length-1].isIntersecting;
       if(visible===inFrame)return;
       inFrame=visible;
-      scheduleReview();
-    },{threshold:[0,.25]}).observe(carousel);
+      resumeReviews();
+    }).observe(reader);
   }else{inFrame=true;scheduleReview()}
 
   // First visit. Touch devices only use the matching picture for each step.

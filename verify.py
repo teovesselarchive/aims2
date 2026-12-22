@@ -53,6 +53,9 @@ def check(folder,live):
         if live:
             assert 'teovesselarchive.github.io' not in page.html,url
         page.one('h1')
+        # Calls are an optional footer contact, never a step in booking.
+        assert 'calendly.com/' not in page.html.split('<footer',1)[0],url
+        assert 'start with a call' not in page.html.lower(),url
         # Every page in the sitemap shares the same mobile menu and moving banner.
         page.one('header',**{'class':'mast'})
         menu=page.one('button',**{'class':'header-menu'})
@@ -94,8 +97,11 @@ def check(folder,live):
             assert len(page.find('button',**{'class':'turn'}))==2
             assert not page.find('span',**{'class':'counter'})
             assert not any('data-wide-motion' in tag for tag in scripts)
-            for name in ['intake','manual']:
-                assert f'src="img/{name}.webp"' in page.html and f'srcset="img/{name}-sm.webp"' in page.html
+            assert 'src="img/intake.webp"' in page.html and 'srcset="img/intake-sm.webp"' in page.html
+            pricing=page.html.split('<section id="pricing"',1)[1].split('</section>',1)[0]
+            assert not re.search(r'<(?:img|picture|video)\b',pricing)
+            assert 'href="appointments/?visit=intro"' in pricing and 'Book return visit' in pricing
+            assert len(page.find('figure',**{'class':'quote'}))>=2
         if url in (SITE,SITE+'faqs/'):
             page.one('section',**{'class':'closer dark'})
             closing=page.html.split('<section class="closer dark">',1)[1].split('</section>',1)[0]

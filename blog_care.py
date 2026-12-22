@@ -57,7 +57,7 @@ ARTICLES = [
                 'If your care team has already given you exercises, bring the instructions. You can ask your massage therapist to leave those exercises as they are and focus on the areas your clinician has cleared.',
             ]),
             ('A question you can ask before paying', [
-                'Call the practice and finish this sentence in your own words. “By the end of my appointment, I’d like to know how to…” Ask whether the person you’ll see can help answer that question. If you need a decision about returning to training after an injury, take that question to your rehabilitation team. [1] [2]',
+                'Finish this sentence in your own words. “By the end of my appointment, I’d like to know how to…” Ask whether the person you’ll see can help answer that question. If you need a decision about returning to training after an injury, take that question to your rehabilitation team. [1] [2]',
             ]),
         ],
         'sources': [
