@@ -62,7 +62,7 @@ def render_inside(write, button, movie, icon, tel, LOCATIONS, BOOK):
         {button('Book a session','appointments/').replace('<a ',f'<a aria-label="Book a session in {city}" ')}
         <a class="link" href="{directions}" aria-label="Get directions to {city}">Get directions</a>
       </div>
-      <p class="studio-note">{note}</p>
+      <p class="studio-note">{note} <a class="link" href="locations/{slug}/">View {city} studio details</a></p>
     </article>"""
 
     write('locations',f"""

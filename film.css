@@ -371,3 +371,5 @@ body:has(#all-reviews[open]){overflow:hidden}
 @media(max-width:1050px){
  .opening::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:158px;background:linear-gradient(#031b11a6,transparent)}
 }
+
+.hero-body h1 .hero-local{font-size:clamp(18px,2.1vw,34px);font-weight:500;letter-spacing:-.025em;margin-top:12px;line-height:1.2}

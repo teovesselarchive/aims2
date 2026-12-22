@@ -30,7 +30,7 @@ CALL = 'https://calendly.com/oscar-olguin97/10min'
 EMAIL = 'aims.sportsrecovery@outlook.com'
 LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95814','9169701327')]
 PAGES = {
-    '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
+    '': ('Sports Massage in Elk Grove & Sacramento | AIMS', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento.'),
     'therapists': ('Our therapists', 'Meet Oscar Olguin, Rodrigo and CJ, the team behind AIMS Sports Recovery.'),
     'locations': ('Our locations', 'Find our Elk Grove and Sacramento studios, get directions, call the team and check hours.'),
@@ -39,6 +39,8 @@ PAGES = {
     'privacy-policy': ('Privacy policy', 'How AIMS Sports Recovery uses personal information and how to get in touch.'),
 }
 PAGES.update(META)
+from local_pages import META as LOCAL_META, render as render_local
+PAGES.update(LOCAL_META)
 def canonical(route):
     return SITE + '/' + (route.strip('/')+'/' if route else '')
 
@@ -129,7 +131,7 @@ def nav(route):
 def address(i):
     name,st,z,n=LOCATIONS[i]
     slug=name.lower().replace(' ','-')
-    return f'<div class="footer-studio"><h3><a href="locations/#{slug}">{name}{icon("arrow")}</a></h3><p>{st}<br>{name}, CA {z}</p>{tel(n)}</div>'
+    return f'<div class="footer-studio"><h3><a href="locations/{slug}/">{name}{icon("arrow")}</a></h3><p>{st}<br>{name}, CA {z}</p>{tel(n)}</div>'
 footer=f"""
 <footer class="dark woven"><div class="wrap">
 <div class="footer-grid">
@@ -163,12 +165,12 @@ def write(route,main):
     elif route=='appointments':
         css+=['visits']
         js+=['visits']
-    elif route in ('locations','therapists'):
+    elif route in ('locations','therapists') or route.startswith(('locations/','treatments')):
         css+=['inside']
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    if route in ('','faqs','therapists','locations'):
+    if route in ('','faqs','therapists','locations') or route.startswith('locations/'):
         css+=['depth']
     if not route or route.split('/')[0]=='blog':
         css+=['blog']
@@ -255,7 +257,7 @@ write('',f"""
 <section class="opening" aria-labelledby="studio-title">
  <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" aria-label="Sports massage and mobility work at AIMS"><source src="videos/session-phone.mp4" type="video/mp4" media="(max-width: 700px)"><source src="videos/session.mp4?v=996ada6" type="video/mp4"></video>
  <div class="hero-body">
-  <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
+  <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span><span class="hero-local">in Elk Grove &amp; Sacramento, CA</span></h1>
   <p><span>Tight after a workout or a day at your desk?</span> <span>We check how you move, then tailor your treatment.</span></p>
   <div class="actions">{intro('Book 90-min intro · $150','light')}<a class="expect" href="#process">What to expect</a></div>
  </div>
@@ -345,6 +347,7 @@ render_blog(write,intro,icon,button,BOOK)
 render_visits(write, button, icon, tel, LOCATIONS, BOOK)
 from inside import render_inside
 render_inside(write, button, movie, icon, tel, LOCATIONS, BOOK)
+render_local(write,button,icon,tel,LOCATIONS)
 write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{intro("Book my first visit")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
 def linked(s):
     return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy/">Privacy Policy</a>')
@@ -352,12 +355,17 @@ for route,rows,date in [('terms-and-conditions',TERMS,TERMS_DATE),('privacy-poli
     copy=''.join(f'<h2>{escape(q)}</h2><p>{linked(a)}</p>' for q,a in rows)
     write(route,f'<article class="wrap legal space"><h1>{PAGES[route][0]}</h1><p>Updated {date}</p>{copy}</article>')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{canonical(r)}</loc></url>\n' for r in PAGES)+'</urlset>\n')
-for alias,target in [('faqs-1','faqs'),('book','appointments'),('store','appointments'),('contact','locations'),('instructors','therapists'),('membership-subscriptions','')]:
+for alias,target in [('faqs-1','faqs'),('book','appointments'),('store','appointments'),('contact','locations'),('instructors','therapists'),('membership-subscriptions',''),('home',''),('services','treatments')]:
     (OUT/alias).mkdir(exist_ok=True)
     url='../'+(target+'/' if target else '')
     (OUT/alias/'index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>AIMS Sports Recovery</title><link rel="canonical" href="{canonical(target)}"><meta http-equiv="refresh" content="0; url={url}"><a href="{url}">Continue to AIMS</a></html>\n')
 
+aliases={'faqs-1':'faqs/','book':'appointments/','store':'appointments/','contact':'locations/','instructors':'therapists/','membership-subscriptions':'','home':'','services':'treatments/'}
+error_home='https://www.aimssportsrecovery.com/' if args.production else 'https://teovesselarchive.github.io/aims2/'
+(OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | AIMS</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#f4f2e9;color:#0e3623;margin:0}main{max-width:650px;margin:12vh auto;padding:24px}a{color:inherit}h1{font-size:clamp(38px,7vw,68px);line-height:1.1}</style><main><h1>Page not found</h1><p>The requested page could not be found.</p><p><a href="https://www.aimssportsrecovery.com/">Return to AIMS</a></p><p><a href="https://www.aimssportsrecovery.com/appointments/">Book a session</a></p></main></html>'.replace('https://www.aimssportsrecovery.com/',error_home))
 if args.production:
+    (OUT/'_redirects').write_text(''.join(f'/{alias} /{target} 301!\n/{alias}/ /{target} 301!\n' for alias,target in aliases.items()))
+    (OUT/'vercel.json').write_text(json.dumps({'cleanUrls':True,'redirects':[{'source':'/'+alias,'destination':'/'+target,'statusCode':301} for alias,target in aliases.items()]},indent=2)+'\n')
     (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # Only ship referenced assets. Build scripts and development files stay in the project.
     markup='\n'.join(path.read_text() for path in OUT.rglob('*.html'))

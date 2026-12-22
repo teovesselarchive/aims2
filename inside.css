@@ -88,3 +88,21 @@
  .studio-actions .button-01{padding-inline:12px}
  .studio-actions .button-01 .ic{display:none}
 }
+
+/* Static local and treatment landing pages */
+.seo-page{padding-block:clamp(44px,6vw,100px) var(--space)}
+.seo-page>h1{max-width:20ch;margin-top:16px;font-size:clamp(36px,5.5vw,86px);line-height:1.04;letter-spacing:-.055em}
+.seo-lead{margin:22px 0 42px;max-width:60ch;font-size:clamp(18px,1.5vw,24px);line-height:1.5}
+.seo-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,6vw,90px)}
+.seo-page h2{font-size:clamp(23px,2.45vw,40px);line-height:1.18;letter-spacing:-.04em;margin:1em 0 .5em}
+.seo-page p{max-width:68ch;line-height:1.55;margin-bottom:1em}
+.seo-studio{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,40px);align-self:start}
+.seo-studio h2:first-child{margin-top:0}
+.seo-studio address{font-style:normal;margin-bottom:12px}
+.seo-studio .studio-map{height:280px;border-radius:10px;margin:16px 0}
+.seo-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:18px}
+.seo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.seo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 38px}
+.seo-list article{border-top:1px solid var(--line);padding:14px 0}
+.seo-list article h2{margin-top:0}
+@media(max-width:820px){.seo-columns,.seo-list{grid-template-columns:1fr}.seo-lead{margin-bottom:22px}}

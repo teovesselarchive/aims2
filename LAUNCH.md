@@ -10,7 +10,7 @@
 - [x] Use native desktop motion. Keep mobile page navigation instant and show a fixed image beside each first-visit step.
 - [x] Use a compact phone header and tap feedback. Group treatments into three expandable lists.
 - [x] Serve smaller studio frames to phones. Use a text-first reading list with three relevant in-article images.
-- [x] Use the Google Maps ZIP code 95814 for 1210 G St in addresses, directions and structured data.
+- [x] Use 95814 consistently (also listed in the California HCD address inventory) as the provisional ZIP code for 1210 G St in addresses, directions and structured data.
 - [x] Keep Acuity for scheduling and use tap-to-call for CJ.
 - [x] Include both location maps, exact addresses, directions, phone numbers and weekday hours.
 - [x] Add 18 sourced articles with topic filters, related reading, booking links and article metadata.
@@ -31,10 +31,22 @@ python3 -B build.py --production ../aims-release
 
 The first command generates the preview files. Pushing them to main updates GitHub Pages. The second builds a temporary production copy and checks both versions. The last writes the files to deploy at the root of www.aimssportsrecovery.com. Only upload the contents of that directory. Keep the production build outside the demo repository.
 
+## SEO preparation
+
+- [x] Add 14 linked landing pages: two studio pages, a treatments directory, and eleven distinct treatment pages.
+- [x] Restore the city names in the homepage H1 and keep title tags at or below 60 characters.
+- [x] Include Twitter title, description and image metadata with a single layer of HTML escaping.
+- [x] Generate production-domain canonical and image URLs and an indexable production robots.txt.
+- [x] Include /home and /services along with the six earlier redirects and generate a static 404 page.
+- [ ] Before DNS cutover, select a static host that honors server redirects and 404 status codes. Netlify: deploy the production output directly; _redirects provides forced HTTP 301 rules and 404.html handles missing routes. Vercel: deploy the production output as a static site using the included vercel.json. Do not add an SPA catch-all rewrite. Test every URL, including a made-up path. Lovable's older Vite hosting does not honor these files.
+- [ ] Confirm the exact Sacramento ZIP through USPS and the studio, and reconcile 95811 on the existing site with 95814 in the California housing address inventory: https://www.hcd.ca.gov/housing-elements/docs/sacramento-6th-draft040821.pdf#page=654.
+- [ ] Ask Oscar or CJ to review the 18 articles and approve their named authorship or review credit. The visible company byline reflects the current record; do not add unverified review claims or invent dates.
+- [ ] Verify each studio's Google Business Profile and update its website link to the corresponding city landing page at domain cutover.
+
 ## Domain cutover
 
 - [ ] Confirm the client has reviewed public pricing, policies, tracking disclosures and article copy.
-- [ ] Enable HTTPS, choose www as the canonical hostname and serve directory indexes. Redirect /appointments to /appointments/ while preserving query strings. Check both sidewalk QR codes and the six legacy paths.
+- [ ] Enable HTTPS, choose www as the canonical hostname and serve directory indexes. Redirect /appointments to /appointments/ while preserving query strings. Check both sidewalk QR codes and all eight legacy paths.
 - [ ] Test new and returning client handoffs on the published domain, along with phone links, Calendly, maps, Vimeo and the Google reviews dialog.
 - [ ] Check the existing Google Ads tag on the client domain. Confirm any appointment-completion event with the scheduler. Preview visits do not fire production tracking.
 - [ ] Confirm the public robots file and submit https://www.aimssportsrecovery.com/sitemap.xml through the verified Search Console property.

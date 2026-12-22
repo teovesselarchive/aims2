@@ -19,6 +19,7 @@ GROUPS = [('Hands-on care',0,4),('Tools & taping',4,9),('Elk Grove add-ons',9,11
 
 
 def treatments(icon):
+    from local_pages import treatment_path
     columns=[]
     for name,start,end in GROUPS:
         rows=[]
@@ -26,7 +27,7 @@ def treatments(icon):
             short={'iastm':' (IASTM)','tens':' (TENS)'}.get(key,'')
             rows.append(f"""<details class="method" id="tech-{key}">
               <summary>{escape(label)}{short}{icon('plus')}</summary>
-              <p>{escape(copy)}</p></details>""")
+              <p>{escape(copy)} <a class="link" href="{treatment_path(key)}">Learn more</a></p></details>""")
         note='<p class="extra-note">Optional, priced separately.</p>' if start==9 else ''
         columns.append(f'''<div class="method-family">
           <h3><span>{escape(name)}</span><button type="button" hidden aria-expanded="true" aria-controls="methods-{start}">{escape(name)}{icon('chevron')}</button></h3>

@@ -33,6 +33,8 @@ PAGES = {
 }
 
 PAGES.update(META)
+from local_pages import META as LOCAL_META
+PAGES.update(LOCAL_META)
 
 # Intrinsic dimensions of the studio's local stills, including the photos
 # brought in by the booking steps. Preserve explicit sizing from templates.
@@ -89,6 +91,7 @@ def _structured(data, route, title, desc, canonical, assets, html):
         studio['image'] = assets + ('/img/elk.webp' if a['addressLocality']=='Elk Grove' else '/img/sac.webp')
         studio['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=' + quote_plus(street)
         studio['currenciesAccepted'] = 'USD'
+        studio['url'] = site+'locations/'+a['addressLocality'].lower().replace(' ','-')+'/'
         for offer in studio['makesOffer']:
             offer['itemOffered']['provider'] = {'@id': studio['@id']}
 
@@ -135,6 +138,10 @@ def _structured(data, route, title, desc, canonical, assets, html):
             page.update({'@type': 'FAQPage', 'mainEntity': questions})
     elif route == 'locations':
         page['mainEntity'] = [{'@id': studio['@id']} for studio in studios]
+    elif route.startswith('locations/'):
+        page['mainEntity'] = {'@id': next(studio['@id'] for studio in studios if studio['url']==canonical)}
+    elif route.startswith('treatments/'):
+        page['mainEntity'] = {'@type':'Service','name':PAGES[route][0].split(' in ')[0],'provider':{'@id':company['@id']},'url':canonical}
     elif not route:
         page['mainEntity'] = {'@id': company['@id']}
     return _script(data) + '\n' + _script(page)
@@ -150,7 +157,9 @@ def optimize(html, route):
     assets = PREVIEW if 'content="noindex,nofollow"' in head else company['url'].rstrip('/')
     if route:
         name, desc = PAGES[route]
-        title = name + ' | ' + company['name']
+        title = name + ' | AIMS'
+        if len(title)>60 and ' in ' in name:
+            title = name.split(' in ')[0] + ' | AIMS'
     else:
         title = unescape(re.search(r'<title>([^<]+)</title>', head).group(1))
         desc = unescape(re.search(r'<meta name="description" content="([^"]+)"', head).group(1))
@@ -176,7 +185,10 @@ def optimize(html, route):
 <meta property="og:image:width" content="{image_width}">
 <meta property="og:image:height" content="{image_height}">
 <meta property="og:image:alt" content="{image_alt}">
-<meta name="twitter:card" content="summary_large_image">"""
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title_attr}">
+<meta name="twitter:description" content="{desc_attr}">
+<meta name="twitter:image" content="{assets}/img/{photo}">"""
     if not route and 'poster="img/poster.webp"' in body:
         metadata += '\n<link rel="preload" href="img/poster.webp" as="image" fetchpriority="high">'
         # JS calls play() on visible video unless reduced motion is requested.

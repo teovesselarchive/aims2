@@ -33,10 +33,12 @@ class Checks(HTMLParser):
 
 def check(folder,live):
     urls=[n.text for n in ET.parse(folder/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    assert len(set(urls))==len(urls)==8+len(POSTS)
+    assert len(set(urls))==len(urls)==8+len(POSTS)+len(__import__("local_pages").META)
     if live:
         assert SITE+'sitemap.xml' in (folder/'robots.txt').read_text()
         assert not list(folder.rglob('*.py'))
+        assert (folder/'404.html').exists() and '/home / 301!' in (folder/'_redirects').read_text()
+        assert '/services /treatments/ 301!' in (folder/'_redirects').read_text()
     articles=0
     titles=set()
     descriptions=set()
@@ -53,6 +55,11 @@ def check(folder,live):
         if live:
             assert 'teovesselarchive.github.io' not in page.html,url
         page.one('h1')
+        assert page.one('meta',name='twitter:title')['content']==page.one('meta',property='og:title')['content']
+        if live:
+            assert page.one('meta',property='og:image')['content'].startswith(SITE)
+        if url==SITE:
+            assert 'Elk Grove &amp; Sacramento, CA</span></h1>' in page.html
         # Calls are an optional footer contact, never a step in booking.
         assert 'calendly.com/' not in page.html.split('<footer',1)[0],url
         assert 'start with a call' not in page.html.lower(),url
@@ -120,10 +127,11 @@ def check(folder,live):
             assert sorted(cards)==sorted(p['path']+'/' for p in POSTS)
             assert len(set(p['topic'] for p in POSTS))==4
             assert any(s.get('src','').startswith('blog.js?') for s in scripts)
-        if url==SITE+'locations/':
+        if url in (SITE+'locations/', SITE+'locations/elk-grove/', SITE+'locations/sacramento/'):
             maps=page.find('iframe')
-            assert len(maps)==2
-            for frame,studio in zip(maps,[elk,sac]):
+            studios=[elk,sac] if url==SITE+'locations/' else [elk if 'elk-grove' in url else sac]
+            assert len(maps)==len(studios)
+            for frame,studio in zip(maps,studios):
                 assert frame.get('loading')=='lazy' and frame.get('title')
                 parts=urlsplit(frame['src'])
                 query=parse_qs(parts.query)
@@ -165,7 +173,7 @@ def check(folder,live):
     # Legacy URLs are immediate redirects. Check the destination and fallback
     # link, and require its complete page (including header) to pass above.
     redirects={'contact':'locations/','faqs-1':'faqs/','instructors':'therapists/',
-               'book':'appointments/','store':'appointments/','membership-subscriptions':''}
+               'book':'appointments/','store':'appointments/','membership-subscriptions':'','home':'','services':'treatments/'}
     known={folder/url[len(SITE):]/'index.html' for url in urls}
     for name,target in redirects.items():
         path=folder/name/'index.html'

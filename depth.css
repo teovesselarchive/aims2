@@ -208,3 +208,5 @@
  .directory-head.reveal::after{animation:none}
  .hero-body .button-01,.closer .button-01,.new-rate .button-01{box-shadow:inset 0 1px 1px #fffc,0 2px 0 #b0b9aa,0 5px 14px #06180f44}
 }
+
+.hero-body h1 span.hero-local{font-weight:500;letter-spacing:-.025em}
