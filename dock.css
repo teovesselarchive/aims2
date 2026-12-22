@@ -170,12 +170,12 @@
           }
 
           .pages {
-            font-family:var(--display);
-            font-size: 48px;
+            font-weight:550;letter-spacing:-.045em;
+            font-size: 34px;
             line-height: 1.03;
 
             @media (max-width: 767px) {
-              font-size: 44px;
+              font-size: 28px;
             }
           }
 

@@ -90,56 +90,108 @@
     start=null;
   });
 
-  const pictures=all('[data-picture]');
-  const panels=all('[data-step]');
-  panels.forEach(panel=>panel.addEventListener('toggle',()=>{
-    if (!panel.open) return;
-    panels.forEach(other=>{ if(panel!==other) other.open=false; });
-    pictures.forEach(p=>{
-      const current=p.dataset.picture===panel.dataset.step;
-      p.classList.toggle('current',current);
-      p.setAttribute('aria-hidden',!current);
+  // Above tablet width the real scroll distance advances three step controls.
+  // Selecting a step also moves the native scrollbar to that part of the section.
+  const process = one('#process'), walk = one('.walkthrough');
+  const panels = all('[data-step]'), pictures = all('[data-picture]'), bars = all('.phase-meter i');
+  const wide = matchMedia('(min-width:901px) and (min-height:705px) and (prefers-reduced-motion:no-preference)');
+  let activeStep = -1, frame = 0, inView = false;
+  function showStep(index) {
+    if (activeStep===index) return;
+    activeStep=index;
+    panels.forEach((row,i)=>{
+      const selected=i===index;
+      row.classList.toggle('active',selected);
+      const heading=one('button',row);
+      if (wide.matches) heading.setAttribute('aria-expanded',String(selected));
+      else heading.removeAttribute('aria-expanded');
+      one('p',row).setAttribute('aria-hidden',String(wide.matches&&!selected));
+      pictures[i].setAttribute('aria-hidden',String(!selected));
+      pictures[i].classList.toggle('current',selected);
+      bars[i].classList.toggle('passed',i<=index);
     });
+  }
+  function position(){
+    frame=0;
+    const rect=process.getBoundingClientRect();
+    const distance=Math.max(1,rect.height-walk.offsetHeight);
+    const amount=Math.min(1,Math.max(0,-rect.top/distance));
+    showStep(Math.min(2,Math.floor(amount*3)));
+    walk.style.setProperty('--phase', (amount*100).toFixed(2)+'%');
+  }
+  function queue(){if(wide.matches&&inView&&!frame)frame=requestAnimationFrame(position)}
+  function setMode(){
+    activeStep=-1;
+    process.classList.toggle('tracking',wide.matches);
+    panels.forEach(p=>one('button',p).disabled=!wide.matches);
+    if(wide.matches)position();else showStep(0);
+  }
+  panels.forEach((panel,i)=>one('button',panel).addEventListener('click',()=>{
+    if(!wide.matches)return;
+    const rect=process.getBoundingClientRect();
+    window.scrollTo({top:scrollY+rect.top+((i+.5)/3)*(rect.height-walk.offsetHeight),behavior:'smooth'});
   }));
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([hit])=>{inView=hit.isIntersecting;queue()},{rootMargin:'150px'}).observe(process);
+  }else inView=true;
+  setMode();
+  wide.addEventListener('change',setMode);
+  window.addEventListener('resize',queue);
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('pageshow',queue);
 
-
-  // The banner and on-page index share the same deep-linked descriptions.
-  const guide=one('#treatments');
-  const methods=all('[data-method]');
-  const notes=all('.method-note');
-  function choose(key){
-    const target=notes.find(n=>n.id===key);
-    if(!target) return;
-    for(const a of methods){
-      if (a.getAttribute('aria-controls')===key) a.setAttribute('aria-current','true');
-      else a.removeAttribute('aria-current');
-    }
-    for(const note of notes){
-      note.classList.toggle('active',note===target);
-      note.setAttribute('aria-hidden',String(note!==target));
-    }
+  // Three category buttons, with native disclosures and deep links from any page.
+  const guide = one('#treatments'), categories=one('.categories',guide);
+  const groups=all('.method-set',guide), tabs=all('button',categories);
+  const stills=all('.guide-photo img',guide);
+  function category(index){
+    groups.forEach((set,i)=>{
+      set.hidden=i!==index;
+      tabs[i].setAttribute('aria-pressed',String(i===index));
+      stills[i].classList.toggle('active',i===index);
+      stills[i].setAttribute('aria-hidden',String(i!==index));
+    });
+    categories.style.setProperty('--shift',index*100+'%');
   }
-  function showMethod(key,scroll){
-    choose(key);
-    if (scroll) guide.scrollIntoView({block:guide.offsetHeight>innerHeight-85?'start':'center',behavior:motion.matches?'instant':'smooth'});
+  function focusMethod(hash,move){
+    const target=document.getElementById(hash.slice(1));
+    if(!target?.matches('.method'))return;
+    category(groups.indexOf(target.parentElement));
+    target.open=true;
+    if(!move)return;
+    const copy=one('.guide-copy');
+    const top=Math.min(copy.getBoundingClientRect().top, target.getBoundingClientRect().top);
+    const enough=target.getBoundingClientRect().bottom-top+125 < innerHeight;
+    (enough?copy:target).scrollIntoView({behavior:'instant',block:'start'});
+    one('summary',target).focus({preventScroll:true});
   }
-  const methodHash=()=>location.hash.startsWith('#tech-')&&notes.some(n=>location.hash==='#'+n.id);
-  choose(methodHash()?location.hash.slice(1):notes[0].id);
+  categories.hidden=false;
+  category(0);
   guide.classList.add('ready');
-  document.addEventListener('click',e=>{
-    const link=e.target.closest('a[href^="#tech-"]');
-    if(!link||e.defaultPrevented||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.button!==0)return;
-    e.preventDefault();
-    const fromBanner=!!link.closest('.announce');
-    const key=link.hash.slice(1);
-    if (location.hash!==link.hash) history[fromBanner?'pushState':'replaceState'](history.state,'',link.hash);
-    if(fromBanner && e.detail===0) one('.method-index a[aria-controls="'+key+'"]').focus({preventScroll:true});
-    showMethod(key,fromBanner || one('.notes').getBoundingClientRect().bottom>innerHeight);
+  const replace=(hash)=>history.replaceState(history.state,'',hash);
+  tabs.forEach((action,i)=>action.addEventListener('click',()=>{
+    category(i);
+    const selected=one('details[open]',groups[i])||one('details',groups[i]);
+    selected.open=true;
+    replace('#'+selected.id);
+  }));
+  all('details',guide).forEach(row=>{
+    one('summary',row).addEventListener('click',()=>{
+      replace(row.open?'#treatments':'#'+row.id);
+    });
   });
-  window.addEventListener('hashchange',()=>{if(methodHash())showMethod(location.hash.slice(1),true)});
-  if(methodHash())window.addEventListener('load',()=>{
-    guide.scrollIntoView({behavior:'instant',block:guide.offsetHeight>innerHeight-85?'start':'center'});
-  },{once:true});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#tech-"]');
+    if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+    if(location.hash!==a.hash)history.pushState(history.state,'',a.hash);
+    focusMethod(a.hash,true);
+  });
+  window.addEventListener('hashchange',()=>focusMethod(location.hash,true));
+  if(location.hash.startsWith('#tech-')){
+    focusMethod(location.hash,false);
+    document.fonts.ready.then(()=>requestAnimationFrame(()=>focusMethod(location.hash,true)));
+  }
   // Changing length should update both the quote and the guide. The calendar
   // takes its own selection, so no guessed provider parameters are passed to it.
   const controls=all('[data-length]');
@@ -176,11 +228,12 @@
   if(!window.gsap || !window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-    gsap.from('.hero-body > *',{y:16,opacity:0,duration:.68,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'});
+    gsap.from('.hero-body > *',{y:12,opacity:.8,duration:.5,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'});
     gsap.from('.interview',{y:36,clipPath:'inset(10% 0 0 0 round 12px)',duration:1.05,stagger:.12,ease:'power3.out',clearProps:'transform,clipPath',scrollTrigger:{trigger:'.voices',start:'top 92%',once:true}});
     gsap.fromTo('.sequence',{clipPath:'inset(0% 9% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.process',start:'top 96%',end:'top 40%',scrub:.35}});
     gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
+    all('.guide-photo,.step img').forEach(image=>gsap.fromTo(image,{clipPath:'inset(13% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',scrollTrigger:{trigger:image,start:'top 98%',end:'top 55%',scrub:.3}}));
     all('.rule').forEach(rule=>ScrollTrigger.create({trigger:rule,start:'top 96%',once:true,onEnter:()=>rule.classList.add('drawn')}));
     all('.rate').forEach((card,i)=>{
       gsap.from(card.children,{y:18,opacity:0,duration:.7,stagger:.055,delay:i*.065,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:card,start:'top 93%',once:true}});
@@ -233,7 +286,7 @@
       clearTimeout(scheduled);
       scheduled=setTimeout(()=>ScrollTrigger.refresh(),140);
     });
-    all('.steps,.concerns,.accordion,.methods,.social-proof').forEach(el=>resize.observe(el));
+    all('.concerns,.accordion,.methods,.social-proof,.process').forEach(el=>resize.observe(el));
   }
 
   // Details Parallax Transition. AIMS uses adjacent parallax sections

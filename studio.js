@@ -10,7 +10,7 @@ if ('IntersectionObserver' in window) {
       obs.unobserve(target);
     }
   },{threshold:.08});
-  all('.profile,.studio,.help-copy,.allfaq .questions').forEach(el=>observer.observe(el));
+  all('.profile,.studio,.help-copy,.allfaq .questions,.step,.directory-head,.voices-print').forEach(el=>observer.observe(el));
 }
 const floating=one('[data-navigation-03]');
 function syncDock(){
@@ -188,13 +188,13 @@ all('.accordion input.toggle').forEach(input=>{
 // Ink follows the current section, including the longer treatment area.
 if (film) {
   const links=all('.liquid nav a[href^="#"]');
-  const sections=all('#stories,#process,#treatments,#pricing,#faq');
+  const sections=all('#process,#treatments,#google-reviews,#pricing,#faq');
   const updateCurrent=()=>{
     const here=sections.find(s=>{
       const r=s.getBoundingClientRect();
       return r.top<=innerHeight*.35 && r.bottom>=innerHeight*.35;
     });
-    const key=here?.id==='treatments'?'process':here?.id;
+    const key=here?.id;
     links.forEach(a=>{
       if(a.hash==='#'+key) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -209,3 +209,13 @@ if (film) {
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
 }
+
+// Keep both maps off the network until a visitor opens one.
+all('details.map-panel').forEach(panel=>{
+  const revealMap=()=>{
+    const template=one('template',panel);
+    if(panel.open && template) template.replaceWith(template.content.cloneNode(true));
+  };
+  panel.addEventListener('toggle',revealMap);
+  revealMap();
+});

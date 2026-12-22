@@ -4,6 +4,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote_plus
 from visits import render_visits, quick_visit
+from optimize import optimize
+from guide import TREATMENTS, treatment_guide
 from content import FAQ, TERMS, TERMS_DATE, PRIVACY, PRIVACY_DATE
 
 SITE = 'https://www.aimssportsrecovery.com'
@@ -58,32 +60,6 @@ REVIEWS=[
 ]
 STAR='<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg>'
 STARS='<span class="stars" aria-hidden="true">'+STAR*5+'</span>'
-# Treatments listed by AIMS. The studio selects them as part of a visit.
-TREATMENTS=[
-  ('deep-tissue','Deep tissue','Your therapist uses slow, sustained pressure on specific muscles. You can ask for more or less pressure at any time.'),
-  ('art','Active release (ART)','Your therapist keeps contact with a spot while you move through a specific range of motion.'),
-  ('trigger-point','Trigger point work','You identify a tender spot together. Your therapist applies focused pressure and checks in with you as you move.'),
-  ('stretch','Stretching','Your therapist guides you through a stretch and shows you how to repeat it between visits.'),
-  ('iastm','IASTM','Instrument-assisted soft tissue mobilization uses a smooth handheld tool to apply pressure along a muscle or tendon.'),
-  ('taping','Kinesio taping','Your therapist places flexible tape across an area so you can move with it on.'),
-  ('boots','Compression boots','Inflatable sleeves apply and release pressure in sections along your legs while you rest.'),
-  ('percussion','Hypervolt+','Your therapist uses a handheld percussion device to apply quick pulses to a specific muscle.'),
-  ('tens','TENS unit','Small pads on the skin deliver gentle electrical pulses. Your therapist adjusts the intensity with you.'),
-  ('plunge','Cold plunge','At the Elk Grove studio, you can add a cold water immersion session for an additional charge.'),
-  ('sauna','Infrared sauna','At the Elk Grove studio, you can add time in the infrared sauna for an additional charge.'),
-]
-def treatment_guide():
-    options=''.join(f'<a href="#tech-{key}" data-method="{key}" aria-controls="tech-{key}">{escape(label)}</a>' for key,label,_ in TREATMENTS)
-    descriptions=''.join(f'<div class="method-note" id="tech-{key}"><h3>{escape(label)}</h3><p>{escape(detail)}</p></div>' for key,label,detail in TREATMENTS)
-    return f"""<section class="methods dark" id="treatments" aria-labelledby="treatment-title">
-      <div class="wrap"><div class="rule"></div>
-        <div class="method-intro"><h2 id="treatment-title">Techniques &amp; tools</h2>
-        <p>Your therapist chooses techniques after your assessment. Cold plunge and infrared sauna are paid extras in Elk Grove.</p></div>
-        <div class="method-body">
-          <nav class="method-index" aria-label="Explore treatments">{options}</nav>
-          <div class="notes" aria-live="polite" aria-atomic="true">{descriptions}</div>
-        </div>
-      </div></section>"""
 def announcement():
     def items(a,b):
         return ''.join(f'<a class="service" href="./#tech-{key}">{escape(name)}</a>' for key,name,_ in TREATMENTS[a:b])
@@ -92,7 +68,7 @@ def announcement():
  <div class="ribbon-window"><div class="ribbon">
  <div class="ribbon-part">
    {items(0,3)}
-   <a href="./#stories">{STARS} <b data-score>4.9 on Google</b> <span data-count>48 reviews</span></a>
+   <a href="./#google-reviews">{STARS} <b data-score>4.9 on Google</b> <span data-count>48 reviews</span></a>
    {items(3,9)}
    <a href="appointments/?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a>
    <a class="service" href="./#tech-plunge">Cold plunge <span>Elk Grove add-on</span></a>
@@ -104,7 +80,7 @@ def announcement():
 def nav(route):
     def menu_group(items,kind):
         return ''.join('<li><a href="'+h+'" data-nav-'+kind+'-word'+(' aria-current="page"' if route+'/'==h else '')+'><span class="word">'+label+'</span></a></li>' for h,label in items)
-    pages = menu_group([('./#stories','Reviews'),('./#process','Our process'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('faqs/','FAQs')],'page')
+    pages = menu_group([('./#process','Our process'),('./#treatments','Treatments'),('./#google-reviews','Reviews'),('./#pricing','Pricing'),('therapists/','Therapists'),('locations/','Locations'),('faqs/','FAQs')],'page')
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=Path('dock.html').read_text().format(pages=pages,secondary=secondary)
     action = '<a class="link" href="./">Home</a>' if route=='appointments' else button('Book now','appointments/','compact')
@@ -114,7 +90,7 @@ def nav(route):
 <header class="mast">
  <div class="liquid" data-persistent-header>
   {logo('black')}
-  <nav aria-label="Site"><a href="./#stories">Reviews</a><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
+  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#treatments">Treatments</a><a href="./#google-reviews">Reviews</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
   <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
  </div>
 </header>
@@ -124,7 +100,7 @@ def address(i):
     name,st,z,n=LOCATIONS[i]
     return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
 footer=f"""
-<footer class="dark"><div class="wrap">
+<footer class="dark woven"><div class="wrap">
 <div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="faqs/">FAQs</a></div>
 {address(0)}{address(1)}
 <div><h3>Get in touch</h3><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
@@ -155,7 +131,7 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='motion3'
+    version='studio4'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-fade-transition>
@@ -174,7 +150,6 @@ def write(route,main):
 <meta property="og:url" content="{SITE}/{route}">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/logo-black.png">
-<link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 {assets}
 <script type="application/ld+json">{schema()}</script>
@@ -188,11 +163,12 @@ def write(route,main):
     # In-page anchors must preserve the current query (including preview links).
     if not route:
         html=html.replace('<base href="./">','').replace('href="./#','href="#')
+    html = optimize(html,route)
     (path/'index.html').write_text(html,encoding='utf-8')
-def movie(num,label,alt,cls=''):
-    return f'''<button type="button" class="movie {cls}" data-film="{num}" aria-label="{label}">
-    <img loading="lazy" src="img/{num}.jpg" width="640" height="360" alt="{alt}">
-    <span class="play-disc">{icon("play")}</span></button>'''
+def movie(num,label,alt,photo):
+    return f'''<button type="button" class="movie" data-film="{num}" aria-label="{label}">
+    <img loading="lazy" decoding="async" src="img/{photo}.webp" width="800" height="900" alt="{alt}">
+    <span class="play-disc">{icon("play")}</span><span class="movie-label">{label}</span></button>'''
 def questions(faq):
     rows=[]
     for index,(question,answer) in enumerate(faq):
@@ -204,25 +180,15 @@ def questions(faq):
     return '<div class="accordion questions"><div class="list">'+''.join(rows)+'</div></div>'
 def close_section():
     return f"""<section class="closer"><div class="wrap">
-    <h2>Let’s talk about<br>your first visit.</h2><div><p>Tell us what’s bothering you on a free 10-minute call, or book your assessment and treatment in one visit.</p>
-    <div class="actions">{intro('Book intro · $150')}{call()}</div></div>
+    <h2>Book your first visit</h2><div><p>90 minutes for a movement assessment, hands-on treatment and exercises to take home.</p>
+    <div class="actions">{intro('Book my intro session · $150')}</div></div>
     </div></section>"""
 
-def case_photo(n):
-    if n==0:
-        return '<img class="interview-a" src="img/1202697843.jpg" alt="" width="640" height="360" loading="lazy">'
-    # The existing cover includes oversized yellow lettering across the wall.
-    # Crop to the interview portrait, following the subject's silhouette at the top.
-    return """<svg class="interview-b" viewBox="205 0 288 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><clipPath id="portrait-crop"><path d="M0 156 H280 Q283 152 292 151 Q290 130 302 112 L312 101 L321 93 L324 78 Q320 58 331 46 Q344 32 362 32 Q383 34 399 52 L402 79 L421 108 Q437 122 427 151 L425 159 Q433 177 416 199 L408 203 L407 237 L451 253 L479 268 L509 274 L542 357 L550 360 H0 Z"/></clipPath>
-      <linearGradient id="wall"><stop stop-color="#103f54"/><stop offset="1" stop-color="#0c354b"/></linearGradient></defs>
-      <rect x="205" width="288" height="360" fill="url(#wall)"/>
-      <image href="img/1213406676.jpg" width="640" height="360" clip-path="url(#portrait-crop)"/>
-    </svg>"""
-def interview(n,num):
-    return f"""<button class="interview" type="button" data-film="{num}" aria-label="Play client interview {n+1}">
-    <span class="interview-art">{case_photo(n)}</span>
-    <span class="play-disc">{icon('play')}</span>
+def interview(num,name,length):
+    return f"""<button class="interview" type="button" data-film="{num}" aria-label="Watch {name}’s story">
+      <img src="img/{name.lower()}.webp" width="800" height="900" alt="" loading="lazy" decoding="async">
+      <span class="movie-caption"><span class="play-disc">{icon('play')}</span>
+      <span class="movie-name">{name}’s story</span><span class="runtime">{length}</span></span>
     </button>"""
 quotes=''.join(f"""<figure class="quote" {'hidden' if i else ''}>
   <blockquote>“{escape(q)}”</blockquote>
@@ -232,9 +198,10 @@ steps=[
  ('assessment','Movement assessment','We’ll ask what you want to get back to, then watch you move. Show us the squat, stride or turn of the head that’s giving you trouble.','Oscar reviewing a movement assessment with a client'),
  ('hands','Hands-on treatment','Your therapist uses what you found together to choose where to work. You set the pace and tell us how the pressure feels.','A therapist applying pressure during a session'),
  ('exercise','Corrective exercise','Try the movement again. We’ll practice exercises you can work into a training session or a break at your desk.','A client practicing a supported exercise in the studio')]
-panels=''.join(f"""<details class="step" name="care" data-step="{i}" {'open' if i==0 else ''}>
-<summary><span class="num">0{i+1}</span><span>{title}</span>{icon('plus')}</summary>
-<p>{copy}</p></details>""" for i,(source,title,copy,alt) in enumerate(steps))
+panels=''.join(f"""<article class="step" data-step="{i}">
+ <img loading="lazy" src="img/{source}.webp" alt="{alt}">
+ <h3><button type="button" aria-controls="phase-{i}"><span class="num">0{i+1}</span>{title}</button></h3>
+ <p id="phase-{i}">{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
 pictures=''.join(f'<img loading="lazy" src="img/{source}.webp" alt="{alt}" data-picture="{i}" class="{"current" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">' for i,(source,_,_,alt) in enumerate(steps))
 write('',f"""
 <section data-st-01="parallax" data-st-y="155" class="opening" aria-labelledby="studio-title">
@@ -242,7 +209,7 @@ write('',f"""
  <div class="hero-body">
   <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
   <p><span>Neck pain at your desk or tight hips on a run?</span> <span>We assess how you move, then tailor your treatment.</span></p>
-  <div class="actions">{intro('Book 90-min intro · $150','light')}{call('Free 10-min call')}</div>
+  <div class="actions">{intro('Book 90-min intro · $150','light')}<a class="expect" href="#process">What to expect</a></div>
  </div>
  <div class="film-foot">
   <div class="film-places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
@@ -253,20 +220,31 @@ write('',f"""
  </div>
 </section>
 
-<section id="stories" class="proof" aria-label="Clients at AIMS"><div class="wrap">
- <div class="proof-title">
-   <h2 id="reviews-title">In their words</h2>
+<section id="stories" class="proof" aria-labelledby="stories-title"><div class="wrap">
+ <h2 id="stories-title">Client stories</h2>
+ <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
+</div></section>
+<section class="dark process woven" id="process" aria-labelledby="visit-title">
+ <div class="walkthrough"><div class="wrap">
+  <figure class="sequence">{pictures}<span class="phase-meter" aria-hidden="true"><i></i><i></i><i></i></span></figure>
+  <div class="first">
+   <h2 id="visit-title">Your first <span>90 minutes</span></h2>
+   <div class="steps">{panels}</div>
+   <div class="actions">{intro('Book your first visit · $150','mint')}</div>
+  </div>
+ </div></div>
+</section>
+{treatment_guide(icon)}
+<section class="stone voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
+ <div class="proof-title"><h2 id="reviews-title">Google reviews</h2>
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
  </div>
- <div class="social-proof">
-   <div class="voices" aria-label="Client interviews">{interview(0,1202697843)}{interview(1,1213406676)}</div>
    <div class="reviews" aria-label="Featured Google reviews" aria-roledescription="carousel" role="region">
     <div class="quotes" aria-live="polite">{quotes}</div>
     <div class="quote-tools"><div class="turn"><button aria-label="Previous review">{icon('right')}</button><button aria-label="Next review">{icon('right')}</button></div>
     <span class="progress"><span class="counter">01</span><i></i>0{len(REVIEWS)}</span>
     <button class="under" data-all-reviews>Read more reviews</button></div>
    </div>
- </div>
  <dialog id="all-reviews" aria-labelledby="feed-title">
   <div class="review-head"><h2 id="feed-title">Google reviews</h2><button aria-label="Close reviews">{icon('close')}</button></div>
   <div class="review-feed"><div class="elfsight-app-7a53d1b5-dc8c-4929-8df3-22d00d682f90" data-elfsight-app-lazy></div>
@@ -275,28 +253,16 @@ write('',f"""
  </dialog>
  </div>
 </section>
-<section class="dark process" id="process">
- <div class="wrap">
-  <figure class="sequence">{pictures}</figure>
-  <div class="first">
-   <h2>Your first <br>90 minutes</h2>
-   <p>One visit, from the first movement check to the exercises you take home.</p>
-   <div class="steps">{panels}</div>
-   <div class="actions">{intro('Book your first visit · $150','mint')}</div>
-  </div>
- </div>
-</section>
-{treatment_guide()}
 <section class="wrap help" data-st-01="parallax" data-st-y="106">
  <div class="help-copy">
-  <h2>What brings <br>you in?</h2>
+  <h2>What brings you in?</h2>
   <div class="concerns">
    <details name="goal" open><summary>Training or competition {icon("plus")}</summary><p>Runners, lifters and court or field athletes bring us sore muscles, tight hips, runner’s knee and shin splints. We’ll look at the movements you repeat in training.</p></details>
    <details name="goal"><summary>Long hours at a desk {icon("plus")}</summary><p>Maybe it’s neck tension when you turn to the second monitor, or a stiff lower back when you get up. Tell us when you notice it and show us how you sit and move.</p></details>
    <details name="goal"><summary>Long shifts on my feet {icon("plus")}</summary><p>In healthcare, retail or the trades, you might spend a shift lifting, standing or walking on concrete. We’ll talk about sore shoulders, tired legs or heel pain such as plantar fasciitis.</p></details>
    <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with a call. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
   </div>
-  {call("Talk it over in a free 10-minute call")}
+  <a class="link" href="#treatments">Explore treatments</a>
  </div>
  <div class="photo-team"><img loading="lazy" src="img/calf.webp" alt="An AIMS therapist working on a client’s calf in the Elk Grove studio">
  {button('Meet the therapists','therapists/','light')}</div>
@@ -304,7 +270,7 @@ write('',f"""
 <section id="pricing" class="space" aria-labelledby="rates-title"><div class="wrap">
  <div class="section-head"><h2 id="rates-title">Session pricing</h2><p>Pay per visit. No memberships.</p></div>
  <div class="rate-sheet">
-  <article class="rate new-rate dark">
+  <article class="rate new-rate dark woven">
    <h3>First visit</h3>
    <p>Start with an assessment, hands-on treatment and exercises to take home.</p>
    <div class="rate-amount"><strong>$150</strong><span>90 minutes</span></div>
@@ -328,14 +294,14 @@ write('',f"""
    <noscript><a class="link" href="appointments/?visit=returning&amp;minutes=90">90 minutes · $175</a></noscript>
   </article>
  </div>
- <div class="payment"><p>We don’t bill insurance. HSA and FSA cards may be accepted.</p>{call('Questions? Book a free call')}</div>
+ <div class="payment"><p>We don’t bill insurance. HSA and FSA cards may be accepted.</p></div>
 </div></section>
-<section class="dark space" id="faq"><div class="wrap split"><div class="faq-heading"><h2>Common<br>questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
+<section class="dark woven space" id="faq"><div class="wrap split"><div class="faq-heading"><h2>Common questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
 {close_section()}""")
 render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)
 from inside import render_inside
 render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK)
-write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{call("Book a free 10-minute call")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
+write('faqs',f'<section class="wrap subpage split allfaq"><div><h1>FAQs</h1>{call("Free 10-minute call")}</div>{questions(FAQ)}</section><div class="stone">{close_section()}</div>')
 def linked(s):
     return escape(s).replace(EMAIL,f'<a href="mailto:{EMAIL}">{EMAIL}</a>').replace('adssettings.google.com','<a href="https://adssettings.google.com/">adssettings.google.com</a>').replace('www.facebook.com/privacy','<a href="https://www.facebook.com/privacy/">www.facebook.com/privacy</a>').replace('our Privacy Policy','our <a href="privacy-policy">Privacy Policy</a>')
 for route,rows,date in [('terms-and-conditions',TERMS,TERMS_DATE),('privacy-policy',PRIVACY,PRIVACY_DATE)]:
