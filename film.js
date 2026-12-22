@@ -181,9 +181,19 @@
     gsap.fromTo('.sequence',{clipPath:'inset(0% 9% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.process',start:'top 96%',end:'top 40%',scrub:.35}});
     gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
+    all('.rule').forEach(rule=>ScrollTrigger.create({trigger:rule,start:'top 96%',once:true,onEnter:()=>rule.classList.add('drawn')}));
+    all('.rate').forEach((card,i)=>{
+      gsap.from(card.children,{y:18,opacity:0,duration:.7,stagger:.055,delay:i*.065,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:card,start:'top 93%',once:true}});
+    });
+    gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
+    gsap.from('.closer .wrap',{y:36,duration:.9,opacity:0,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.closer',start:'top 91%',once:true}});
+  });
+  document.fonts.ready.then(()=>{
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
     // The Rejouice pricing title and line reveals, retimed for short AIMS headings.
     if(window.SplitText){
       all('#rates-title,#treatment-title,.faq-heading h2').forEach(title=>{
+        if(title.getBoundingClientRect().bottom<0)return;
         const split=SplitText.create(title,{type:'lines,chars',linesClass:'rate-line',charsClass:'rate-char',mask:'lines'});
         const timeline=gsap.timeline({
           defaults:{ease:'expo.out',duration:1.05},
@@ -195,12 +205,9 @@
           .to(split.chars,{yPercent:0,stagger:.016},0);
       });
     }
-    all('.rule').forEach(rule=>ScrollTrigger.create({trigger:rule,start:'top 96%',once:true,onEnter:()=>rule.classList.add('drawn')}));
-    all('.rate').forEach((card,i)=>{
-      gsap.from(card.children,{y:18,opacity:0,duration:.7,stagger:.055,delay:i*.065,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:card,start:'top 93%',once:true}});
+
     });
-    gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
-    gsap.from('.closer .wrap',{y:36,duration:.9,opacity:0,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.closer',start:'top 91%',once:true}});
+    ScrollTrigger.refresh();
   });
   const transitions=gsap.matchMedia();
   transitions.add({desktop:'(min-width:821px)',mobile:'(max-width:820px)',motionOK:'(prefers-reduced-motion:no-preference)'},ctx=>{
@@ -211,7 +218,14 @@
       section.dataset.stWide=wide;
       section.dataset.stY=String(ctx.conditions.mobile?Math.round(wide*.3):wide);
     }
-    sectionTransition01({mobile:{strategy:'same'}});
+    sectionTransition01();
+    // Open each green section from the same rounded crop as the image frame.
+    all('.process,#faq').forEach(panel=>{
+      const gutter=ctx.conditions.mobile?3:5.2;
+      gsap.fromTo(panel,{clipPath:'inset(0% '+gutter+'% 0% '+gutter+'% round 24px)'},
+        {clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',
+        scrollTrigger:{trigger:panel,start:'top 100%',end:'top 58%',scrub:.18}});
+    });
   });
   if('ResizeObserver' in window){
     let scheduled;
@@ -224,237 +238,19 @@
 
   // Details Parallax Transition. AIMS uses adjacent parallax sections
   // with no overlay or pinned scrolling.
-  function sectionTransition01(scopeOrConfig = document, maybeConfig = {}) {
-  const DEFAULT_CONFIG = {
-    parallaxY: 400,
-    revealY: 0,
-    overlayColor: "black",
-    mobile: {
-      breakpoint: 768,
-      strategy: "simplify",
-    },
-  };
-
-  const isScope = (value) => value instanceof Element || value instanceof Document;
-
-  const getConfig = (overrides = {}) => ({
-    ...DEFAULT_CONFIG,
-    ...overrides,
-    mobile: {
-      ...DEFAULT_CONFIG.mobile,
-      ...(overrides.mobile || {}),
-    },
-  });
-
-  const getYValue = (section, fallback) => {
-    const yValue = parseFloat(section.dataset.stY || String(fallback));
-    return Number.isNaN(yValue) ? fallback : yValue;
-  };
-
-  const getOpacityValue = (section) => {
-    const opacityValue = parseFloat(section.dataset.stOpacity || "");
-    if (Number.isNaN(opacityValue)) return null;
-    return Math.max(0, Math.min(1, opacityValue));
-  };
-
-  const getOverlayColor = (section, fallback) => section.dataset.stOverlay || fallback;
-
-  const getOverlayElement = (section, color) => {
-    let overlay = section.querySelector("[data-st-overlay-el]");
-
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.setAttribute("data-st-overlay-el", "");
-      overlay.setAttribute("aria-hidden", "true");
-      section.append(overlay);
-    }
-
-    if (getComputedStyle(section).position === "static") {
-      section.style.position = "relative";
-    }
-
-    section.style.isolation = "isolate";
-
-    Object.assign(overlay.style, {
-      position: "absolute",
-      inset: "0",
-      zIndex: "2",
-      pointerEvents: "none",
-      background: color,
-      opacity: "0",
-      willChange: "opacity",
+  function sectionTransition01() {
+    all('[data-st-01="parallax"]').forEach(section=>{
+      const nextSection=section.nextElementSibling;
+      if(!nextSection)return;
+      // The first panel is already partly visible at scroll zero.
+      const scrollTrigger={
+        trigger:nextSection,
+        start:section===one('.opening') ? 0 : 'top bottom',
+        end:'top top',
+        scrub:true,
+        invalidateOnRefresh:true
+      };
+      gsap.fromTo(section,{y:0},{y:Number(section.dataset.stY),ease:'none',force3D:true,scrollTrigger});
     });
-
-    return overlay;
-  };
-
-  const resetOverlay = (section) => {
-    const existingOverlay = section.querySelector("[data-st-overlay-el]");
-    if (existingOverlay) {
-      gsap.set(existingOverlay, { opacity: 0 });
-    }
-  };
-
-  const getConfiguredYValue = (section, mode, config) => {
-    if (mode === "reveal") {
-      return getYValue(section, config.revealY);
-    }
-
-    if (mode === "parallax") {
-      return getYValue(section, config.parallaxY);
-    }
-
-    return 0;
-  };
-
-  const isMobileViewport = (config) => (
-    window.matchMedia(`(max-width: ${config.mobile.breakpoint}px)`).matches
-  );
-
-  const getMobileStrategy = (config) => {
-    const allowed = new Set(["same", "disable", "simplify"]);
-    return allowed.has(config.mobile.strategy)
-      ? config.mobile.strategy
-      : DEFAULT_CONFIG.mobile.strategy;
-  };
-
-  const hasYMotion = (mode, y) => mode === "parallax" || (mode === "reveal" && y !== 0);
-
-  const resolveTransition = (mode, y, strategy, isMobile) => {
-    if (!isMobile || strategy === "same" || !hasYMotion(mode, y)) {
-      return { mode, y };
-    }
-
-    if (strategy === "disable") {
-      return { mode: "none", y: 0 };
-    }
-
-    if (mode === "parallax") {
-      return { mode: "pin", y: 0 };
-    }
-
-    return { mode, y: 0 };
-  };
-
-  const scope = isScope(scopeOrConfig) ? scopeOrConfig : document;
-  const config = getConfig(isScope(scopeOrConfig) ? maybeConfig : scopeOrConfig);
-  const mobileStrategy = getMobileStrategy(config);
-  const isMobile = isMobileViewport(config);
-  const sections = scope.querySelectorAll("[data-st-01]");
-
-  sections.forEach((section) => {
-    const configuredMode = section.getAttribute("data-st-01") || "parallax";
-    const configuredY = getConfiguredYValue(section, configuredMode, config);
-    const opacity = getOpacityValue(section);
-    const { mode, y } = resolveTransition(
-      configuredMode,
-      configuredY,
-      mobileStrategy,
-      isMobile,
-    );
-
-    if (mode === "none") {
-      resetOverlay(section);
-      return;
-    }
-
-    if (mode === "reveal") {
-      const previousSection = section.previousElementSibling;
-      if (!previousSection) return;
-
-      gsap.set(previousSection, { zIndex: 1 });
-      gsap.set(section, {
-        position: "sticky",
-        bottom: 0,
-        zIndex: 0,
-      });
-
-      if (opacity === null) resetOverlay(section);
-
-      if (y === 0 && opacity === null) return;
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: previousSection,
-          start: "bottom bottom",
-          end: () => `+=${section.offsetHeight}`,
-          scrub: true,
-        },
-      });
-
-      if (y !== 0) {
-        timeline.fromTo(section, {
-          y,
-        }, {
-          y: 0,
-          ease: "none",
-          force3D: true,
-        }, 0);
-      }
-
-      if (opacity !== null) {
-        const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-        gsap.set(overlay, { opacity });
-        timeline.to(overlay, { opacity: 0, ease: "none" }, 0);
-      }
-
-      return;
-    }
-
-    const nextSection = section.nextElementSibling;
-    if (!nextSection) return;
-
-    if (mode === "pin") {
-      ScrollTrigger.create({
-        trigger: nextSection,
-        start: "top bottom",
-        end: "top top",
-        pin: section,
-        pinSpacing: false,
-      });
-
-      if (configuredMode === "parallax" && opacity !== null) {
-        const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: nextSection,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-          },
-        }).to(overlay, { opacity, ease: "none" }, 0);
-        return;
-      }
-
-      resetOverlay(section);
-      return;
-    }
-
-    const scrollTrigger = {
-      trigger: nextSection,
-      start: "top bottom",
-      end: "top top",
-      scrub: true,
-    };
-
-    const tween = {
-      y,
-      ease: "none",
-      force3D: true,
-    };
-
-    if (opacity === null) {
-      resetOverlay(section);
-      gsap.to(section, { ...tween, scrollTrigger });
-      return;
-    }
-
-    const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-
-    gsap.timeline({ scrollTrigger })
-      .to(section, tween, 0)
-      .to(overlay, { opacity, ease: "none" }, 0);
-  });
-}
+  }
 })();

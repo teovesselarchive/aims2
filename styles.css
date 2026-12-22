@@ -206,11 +206,12 @@ html[data-fade-transition]::view-transition-new(fade-header) {
 .ribbon,.ribbon-part{width:max-content}
 .ribbon{animation:pass var(--speed,56s) linear infinite;will-change:transform}
 .ribbon-part a{white-space:nowrap;height:var(--ticker);gap:9px;padding-inline:clamp(22px,1.7vw,38px);position:relative}
+.ribbon-window:active .ribbon{animation-play-state:paused}
 .ribbon-part a:after{content:"";position:absolute;right:0;background:var(--sage);height:4px;width:4px;border-radius:50%}
 .ribbon b,.ribbon strong,.ribbon-part .service{font-weight:600}
 .ribbon-part .service span{color:var(--sage);font-weight:400}
-.ribbon-window:focus-within .ribbon{animation:none}
-.ribbon-window:focus-within{scrollbar-width:none;overflow:auto}
+.ribbon-window:has(a:focus-visible) .ribbon{animation:none}
+.ribbon-window:has(a:focus-visible){scrollbar-width:none;overflow:auto}
 .ribbon-part [data-count],.ribbon q+b{color:var(--sage)}
 .ribbon-part strong{text-decoration:underline;text-underline-offset:3px}
 .stars{gap:2px;color:var(--accent)}
@@ -219,7 +220,7 @@ html[data-fade-transition]::view-transition-new(fade-header) {
 :where(.score,.ribbon-part a:has([data-score])) .stars svg:last-child{--unfilled:10%}
 .ribbon-control{width:40px;height:100%;justify-content:center;color:var(--cream)}
 .ribbon-control .ic{width:16px;height:16px}
-.announce:is(.paused,:focus-within:not(:has(.ribbon-control:focus))) .ribbon{animation-play-state:paused}
+.announce:is(.paused,:has(.ribbon-window a:focus-visible)) .ribbon{animation-play-state:paused}
 .announce.paused .pause,.announce:not(.paused) .play,.film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
 @media(hover:hover){.ribbon-window:hover .ribbon{animation-play-state:paused}}
 @keyframes pass{to{transform:translateX(-50%)}}

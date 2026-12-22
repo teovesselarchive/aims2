@@ -158,7 +158,7 @@ def write(route,main):
     if route in ('','appointments','therapists'):
         css+=['player']
         js+=['player']
-    version='motion1'
+    version='motion2'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-fade-transition>
@@ -316,7 +316,7 @@ write('',f"""
   </article>
   <article class="rate return-rate">
    <h3>Return visit</h3>
-   <p>Tell us what’s changed since your last session. Choose how much time you’d like.</p>
+   <p>Choose 60 minutes for $125 or 90 minutes for $175. We’ll pick up where you left off.</p>
    <div class="rate-amount" aria-live="polite" aria-atomic="true">
     <strong data-total>$125</strong><span data-duration>60 minutes</span>
    </div>

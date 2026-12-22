@@ -93,6 +93,10 @@ const clone = segment.cloneNode(true);
 clone.setAttribute('aria-hidden','true');
 all('a',clone).forEach(el=>el.tabIndex=-1);
 strip.appendChild(clone);
+const windowEl=one('.ribbon-window');
+windowEl.addEventListener('focusout',e=>{
+  if(!windowEl.contains(e.relatedTarget)) windowEl.scrollLeft=0;
+});
 document.fonts.ready.then(()=>strip.style.setProperty('--speed',segment.offsetWidth/44+'s'));
 one('.ribbon-control').addEventListener('click',e=>{
   const stopped = news.classList.toggle('paused');
@@ -182,10 +186,10 @@ all('.accordion input.toggle').forEach(input=>{
   });
 });
 // Ink follows the current section, including the longer treatment area.
-if (film && 'IntersectionObserver' in window) {
+if (film) {
   const links=all('.liquid nav a[href^="#"]');
   const sections=all('#stories,#process,#treatments,#pricing,#faq');
-  const track=new IntersectionObserver(()=>{
+  const updateCurrent=()=>{
     const here=sections.find(s=>{
       const r=s.getBoundingClientRect();
       return r.top<=innerHeight*.35 && r.bottom>=innerHeight*.35;
@@ -195,6 +199,13 @@ if (film && 'IntersectionObserver' in window) {
       if(a.hash==='#'+key) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
-  },{rootMargin:'-34% 0px -64% 0px'});
-  sections.forEach(el=>track.observe(el));
+  };
+  let frame;
+  const schedule=()=>{
+    if (frame) return;
+    frame=requestAnimationFrame(()=>{updateCurrent();frame=null});
+  };
+  updateCurrent();
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
 }
