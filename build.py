@@ -42,7 +42,7 @@ def call(label='Free 10-minute call'):
     return f'<a class="call" href="{CALL}">{icon("phone")}<span>{label}</span></a>'
 def logo(color):
     return f'<a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-{color}.png" width="72" height="72" alt="AIMS Sports Recovery"></a>'
-def liquid_button(label,href='appointments?visit=intro',cls=''):
+def liquid_button(label,href='appointments/?visit=intro',cls=''):
     return f"""<a data-button-06 class="{cls}" href="{href}">
   <span class="surface" data-surface aria-hidden="true"></span>
   <span class="label">{label}</span>
@@ -61,21 +61,15 @@ def nav(route):
     pages = menu_group([('appointments','Book a session'),('./#process','Our process'),('./#pricing','Pricing'),('therapists','Therapists'),('locations','Locations'),('faqs','FAQs')],'page')
     secondary = menu_group([(CALL,'Free 10-minute call'),('https://www.instagram.com/osc.olguin_5/','Instagram')],'social')
     dock=Path('dock.html').read_text().format(pages=pages,secondary=secondary)
-    action = '<a class="link" href="./">Back to home</a>' if route=='appointments' else liquid_button('Book intro · $150')
-    cover='''<h1 class="headline" aria-label="AIMS Sports Recovery"><span class="lead"><span class="pulse">Aims</span> <span class="pulse">Sports</span></span> <span><span class="pulse">Recovery</span></span></h1>''' if not route else ''
-    info=f"""<div class="cover-info">
-      <div class="places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
-      <div>Sports massage &amp; manual therapy</div>
-      {call('Free 10-minute call')}</div>""" if not route else ''
+    action = '<a class="link" href="./">Home</a>' if route=='appointments' else liquid_button('Book now','appointments')
     return f"""
 <a class="skip" href="{route+'/' if route else './'}#content">Skip to content</a>
-<div class="announce"><a href="appointments?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a></div>
-{cover}{info}
+<div class="announce"><a href="appointments/?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a></div>
 <header class="mast">
  <div class="liquid">
-  <div class="identity">{logo('black')}<a href="./">AIMS Sports Recovery</a><button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
+  <div class="identity">{logo('black')}<a href="./">AIMS Sports Recovery</a></div>
   <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
-  {action}
+  <div class="nav-actions">{action}<button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
  </div>
 </header>
 {dock}"""
@@ -84,7 +78,7 @@ def address(i):
     return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
 footer=f"""
 <footer class="dark"><div class="wrap">
-<div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
+<div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
 {address(0)}{address(1)}
 <div><h3>Get in touch</h3><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
 </div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
@@ -103,7 +97,7 @@ def write(route,main):
     path.mkdir(exist_ok=True)
     css = ['styles','dock'] + (['film'] if not route else ['inside'] if route in ('therapists','locations','appointments') else [])
     js = ['studio','vendor/gsap.min','vendor/CustomEase.min','dock'] + (['vendor/ScrollTrigger.min','vendor/SplitText.min','film'] if not route else [])
-    version='motion2'
+    version='motion3'
     assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
     html=f"""<!doctype html>
 <html lang="en" data-diagonal-transition>
@@ -154,40 +148,30 @@ panels=''.join(f"""
   <div class="step-copy"><span class="counter">0{i} <i></i> 03</span><h3>{title}</h3><p>{copy}</p></div>
 </article>""" for i,(img,title,copy,alt) in enumerate(steps,1))
 def price(kind,service,length,cost,slug):
-    return f"""<a class="price" href="appointments?visit={slug}">
+    return f"""<a class="price" href="appointments/?visit={slug}">
     <span>{kind}</span><h3>{service}</h3><span>{length} min</span><strong>${cost}</strong>{icon("arrow")}</a>"""
 
 write('',f"""
-<section data-expand-scroll aria-label="Sports massage and manual therapy at AIMS">
-  <div class="stage">
-    <div class="row">
-      <div class="side">
-        <div class="photo" data-rise>
-          <img src="img/studio-treatment.jpg" alt="Hands-on treatment in the studio" width="724" height="1086" decoding="async">
-        </div>
-      </div>
-      <div class="center" data-center>
-        <video data-picture id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4" aria-label="AIMS therapist guiding a stretch and performing sports massage"></video>
-        <div class="shade" data-shade></div>
-      </div>
-      <div class="side">
-        <div class="photo" data-rise>
-          <img src="img/exercise.webp" alt="Client checking her range of motion" decoding="async">
-        </div>
-      </div>
-    </div>
-    <div class="copy">
-      <h2 data-text>What feels tight after a long run?</h2>
-      <p data-text>How about after a day at your desk?</p>
-    </div>
+<section class="opening">
+  <figure class="studio-film">
+    <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" src="videos/session.mp4" aria-label="AIMS therapist guiding a stretch and performing hands-on sports massage"></video>
     <button class="film-toggle paused" aria-controls="treatment" aria-label="Play video">{icon('pause')}{icon('play')}</button>
+  </figure>
+  <div class="intro-copy wrap">
+    <div>
+      <div class="places">{icon('pin')}<a href="locations/#elk-grove">Elk Grove</a><span></span><a href="locations/#sacramento">Sacramento</a></div>
+      <h1>Sports massage &amp;<br>manual therapy</h1>
+    </div>
+    <div class="intro-detail">
+      <p>Your first 90 minutes include a movement assessment and hands-on treatment tailored to your goals.</p>
+      <div class="actions">{liquid_button('Book intro · $150')}{call('Free 10-min call')}</div>
+    </div>
   </div>
 </section>
-
 <section id="process" class="dark process">
  <div class="wrap">
-  <div class="process-head"><h2>Your first<br>90 minutes</h2>
-   <div><p>We start with an assessment. What we see shapes the rest of your session.</p>{liquid_button('Book intro · $150',cls='light')}</div>
+  <div class="process-head"><h2>Inside your<br>first session</h2>
+   <div><p>From a long run to a long day at a desk, what you do every day guides our work.</p>{liquid_button('Book a first visit',cls='light')}</div>
   </div>
   <div class="session" role="region" aria-label="Inside an intro session">
    <div class="sequence">{panels}</div>
@@ -217,7 +201,7 @@ write('',f"""
  </div>
 </section>
 <section class="stories space" id="stories">
- <div class="wrap"><div class="section-head"><h2>Client stories</h2> </div>
+ <div class="wrap"><div class="section-head"><h2><span class="pulse">Client</span> <span class="pulse">stories</span></h2> </div>
  <div class="story-pair">
  {movie(1202697843,'Watch story 01','A client talking with her AIMS therapist')}
  {movie(1213406676,'Watch story 02','A client sharing her experience with AIMS','mono')}

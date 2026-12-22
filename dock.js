@@ -125,6 +125,7 @@ function navigation03(scope = document) {
   const setState = (open) => {
     isOpen = open;
     root.dataset.open = String(open);
+    syncDock();
     headerMenu.setAttribute('aria-expanded',String(open));
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
@@ -270,7 +271,7 @@ function navigation03(scope = document) {
   };
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const outside = [...document.querySelectorAll('body > :is(header,main,footer,.announce,.skip,.headline,.cover-info)')];
+  const outside = [...document.querySelectorAll('body > :is(header,main,footer,.announce,.skip)')];
   let opener;
   const open = () => {
     if (isOpen) return;

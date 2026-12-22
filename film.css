@@ -1,163 +1,51 @@
-/* Details Center Expand Scroll with the AIMS film and stills. */
-[data-expand-scroll] {
-  --gap: 12px;
-  --media: var(--stone);
-  height: 100svh;
-}
-
-[data-expand-scroll] .stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  container-type: size;
-}
-
-[data-expand-scroll] .row {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  padding-inline: var(--gap);
-}
-
-[data-expand-scroll] .side,
-[data-expand-scroll] .center {
-  position: relative;
-  width: 33.3333%;
-  min-width: 0;
-  overflow: clip;
-}
-
-[data-expand-scroll] .center {
-  flex: none;
-  background: var(--media);
-}
-
-[data-expand-scroll] .photo {
-  position: absolute;
-  inset: 0 var(--gap) 0 0;
-  overflow: hidden;
-  background: var(--media);
-}
-
-[data-expand-scroll] .side:last-child .photo {
-  inset: 0 0 0 var(--gap);
-}
-
-[data-expand-scroll] :is(img,video) {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-}
-
-[data-expand-scroll] [data-picture] {
-  inset: 0 auto auto 50%;
-  width: 100cqw;
-  height: 120cqh;
-  margin-left: -50cqw;
-  will-change: transform;
-}
-
-[data-expand-scroll] .shade {
-  position: absolute;
-  inset: 0;
-  display:none;
-  opacity: 0;
-  pointer-events: none;
-}
-
-[data-expand-scroll] .copy {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0 48px;
-  color: #fff;
-  text-align: center;
-  pointer-events: none;
-}
-
-[data-expand-scroll] [data-text] {
-  grid-area: 1 / 1;
-  max-width: 12.5em;
-  margin: 0;
-  font-size: 56px;
-  font-family:var(--display);
-  font-weight:400;
-  color:var(--cream);
-  letter-spacing:-.012em;
-  line-height: 1.08;
-  text-wrap: balance;
-  visibility: hidden;
-}
-
-[data-expand-scroll] .line-mask {
-  margin-block: -0.08em -0.12em;
-  padding-block: 0.08em 0.12em;
-}
-
-[data-expand-scroll] .line {
-  will-change: transform;
-}
-
-@media (max-width: 1279px) {
-  [data-expand-scroll] [data-text] {
-    font-size: 50px;
-  }
-}
-
-@media (max-width: 1023px) {
-  [data-expand-scroll] [data-text] {
-    font-size: 42px;
-  }
-}
-
-@media (max-width: 767px) {
-  [data-expand-scroll] {
-    --gap: 6px;
-  }
-
-  [data-expand-scroll] .copy {
-    padding: 0 20px;
-  }
-
-  [data-expand-scroll] [data-text] {
-    font-size: 30px;
-  }
-}
-
-/* The studio film is always unfiltered. Only the lettering has a solid backing. */
-[data-expand-scroll][data-ready]{height:255svh}
-[data-expand-scroll] .line{background:var(--deep);width:fit-content!important;margin-inline:auto;padding:.13em .26em .015em}
-[data-expand-scroll] .side:last-child img{filter:grayscale(1);object-position:71% 48%}
-[data-expand-scroll] .side:first-child img{object-position:45% center}
-[data-expand-scroll] .photo img{height:100%;width:100%;max-width:none}
-[data-expand-scroll] .film-toggle{position:absolute;top:20px;right:calc(var(--gap) + 20px);background:var(--cream);width:44px;height:44px;display:grid;place-items:center;color:var(--deep);border-radius:100%}
+/* Keep the glass header in its normal position below the announcement.
+   The studio footage runs under it without any tint or text layer. */
+.page-home main{margin-top:-82px}
+.studio-film{position:relative;isolation:isolate;overflow:hidden;height:clamp(380px,60svh,56vw);background:var(--stone)}
+.studio-film video{display:block;position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 52%;will-change:transform}
+.film-toggle{position:absolute;right:clamp(20px,3vw,58px);bottom:clamp(18px,2vw,36px);width:44px;height:44px;display:grid;place-items:center;color:var(--deep);border-radius:50%;background:rgb(243 240 230/.78);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.76)}
 .film-toggle.paused .pause,.film-toggle:not(.paused) .play{display:none}
-[data-expand-scroll] .film-toggle:hover{background:var(--accent)}
-@media(max-width:767px){
- [data-expand-scroll] .center{width:76%}
- [data-expand-scroll] .side:first-child img{object-position:34% center}
- [data-expand-scroll] .film-toggle{width:40px;height:40px;top:10px;right:16px}
+.film-toggle:hover{background:var(--cream)}
+.intro-copy{display:grid;align-items:center;grid-template-columns:1.03fr 1fr;gap:6%;max-width:1490px;padding-block:clamp(34px,3.5vw,72px) clamp(40px,4.3vw,88px)}
+.intro-copy h1{font-size:clamp(56px,5.6vw,104px);letter-spacing:-.018em;line-height:.91;margin-top:.22em}
+.places{font-size:15px;color:var(--primary);font-weight:600;line-height:1.5}
+.places a:hover{text-decoration:underline}
+.intro-detail p{font-size:clamp(18px,1.45vw,26px);line-height:1.4;max-width:44ch;text-wrap:pretty;letter-spacing:-.033em}
+.intro-copy .actions{margin-top:24px;gap:14px 30px}
+.intro-copy .call{color:var(--deep)}
+@media(min-aspect-ratio:2/1) and (min-width:1100px){
+ .studio-film{height:38vw}
 }
-@media(prefers-reduced-motion:reduce){
- [data-expand-scroll]{height:68svh}
- [data-expand-scroll] .stage{height:100%;position:relative}
- [data-expand-scroll] .center{width:60%}
- [data-expand-scroll] [data-picture]{width:100%;left:0;height:100%;margin:0}
+@media(max-width:1050px){
+ .intro-copy{grid-template-columns:44% 1fr;gap:4%}
+ .intro-copy .actions{gap:12px 18px}
+ .intro-copy [data-button-06]{font-size:14px;--size:46px}
+ .intro-copy [data-button-06] .label{padding-inline:16px}
+ .intro-copy .call{font-size:14px}
 }
-
-/* Bleed above the stills so the glass header always refracts imagery. */
-[data-expand-scroll] .side .photo,.page-home [data-expand-scroll] .side:last-child .photo{top:-120px}
-[data-expand-scroll] .side .photo img{object-position:50% 26%}
-[data-expand-scroll] .side:last-child .photo img{object-position:72% 32%}
-[data-expand-scroll] .film-toggle{top:clamp(125px,10vw,170px);right:clamp(24px,2vw,54px)}
+@media(max-width:820px){
+ .intro-copy{display:block;text-align:center}
+ .places{justify-content:center}
+ .intro-copy h1{font-size:clamp(52px,8vw,72px);line-height:.93}
+ .intro-detail p{margin:16px auto 0;font-size:17px;max-width:42ch;text-wrap:balance}
+ .intro-copy .actions{justify-content:center}
+}
 @media(max-width:767px){
- [data-expand-scroll] .film-toggle{right:16px;top:90px}
- [data-expand-scroll] .side:first-child .photo img{object-position:32% center}
+ .page-home main{margin-top:-66px}
+ .studio-film{height:clamp(310px,49svh,105vw)}
+ .studio-film video{height:110%;top:-5%;object-position:51% center}
+ .film-toggle{width:40px;height:40px;right:16px;bottom:16px}
+ .intro-copy{padding-block:29px 40px}
+ .intro-detail p{font-size:16px;margin-top:14px}
+ .intro-copy .actions{margin-top:20px;gap:12px 18px}
+ .places{font-size:14px}
+ .intro-copy h1{font-size:clamp(42px,13.1vw,62px);margin-top:14px}
+}
+@media(max-width:395px){
+ .intro-copy .actions{gap:11px 16px}
+ .intro-copy .call{font-size:13px;gap:6px}
+ .intro-copy [data-button-06] .label{padding-inline:15px}
+}
+@media(max-width:360px){
+ .intro-copy .actions{flex-direction:column;gap:4px}
 }

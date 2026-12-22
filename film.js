@@ -2,127 +2,7 @@
 // Details Center Expand Scroll, adapted for native scrolling and the studio film.
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-function centerExpandScroll(scope = document) {
-  const sections = [...scope.querySelectorAll("[data-expand-scroll]:not([data-ready])")];
-  if (!sections.length) return () => {};
-  sections.forEach((section) => section.setAttribute("data-ready", ""));
-
-  // How far a line waits below (or leaves above) its clip box, in percent of its height.
-  const travel = 125;
-
-  // ScrollTrigger listens to the native scroll position. AIMS does not override scrolling.
-  let context;
-  let splits = [];
-  let width = window.innerWidth;
-  let timer;
-  let alive = true;
-
-  const build = () => {
-    sections.forEach((section) => {
-      const q = gsap.utils.selector(section);
-      const stage = q(".stage")[0];
-      const picture = q("[data-picture]")[0];
-
-      const [first, second] = q("[data-text]").map((text) => {
-        const split = SplitText.create(text, { type: "lines", mask: "lines", linesClass: "line" });
-        splits.push(split);
-        gsap.set(text, { visibility: "visible" });
-        return split;
-      });
-
-      // The side photos arrive low and catch up while the section scrolls in.
-      gsap.fromTo(
-        q("[data-rise]"),
-        { y: 160 },
-        {
-          y: 0,
-          ease: "none",
-          scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true },
-        },
-      );
-
-      // The middle photo drifts down and grows for the whole visit.
-      gsap.fromTo(
-        picture,
-        { scale: 1, y: () => stage.offsetHeight - picture.offsetHeight },
-        {
-          scale: 1.2,
-          y: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top-=100%",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-
-      // Everything that happens while the stage stays put. Durations are
-      // shares of that scroll distance, not seconds.
-      gsap
-        .timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: true },
-        })
-        .to(q("[data-center]"), { width: stage.offsetWidth, duration: 4 }, 0)
-
-        .fromTo(
-          first.lines,
-          { yPercent: travel },
-          { yPercent: 0, stagger: 0.15, duration: 1.5, ease: "power2.out" },
-          4,
-        )
-        .fromTo(
-          first.lines,
-          { yPercent: 0 },
-          { yPercent: -travel, duration: 0.8, ease: "power2.in", immediateRender: false },
-        )
-        .fromTo(
-          second.lines,
-          { yPercent: travel },
-          { yPercent: 0, stagger: 0.15, duration: 1.5, ease: "power2.out" },
-        )
-        .to({}, { duration: 0.5 });
-    });
-  };
-
-  // Line breaks depend on the final font and on the width, so the section is
-  // built once the fonts are in and rebuilt when the width changes.
-  const run = () => {
-    if (!alive) return;
-    context?.revert();
-    splits.forEach((split) => split.revert());
-    splits = [];
-    context = gsap.context(build);
-    ScrollTrigger.refresh();
-  };
-
-  const onResize = () => {
-    if (window.innerWidth === width) return;
-    width = window.innerWidth;
-    window.clearTimeout(timer);
-    timer = window.setTimeout(run, 150);
-  };
-
-  document.fonts.ready.then(run);
-  window.addEventListener("resize", onResize);
-
-  return () => {
-    alive = false;
-    window.clearTimeout(timer);
-    window.removeEventListener("resize", onResize);
-    context?.revert();
-    splits.forEach((split) => split.revert());
-
-    sections.forEach((section) => section.removeAttribute("data-ready"));
-  };
-}
-
 const preferences = gsap.matchMedia();
-preferences.add("(prefers-reduced-motion: no-preference)", () => centerExpandScroll());
-
 // Details Parallax Transition on the studio photograph into client stories.
 gsap.registerPlugin(ScrollTrigger);
 
@@ -367,7 +247,7 @@ preferences.add('(prefers-reduced-motion: no-preference) and (min-width: 769px)'
 // AIMS interpretation of Phive's paired letter layers and 21 TSI's scroll focus.
 document.fonts.ready.then(() => preferences.add('(prefers-reduced-motion: no-preference)', () => {
   const splits = [], layers = [];
-  if (scrollY < 10 && !location.hash) {
+  if (document.querySelector('.pulse')) {
     const originals=[], finals=[];
     document.querySelectorAll('.pulse').forEach(word=>{
       const copy=word.textContent;
@@ -382,11 +262,14 @@ document.fonts.ready.then(() => preferences.add('(prefers-reduced-motion: no-pre
       splits.push(a,b);
       originals.push(...a.chars); finals.push(...b.chars);
     });
-    gsap.timeline().fromTo(originals,{scaleY:1,transformOrigin:'bottom'},
+    gsap.timeline({scrollTrigger:{trigger:'.stories',start:'top 85%',once:true}}).fromTo(originals,{scaleY:1,transformOrigin:'bottom'},
       {scaleY:0,stagger:0.029,duration:.54,ease:'power2.inOut'},0)
       .fromTo(finals,{scaleY:0,transformOrigin:'top'},
       {scaleY:1,stagger:0.029,duration:.54,ease:'power2.inOut'},0);
   }
+  // A single continuous film leads straight into the service description.
+  gsap.fromTo('.studio-film video',{yPercent:-2},{yPercent:8,ease:'none',
+    scrollTrigger:{trigger:'.studio-film',start:'top top',end:'bottom top',scrub:true}});
   const frame=document.querySelector('.step figure');
   const lens=document.createElement('div');
   lens.className='focus-glass';

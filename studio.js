@@ -13,14 +13,9 @@ if ('IntersectionObserver' in window) {
   all('.section-head,.story-pair,.prices,.closer .wrap,.profile,.studio,.help-copy,.questions').forEach(el=>observer.observe(el));
 }
 const floating=one('[data-navigation-03]');
-const masthead=one('.liquid');
 function syncDock(){
-  const keepVisible = floating.dataset.open==='true';
-  const covered = masthead.getBoundingClientRect().bottom>8;
-  floating.classList.toggle('await-header',covered && !keepVisible);
+  floating.classList.toggle('await-header',floating.dataset.open!=='true');
 }
-window.addEventListener('scroll',syncDock,{passive:true});
-window.addEventListener('resize',syncDock,{passive:true});
 syncDock();
 const film = one('#treatment');
 if (film) {
