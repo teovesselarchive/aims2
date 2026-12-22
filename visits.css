@@ -182,7 +182,7 @@
 .vr-photo>div{background:var(--stone);border-radius:12px;isolation:isolate}
 .vr-photo img{opacity:0;transition:opacity .48s ease,transform .95s var(--ease);transform:scale(1.035)}
 .vr-photo img.active{opacity:1;transform:scale(1)}
-.vr-photo img[data-visit-photo=intro]{object-position:50% 75%}
+.vr-photo img[data-visit-photo=intro]{object-position:50% 48%}
 @media(max-width:800px){.vr-photo img[data-visit-photo=intro]{object-position:50% 35%}}
 .page-appointments .nav-actions .link{padding-inline:12px}
 .vr-team article>div{flex:1}
@@ -214,4 +214,14 @@
 @media(min-width:801px) and (prefers-reduced-motion:no-preference){
  .vr-photo>div{rotate:1.6deg;transition:rotate .75s var(--ease)}
  .vr-photo>div:has(.active[data-visit-photo=intro]){rotate:-1.5deg}
+}
+
+@media(max-width:820px),(pointer:coarse){
+ .visit-guide{animation:none}
+ .vr-options a:not(:focus-visible){color:var(--deep)}
+ .vr-options a:not(:focus-visible)::before{transform:scaleX(0)}
+ .vr-photo>div,.vr-photo>div:has(.active[data-visit-photo=intro]){rotate:none;transition:none}
+ .vr-photo img{transition:opacity .2s ease;transform:none}
+ .vr-online .button-04{width:100%}
+ [data-visit-panel]:not([data-visit-panel="start"],[hidden]){animation:none}
 }

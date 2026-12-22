@@ -53,6 +53,12 @@ SIZES.update({'lift.webp': (1086, 724), 'percussion.jpg': (1200, 2134),
               'neck-stretch.webp': (1120, 1400), 'neck-close.webp': (1600, 926), 'tool-glide.webp': (1280, 918)})
 
 
+SIZES.update({'intake.webp': (1420,1600), 'intake-sm.webp': (784,884),
+              'manual.webp': (1440,1330), 'manual-sm.webp': (850,786),
+              'reach.webp': (2160,1392), 'reach-sm.webp': (984,634),
+              'contact.webp': (1440,1380), 'shoulder.webp': (720,900), 'mobility.webp': (1600,1000)})
+
+
 def _photo(match):
     tag, name = match.group(), match.group(1)
     if name not in SIZES:
@@ -112,11 +118,13 @@ def _structured(data, route, title, desc, canonical, assets, html):
             '@type':'BlogPosting','@id':canonical+'#article','url':canonical,
             'mainEntityOfPage':{'@id':page['@id']},'headline':post['title'],
             'description':desc,'inLanguage':'en-US','datePublished':DATE,
-            'image':assets+'/img/'+post['photo'],'articleSection':post['category'],
+            'articleSection':post['category'],
             'author':{'@type':'Organization','@id':company['@id'],'name':company['name'],'url':site},
             'publisher':{'@id':company['@id']},
             'citation':[urljoin(site,uri) for _,uri in post['sources']]
         }
+        if post.get('photo'):
+            page['mainEntity']['image']=assets+'/img/'+post['photo']
     if route == 'faqs':
         # Only include answers actually present in the page's accordion.
         questions = [
@@ -150,9 +158,11 @@ def optimize(html, route):
     head = re.sub(r'<title>.*?</title>\n|<meta (?:name="description"|property="og:[^"]+")[^>]+>\n', '', head)
     title_attr, desc_attr = escape(title), escape(desc)
     post = POST_BY_PATH.get(route)
-    photo = post['photo'] if post else ('hands.webp' if route=='blog' else 'studio-wide.webp')
+    # A shared studio preview keeps text articles shareable without a placeholder in the article.
+    cover = INDEX[0] if route=='blog' else post
+    photo = cover['photo'] if cover and cover.get('photo') else 'studio-wide.webp'
     image_width, image_height=SIZES[photo]
-    image_alt=escape(post['alt'] if post else ('Hands-on sports massage at AIMS' if route=='blog' else 'Rodrigo working with a client at AIMS Sports Recovery'))
+    image_alt=escape(cover['alt'] if cover and cover.get('photo') else 'Rodrigo working with a client at AIMS Sports Recovery')
     metadata = f"""<title>{title_attr}</title>
 <meta name="description" content="{desc_attr}">
 <link rel="canonical" href="{canonical}">

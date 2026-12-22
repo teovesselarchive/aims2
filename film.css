@@ -70,7 +70,7 @@ body:has(#all-reviews[open]){overflow:hidden}
 .fallback{gap:8px 20px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 
 /* Separate interviews from the attributed Google review reader. */
-.proof{background:var(--cream) url(img/grain.svg);padding-block:var(--space)}
+.proof{background:var(--cream) url(img/paper-grain.webp);padding-block:var(--space)}
 .voices,.social-proof{display:grid;grid-template-columns:1fr 1fr;gap:clamp(13px,1.45vw,34px)}
 .voices{margin-top:clamp(24px,3vw,52px)}
 .interview{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.48;isolation:isolate;background:var(--deep);width:100%;min-width:0;text-align:left}
@@ -86,8 +86,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  .interview:hover .play-disc,.portrait .movie:hover .play-disc{scale:1.09;color:var(--deep);background:var(--cream)}
 }
 .interview:active .play-disc{scale:.92}
-.voices-print{padding-block:var(--space);position:relative;isolation:isolate;overflow:clip;background-image:url(img/grain.svg)}
-.voices-print:before{content:"";position:absolute;inset:0;background:url(img/strands.svg) no-repeat -11vw 95%/55% auto;opacity:.5;z-index:-1;mask-image:linear-gradient(25deg,#000,transparent 46%)}
+.voices-print{position:relative;isolation:isolate;overflow:clip}
 .social-proof{grid-template-columns:37% 1fr;gap:9%;align-items:start}
 .proof-title h2{max-width:9ch;margin-bottom:22px}
 .proof-title .score{flex-wrap:wrap}
@@ -95,7 +94,6 @@ body:has(#all-reviews[open]){overflow:hidden}
 @media(max-width:900px){
  .social-proof{grid-template-columns:1fr;gap:22px}
  .proof-title h2{max-width:none;margin-bottom:5px}
- .voices-print:before{background-size:95%;opacity:.25}
  .interview{aspect-ratio:1.13}
 }
 @media(max-width:650px){
@@ -110,7 +108,7 @@ body:has(#all-reviews[open]){overflow:hidden}
  position:relative;overflow:clip;background:radial-gradient(ellipse at 70% 0%,#235840,transparent 68%),linear-gradient(164deg,var(--deep) 43%,#071e15);
  scroll-margin-top:-34px
 }
-.process::before,.process::after{content:"";position:absolute;inset:0;background:url(img/grain.svg);pointer-events:none;z-index:-1}
+.process::before,.process::after{content:"";position:absolute;inset:0;background:url(img/paper-grain.webp);pointer-events:none;z-index:-1}
 .process::after{
  left:32%;top:-12%;bottom:auto;aspect-ratio:1.4;background:url(img/anatomy.svg) center/contain no-repeat;
  opacity:.34;rotate:-9deg;mask-image:linear-gradient(110deg,transparent 8%,black 40%,black 72%,transparent)
@@ -148,22 +146,36 @@ body:has(#all-reviews[open]){overflow:hidden}
  .moment h3 span{font-size:70px}
  .moment p{font-size:15px}
 }
-@media(max-width:760px){
- .first{display:flex;flex-direction:column;align-items:start;gap:36px}
- .first h2{font-size:clamp(41px,11.6vw,65px)}
- .first .actions{align-self:start;margin:0}
- .moments{display:flex;flex-direction:column;gap:42px}
- .moment{width:94%}
- .moment:nth-child(2){width:84%;align-self:flex-end;padding:0}
- .moment:nth-child(3){margin-top:0;width:87%}
- .moment .take{aspect-ratio:1.18}
- .moment:nth-child(2) .take{aspect-ratio:1.34}
- .moment:nth-child(3) .take{aspect-ratio:.96}
- .moment:nth-child(3) .take :is(img,video){object-position:72% 49%}
- .moment h3{font-size:clamp(27px,6.8vw,40px)}
- .moment h3 span{font-size:clamp(74px,19vw,100px)}
- .moment p{font-size:16px}
- .process::after{top:-1%;left:25%;right:-45%;opacity:.3}
+/* A single still and its explanation stay side by side on a phone. */
+@media(max-width:820px),(any-pointer:coarse),(prefers-reduced-motion:reduce){
+ .moment .take video{display:none}
+ .moment .take img{object-position:center}
+}
+@media(max-width:820px){
+ .first{display:block}
+ .first h2{font-size:clamp(34px,9vw,52px);letter-spacing:-.06em}
+ .first h2 span{display:inline;white-space:nowrap;font-weight:480}
+ .first .actions{display:flex;margin:4px 0 0}
+ .first .actions a{width:100%}
+ .moments{display:block;margin-top:24px}
+ .moment,.moment:nth-child(2),.moment:nth-child(3){
+  display:grid;grid-template-columns:clamp(86px,28vw,162px) 1fr;column-gap:clamp(15px,4.5vw,28px);
+  align-content:center;align-items:center;padding:19px 0;margin:0;border-top:1px solid var(--line)
+ }
+ .moment .take,.moment:nth-child(2) .take,.moment:nth-child(3) .take{
+  aspect-ratio:.88;grid-row:1/3;box-shadow:none;border-radius:8px
+ }
+ .take::after{display:none}
+ .moment h3{display:block;font-size:clamp(22px,5.6vw,28px);align-self:end;padding:0 0 7px}
+ .moment h3 span,.process::after{display:none}
+ .moment p{font-size:clamp(15px,3vw,18px);line-height:1.42;align-self:start;text-wrap:pretty}
+ .process{background:var(--deep)}
+ .process::before{background-image:none}
+ .process,.page-home #pricing,#treatments,#google-reviews,#stories{scroll-margin-top:0}
+}
+@media(max-width:360px){
+ .first h2{font-size:30px}
+ .moment,.moment:nth-child(2),.moment:nth-child(3){column-gap:13px;grid-template-columns:26vw 1fr}
 }
 
 /* Short treatment lists. The summary and explanation stay together. */
@@ -201,7 +213,8 @@ body:has(#all-reviews[open]){overflow:hidden}
 .concerns summary{padding:1em 0}
 .concerns details p{max-width:52ch;font-size:clamp(15px,1.1vw,20px);line-height:1.54}
 .photo-team{position:relative;display:flex;align-items:end;justify-content:start;overflow:hidden;background:var(--stone);padding:5%;border-radius:16px;min-width:0;width:100%;align-self:stretch}
-.photo-team img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover}
+.photo-team picture{display:contents}
+.photo-team img{object-position:64% 46%;position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover}
 @media(max-width:820px){
  .help{display:block}
  .photo-team{aspect-ratio:1.5;margin-top:22px}
@@ -251,30 +264,28 @@ body:has(#all-reviews[open]){overflow:hidden}
  .film-places a{text-shadow:0 1px 5px #0008}
 }
 
-/* Adjacent panels travel at slightly different speeds with native scroll. */
+/* Isolate moving content from the page background. */
 .page-home main,.page-home main>section{position:relative}
 .page-home main{isolation:isolate}
-#pricing,.closer{background:var(--cream) url(img/grain.svg)}
-#pricing{background-color:var(--stone)}
 #pricing,#faq,.closer,.process{isolation:isolate}
 .rule{width:100%;height:1px;background:var(--line);transform-origin:left}
 .rule.drawn{animation:line-draw 1s cubic-bezier(.645,.045,.355,1) both}
 @keyframes line-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* Session pricing */
-.page-home #pricing{background:var(--cream) url(img/grain.svg)}
+.page-home #pricing{background:var(--cream) url(img/paper-grain.webp)}
 .new-rate{position:relative;isolation:isolate;overflow:clip;background:#092319}
 .new-rate::after{display:none}
 .price-scene,.price-scene::after,.price-scene img{position:absolute;inset:0;height:100%;width:100%}
 .price-scene{z-index:-1;overflow:hidden}
-.price-scene img{width:78%;left:22%;object-position:58% 47%;object-fit:cover}
-.price-scene::after{content:"";background:linear-gradient(90deg,#092319 22%,#092319ef 29%,#09231966 50%,transparent 70%),linear-gradient(0deg,#0519108f,transparent 40%)}
+.price-scene img{width:78%;left:22%;object-position:50% 46%;object-fit:cover}
+.price-scene::after{content:"";background:linear-gradient(90deg,#092319 22%,#092319e6 30%,#09231952 46%,transparent 60%)}
 .new-rate .wrap{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:clamp(90px,9vw,178px) 0 clamp(116px,10vw,206px);min-height:min(56vw,960px)}
 #rates-title{font-size:clamp(16px,1.2vw,21px);color:var(--sage);font-weight:580;letter-spacing:-.022em;margin-bottom:1.45em;line-height:1.26}
 .new-rate h3{font-weight:500;font-size:clamp(29px,3.2vw,67px)}
 .rate-amount{margin:clamp(24px,2vw,50px) 0 13px}
 .rate-amount strong{font:400 clamp(126px,12vw,230px)/.86 var(--display);letter-spacing:-.03em}
 .new-rate p{margin-bottom:1.75em;max-width:min(35ch,39vw);font-size:clamp(17px,1.35vw,25px);line-height:1.45;text-wrap:pretty}
-.followup{position:relative;isolation:isolate;margin-top:-58px;clip-path:inset(-68px 0 0);background:var(--cream) url(img/grain.svg);border-radius:32px 32px 0 0;padding:clamp(38px,4.4vw,86px) 0;box-shadow:0 -12px 34px #02100b22}
+.followup{position:relative;isolation:isolate;margin-top:-58px;clip-path:inset(-68px 0 0);background:var(--cream) url(img/paper-grain.webp);border-radius:32px 32px 0 0;padding:clamp(38px,4.4vw,86px) 0;box-shadow:0 -12px 34px #02100b22}
 .return-rate,.return-prices,.return-prices>div{display:flex;align-items:center;gap:24px;justify-content:space-between}
 .return-prices{margin:0;gap:clamp(30px,6vw,120px)}
 .return-prices>div{display:grid;gap:0}
@@ -289,8 +300,8 @@ body:has(#all-reviews[open]){overflow:hidden}
  .new-rate .wrap{padding:72px 0 98px}
 }
 @media(max-width:660px){
- .price-scene img{width:100%;inset:0;height:clamp(335px,92vw,520px);object-position:56% 43%}
- .price-scene::after{height:clamp(336px,92vw + 1px,521px);background:linear-gradient(transparent 49%,#092319a8 74%,#092319 99%)}
+ .price-scene img{width:100%;inset:0;height:clamp(335px,92vw,520px);object-position:50% 40%}
+ .price-scene::after{height:clamp(336px,92vw + 1px,521px);background:linear-gradient(transparent 42%,#092319b8 73%,#092319 99%)}
  .new-rate .wrap{padding:clamp(232px,64vw,354px) 0 84px}
  #rates-title{margin-bottom:.8em;color:var(--cream)}
  .new-rate h3{font-size:clamp(24px,7vw,34px)}
@@ -305,3 +316,36 @@ body:has(#all-reviews[open]){overflow:hidden}
 }
 #treatments,#google-reviews{scroll-margin-top:-32px}
 @media(max-width:767px){#treatments,#google-reviews{scroll-margin-top:-22px}}
+
+@media(max-width:820px){
+ .page-home #treatments,.page-home #google-reviews,.page-home .process,.page-home #pricing,.page-home #stories{scroll-margin-top:0}
+ .film-foot{display:none}
+ .help .concerns{margin:20px 0 8px}
+ .help .concerns summary{font-size:17px;padding-block:16px}
+ .help .section-head,.help h2{letter-spacing:-.05em}
+ .quote[aria-hidden]{transition:opacity .26s ease .11s,visibility 0s .1s}
+ .quote[aria-hidden=true]{transform:none;transition:opacity .14s ease,visibility 0s .14s}
+ .new-rate .wrap{padding-bottom:80px}
+}
+
+@media(max-width:820px){
+ .treatment-list{display:block}
+ .method-family{border-top:1px solid var(--line)}
+ .method-family:last-child{border-bottom:1px solid var(--line)}
+ .method-family h3{margin:0}
+ .method-family h3 button{
+  font-size:18px;font-weight:560;letter-spacing:-.03em;display:flex;width:100%;
+  justify-content:space-between;align-items:center;padding:18px 0;text-align:left;gap:12px
+ }
+ .method-family h3 button .ic{width:19px;height:19px;transform:rotate(90deg);transition:transform .22s var(--ease)}
+ .method-family h3 button[aria-expanded=true]{color:var(--primary)}
+ .method-family h3 button[aria-expanded=true] .ic{transform:rotate(-90deg)}
+ .method-family>div{padding-left:15px}
+ .extra-note{padding-bottom:17px;margin:0}
+ .method-intro p{font-size:16px}
+ .method-intro{margin-bottom:22px}
+ .method:first-child{border-top:1px solid var(--line)}
+ .methods{padding-block:44px}
+ .methods .method-intro h2,.help h2{font-size:clamp(31px,8.5vw,48px)}
+ .method p,.concerns details p{font-size:16px}
+}

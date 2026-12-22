@@ -77,9 +77,9 @@ def check(folder,live):
             assert 'Our treatments' in page.html and 'Read more reviews' in page.html
             assert len(page.find('button',**{'class':'turn'}))==2
             assert not page.find('span',**{'class':'counter'})
-            wide=next(s['data-wide-motion'] for s in scripts if 'data-wide-motion' in s)
-            for asset in wide.split():
-                assert (folder/urlsplit(asset).path).is_file()
+            assert not any('data-wide-motion' in tag for tag in scripts)
+            for name in ['intake','manual','reach']:
+                assert f'src="img/{name}.webp"' in page.html and f'srcset="img/{name}-sm.webp"' in page.html
         if url==SITE+'appointments/':
             returning=[a['href'] for a in page.find('a') if 'data-return-booking' in a]
             assert returning==['https://aimssportsrecovery.as.me/schedule/35fb547c']
@@ -105,6 +105,11 @@ def check(folder,live):
         entity=graphs[1].get('mainEntity',{})
         if isinstance(entity,dict) and entity.get('@type')=='BlogPosting':
             articles+=1
+            post=next(post for post in POSTS if url==SITE+post['path']+'/')
+            assert bool(post.get('photo'))==('image' in entity)==('class="wrap post-frame"' in page.html)
+            if post.get('photo'):
+                assert entity['image'].endswith('/img/'+post['photo']) and f'src="img/{post["photo"]}"' in page.html
+            assert 'class="story-crop"' not in page.html
             assert entity['url']==url and entity['author']['name']==company['name']
             assert len(graphs[1]['breadcrumb']['itemListElement'])==3
             assert entity['citation']

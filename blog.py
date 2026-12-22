@@ -12,39 +12,27 @@ from blog_care import ARTICLES as care
 
 DATE = "2026-12-22"
 POSTS = [comparison[0],everyday[1],local[0],comparison[1],everyday[0],local[1]] + visiting + sport + care
-PHOTOS = [
- ('hands.webp','Two-handed pressure during a sports massage at AIMS','50% 51%'),
- ('neck-support.webp','Neck work in the Elk Grove studio','50% 79%'),
- ('listen.webp','Oscar discussing a session with a client','60% 48%'),
- ('studio-wide.webp','Rodrigo working on a client’s leg at AIMS','65% 57%'),
- ('consultation.webp','Oscar and a client talking about movement goals','49% 50%'),
- ('lift.webp','A therapist assessing a client’s shoulder movement','65% 39%'),
- ('neck-close.webp','A therapist supporting a client’s neck during massage','52% 52%'),
- ('pressure.webp','AIMS therapist applying pressure at the shoulder','56% 56%'),
- ('consult.webp','A client and therapist discussing the session in the studio','50% 48%'),
- ('exercise.webp','A client practicing a standing stretch beside the massage table','62% 47%'),
- ('calf.webp','A therapist working with a client’s lower leg in Elk Grove','50% 50%'),
- ('poster.webp','Oscar checking a client’s shoulder movement','53% 55%'),
- ('tool-glide.webp','A therapist treating a client’s upper back at AIMS','50% 55%'),
- ('scraping.webp','Instrument-assisted work on a client’s back','49% 61%'),
- ('tape.webp','A therapist applying sports tape to a client’s leg','50% 58%'),
- ('assessment.webp','Reviewing the assessment together at AIMS','48% 50%'),
- ('neck-stretch.webp','An assisted neck stretch in the Elk Grove studio','52% 79%'),
- ('hands.webp','A therapist using both hands during a massage','50% 47%')
-]
+# Only include a photograph when the studio footage illustrates the subject.
+PHOTOS = {
+ 'sports-massage-vs-deep-tissue':('contact.webp','Hands applying pressure during sports massage at AIMS','55% 52%'),
+ 'first-sports-massage':('consultation.webp','Oscar and a client discussing movement goals at a first visit','50% 33%'),
+ 'sports-massage-tight-calves-running':('manual.webp','An AIMS therapist working on a client’s calf','50% 49%'),
+ 'assisted-stretching-vs-sports-massage':('mobility.webp','A therapist guiding a client’s arm through a supported stretch','55% 48%')
+}
 TOPICS = {'Booking':(2,4,5,8,9), 'Training':(3,10,11,12,13),
           'Daily life':(1,14), 'Treatments':(0,6,7,15,16,17)}
 ORDER = (0,10,14,2,7,11,9,15,1,3,8,12,16,4,13,17,5,6)
 assert sorted(ORDER)==sorted(i for group in TOPICS.values() for i in group)==list(range(len(POSTS)))
-assert len(POSTS)==len(PHOTOS)
+assert set(PHOTOS)<={post['slug'] for post in POSTS}
 for topic,indices in TOPICS.items():
     for i in indices:
         POSTS[i]['topic']=topic
 
 POST_BY_PATH = {}
-for p,(filename,alt,focus) in zip(POSTS,PHOTOS):
+for p in POSTS:
     p['path']='blog/'+p['slug']
-    p['photo'],p['alt'],p['focus']=filename,alt,focus
+    if p['slug'] in PHOTOS:
+        p['photo'],p['alt'],p['focus']=PHOTOS[p['slug']]
     count=sum(len(para.split()) for _,paras in p['sections'] for para in paras)
     p['minutes']=max(1,math.ceil(count/200))
     POST_BY_PATH[p['path']]=p
@@ -57,17 +45,16 @@ def photo(post,priority=False,decorative=False):
     alt='' if decorative else escape(post['alt'])
     return f"""<img src="img/{post['photo']}" alt="{alt}" style="object-position:{post['focus']}" {load} decoding="async">"""
 
-def card(post,tag='h2',priority=False):
+def card(post,icon,tag='h2'):
     return f"""<a class="story-link" data-topic="{post['topic']}" href="{post['path']}/">
-     <div class="story-crop">{photo(post,priority,True)}</div>
      <div><span class="story-kicker">{escape(post['category'])} <span>· {post['minutes']} min read</span></span>
-     <{tag}>{escape(post['title'])}</{tag}></div></a>"""
+     <{tag}>{escape(post['title'])}</{tag}></div>{icon('right')}</a>"""
 
 def journal(icon):
     return f"""<section class="wrap journal" aria-labelledby="journal-title">
      <div class="journal-top"><h2 id="journal-title">From the blog</h2>
       <a class="link" href="blog/">All articles {icon('arrow')}</a></div>
-     <div class="story-row">{''.join(card(p,'h3') for p in INDEX[:3])}</div>
+     <div class="story-row">{''.join(card(p,icon,'h3') for p in INDEX[:3])}</div>
     </section>"""
 
 def inline(p,words):
@@ -90,13 +77,14 @@ def article(p,intro,icon,button,book):
              (0,7),(17,4),(2,5),(4,7),(3,12),(12,13),
              (11,3),(16,11),(1,4),(5,4),(13,0),(7,1)][idx]
     returning = idx==8
+    frame = f'<div class="wrap post-frame">{photo(p,True)}</div>' if p.get('photo') else ""
     return f"""<article class="post">
     <header class="post-title wrap">
      <a class="link journal-back" href="blog/">{icon('right')} Sports massage blog</a>
      <h1>{escape(p['title'])}</h1>
      <p class="post-byline">AIMS Sports Recovery <span>·</span> <time datetime="{DATE}">Dec 22, 2026</time> <span>· {p["minutes"]} min read</span></p>
     </header>
-    <div class="wrap post-frame">{photo(p,True)}</div>
+    {frame}
     <div class="post-copy wrap">
      <p class="post-lead">{inline(p,p['deck'])}</p>
      {''.join(paragraphs)}
@@ -110,7 +98,7 @@ def article(p,intro,icon,button,book):
     </article>
     <section class="wrap journal more-reading">
      <div class="journal-top"><h2>Keep reading</h2><a class="link" href="blog/">All articles {icon('arrow')}</a></div>
-     <div class="story-row">{''.join(card(POSTS[i],'h3') for i in related)}</div>
+     <div class="story-row">{''.join(card(POSTS[i],icon,'h3') for i in related)}</div>
     </section>"""
 
 def render_blog(write, intro, icon, button, book):
@@ -131,7 +119,7 @@ def render_blog(write, intro, icon, button, book):
       <h2>{escape(lead['title'])}</h2><p>{escape(lead['deck'])}</p>
       <span class="link">Read article {icon('arrow')}</span></div>
      </a>
-     <div class="story-row">{''.join(card(p) for p in INDEX[1:])}</div>
+     <div class="story-row">{''.join(card(p,icon) for p in INDEX[1:])}</div>
     </section>""")
     for path,p in POST_BY_PATH.items():
         write(path,article(p,intro,icon,button,book))

@@ -43,8 +43,9 @@
     touching || carousel.querySelector(':focus-visible') || !!one('dialog[open]');
   function scheduleReview(){
     clearTimeout(rotation);
-    reader.setAttribute('aria-live',paused()?'polite':'off');
-    if (paused() || quotes.length<2) return;
+    const hold=paused();
+    reader.setAttribute('aria-live',hold?'polite':'off');
+    if (hold || quotes.length<2) return;
     rotation=setTimeout(()=>{ if(!paused()) turn(1); },6000);
   }
   function turn(direction){
@@ -89,60 +90,116 @@
     },{threshold:[0,.25]}).observe(carousel);
   }else{inFrame=true;scheduleReview()}
 
-  // First visit. The whole story is readable from the first paint.
-  // Only run one shot at a time and leave each poster in place on slow connections.
-  const takes=all('.take video'), inView=new Set();
-  let current=null;
-  function playVisible(index=0) {
-    const stop=motionPaused() || document.hidden || economyMode();
-    if(!stop && current && inView.has(current))return;
-    let active=null;
-    if(!stop){
-      for(let k=0;k<takes.length;k++){
-        const candidate=takes[(k+index)%takes.length];
-        if(inView.has(candidate) && !candidate.error){active=candidate;break}
-      }
+  // First visit. Touch devices only use the matching picture for each step.
+  // Install video observers and listeners only on eligible desktop layouts.
+  if(!navigator.maxTouchPoints && 'IntersectionObserver' in window){
+    const desktop=matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    const coarse=matchMedia('(any-pointer:coarse)');
+    const eligible=()=>desktop.matches && !coarse.matches && !economyMode();
+    let cleanup;
+    function configure(){
+      if(!eligible()){
+        cleanup?.();
+        cleanup=null;
+      }else if(!cleanup)cleanup=watchSteps();
     }
-    if(current && current!==active){
-      current.pause();
-      current.classList.remove('playing');
-    }
-    current=active;
-    if(!active)return;
-    if(!active.hasAttribute('src')) active.src=active.dataset.loop;
-    active.muted=true;
-    active.play().catch(()=>{ if(active===current)active.classList.remove('playing') });
-  }
-  if('IntersectionObserver' in window){
-    const frames=new IntersectionObserver(entries=>{
-      for(const {target,isIntersecting,intersectionRatio} of entries){
-        if(isIntersecting)target.closest('.moment').classList.add('arrived');
-        if(intersectionRatio>.3)inView.add(target);
-        else inView.delete(target);
+    function watchSteps(){
+      const takes=all('.take video');
+      const visible=new Set(), controller=new AbortController();
+      const {signal}=controller;
+      let current=null;
+      function sync(index=0){
+        if(signal.aborted)return;
+        // Only cards with most of their footage in view participate in the
+        // loop. A lone visible card repeats until another enters the frame.
+        let next=null;
+        if(eligible() && !mediaBlocked()){
+          if(current && visible.has(current) && !current.error)return;
+          for(let k=0;k<takes.length;k++){
+            const take=takes[(k+index)%takes.length];
+            if(visible.has(take) && !take.error){next=take;break}
+          }
+        }
+        if(current){
+          current.pause();
+          if(current!==next)current.classList.remove('playing');
+        }
+        current=next;
+        if(!next)return;
+        next.muted=true;
+        if(!next.hasAttribute('src'))next.src=next.dataset.loop;
+        next.play().catch(()=>{if(current===next)next.classList.remove('playing')});
       }
-      playVisible();
-    },{threshold:[0,.31,.65]});
-    takes.forEach((take,i)=>{
-      frames.observe(take);
-      take.addEventListener('playing',()=>{if(current===take)take.classList.add('playing')});
-      for(const event of ['ended','error'])take.addEventListener(event,()=>{
-        if(current!==take)return;
-        current=null;
-        if(inView.size>1||event==='error')take.classList.remove('playing');
-        playVisible(i+1);
+      const frames=new IntersectionObserver(entries=>{
+        if(signal.aborted)return;
+        for(const {target,isIntersecting,intersectionRatio} of entries){
+          if(isIntersecting && !motionPaused())target.closest('.moment').classList.add('arrived');
+          if(intersectionRatio>=.5)visible.add(target);
+          else visible.delete(target);
+        }
+        sync();
+      },{threshold:[0,.5]});
+      takes.forEach((take,i)=>{
+        frames.observe(take);
+        take.addEventListener('playing',()=>{if(current===take)take.classList.add('playing')},{signal});
+        for(const event of ['ended','error'])take.addEventListener(event,()=>{
+          if(current!==take)return;
+          if(event==='error')visible.delete(take);
+          current=null;
+          if(visible.size!==1 || event==='error')take.classList.remove('playing');
+          sync(i+1);
+        },{signal});
       });
-    });
-    navigator.connection?.addEventListener?.('change',()=>playVisible());
-    document.addEventListener('visibilitychange',()=>playVisible());
-    document.addEventListener('aimsmotion',()=>playVisible());
-    motion.addEventListener('change',()=>playVisible());
+      for(const name of ['visibilitychange','aimsmotion','aimsvisibility']){
+        document.addEventListener(name,()=>sync(),{signal});
+      }
+      return ()=>{
+        frames.disconnect();
+        controller.abort();
+        for(const take of takes){
+          if(!take.hasAttribute('src'))continue;
+          take.pause();
+          take.classList.remove('playing');
+          take.removeAttribute('src');
+          take.load();
+        }
+      };
+    }
+    desktop.addEventListener('change',configure);
+    coarse.addEventListener('change',configure);
+    navigator.connection?.addEventListener?.('change',configure);
+    configure();
   }
+
+  // Keep all methods accessible in the absence of JS. On phones use grouped disclosures.
+  const smallGuide=matchMedia('(max-width:820px)');
+  const families=all('.method-family').map(node=>{
+    const title=one('h3 span',node);
+    const button=one('h3 button',node);
+    const list=document.getElementById(button.getAttribute('aria-controls'));
+    function show(open){
+      list.hidden=!open;
+      button.setAttribute('aria-expanded',String(open));
+    }
+    button.addEventListener('click',()=>show(list.hidden));
+    return {title,button,list,show};
+  });
+  function fitGuide(){
+    families.forEach(({title,button,list,show})=>{
+      title.hidden=smallGuide.matches;
+      button.hidden=!smallGuide.matches;
+      show(!smallGuide.matches || !!one('details[open]',list));
+    });
+  }
+  smallGuide.addEventListener('change',fitGuide);
+  fitGuide();
 
   // Ticker links still land on the specific treatment, even from another page.
   function showTreatment(){
     if(!location.hash.startsWith('#tech-'))return;
     const target=document.getElementById(location.hash.slice(1));
     if(!target?.matches('#treatments details.method'))return;
+    families.find(f=>f.list.contains(target))?.show(true);
     target.open=true;
     one('summary',target).focus({preventScroll:true});
     target.scrollIntoView({block:'start',behavior:'instant'});
@@ -156,101 +213,42 @@
   });
   window.addEventListener('hashchange',showTreatment);
   if(location.hash.startsWith('#tech-'))document.fonts.ready.then(()=>requestAnimationFrame(showTreatment));
-  // Keep the phone layout light. Load only wide-screen parallax dependencies
-  // in execution order, without delaying booking, videos or reviews.
-  const wide=matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)');
-  const scripts=document.currentScript.dataset.wideMotion.split(' ');
-  let startedWide=false;
-  function enableWide(){
-    if(!wide.matches||startedWide||economyMode())return;
-    startedWide=true;
-    Promise.all(scripts.map(url=>new Promise(resolve=>{
-      const s=document.createElement('script');
-      s.async=false;s.src=url;s.onload=s.onerror=resolve;document.head.appendChild(s);
-    }))).then(animateWide);
-  }
-  wide.addEventListener('change',enableWide);
-  enableWide();
-  function animateWide(){
-    if(!window.gsap || !window.ScrollTrigger)return;
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.matchMedia().add(wide.media,()=>{
-      // Spyker Cars' native-scroll frame recession, with the rounded crop
-      // from Scout Motors. The hero keeps its full height in document flow.
-      gsap.fromTo('#treatment',{yPercent:0},{yPercent:16,ease:'none',
-        scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.15}});
-      gsap.fromTo('.opening',{scale:1,borderRadius:0},{scale:.8,borderRadius:24,
-        ease:'none',transformOrigin:'center center',
-        scrollTrigger:{trigger:'.opening',start:'40% top',end:'bottom top',scrub:.15}});
-      all('.interview').forEach((shot,i)=>{
-        gsap.fromTo(shot,{yPercent:i?9:4},{yPercent:i?-6:-2,ease:'none',
-          scrollTrigger:{trigger:shot,start:'top bottom',end:'bottom top',scrub:true}});
-      });
-      gsap.fromTo('.detail-shot',{yPercent:10},{yPercent:-9,ease:'none',
-        scrollTrigger:{trigger:'.help',start:'top bottom',end:'bottom top',scrub:true}});
-      gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
-      // Let the pricing scene widen within natural scroll. The cream sheet
-      // arrives over the photo independently, with both links in normal flow.
-      const price=gsap.timeline({defaults:{ease:'none'},
-        scrollTrigger:{trigger:'.new-rate',start:'top bottom',end:'top 48%',scrub:.18}});
-      price.fromTo('.new-rate',{clipPath:'inset(0% 8% 0% 8% round 24px)'},
-        {clipPath:'inset(0% 0% 0% 0% round 0px)'},0)
-        .fromTo('.price-scene img',{scale:1.09},{scale:1},0);
-      gsap.fromTo('.followup',{y:26},{y:0,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
-      gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
-      gsap.fromTo('.last-frame img',{scale:1.1},{scale:1,ease:'none',
-        scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center center',scrub:.25}});
-      gsap.from('.closer .wrap > *',{opacity:.3,y:26,duration:.82,stagger:.095,ease:'power3.out',
-        clearProps:'opacity,transform',scrollTrigger:{trigger:'.closer h2',start:'top 96%',once:true}});
-    });
-    document.fonts.ready.then(()=>{
-      gsap.matchMedia().add(wide.media,()=>{
-      // The Rejouice pricing title and line reveals, retimed for short AIMS headings.
-      if(window.SplitText){
-        all('#rates-title,.faq-heading h2').forEach(title=>{
-          if(title.getBoundingClientRect().bottom<0)return;
-          const split=SplitText.create(title,{type:'lines,chars',linesClass:'rate-line',charsClass:'rate-char',mask:'lines'});
-          const timeline=gsap.timeline({
-            defaults:{ease:'expo.out',duration:1.05},
-            scrollTrigger:{trigger:title,start:'top 92%',once:true},
-            onComplete:()=>split.revert()
-          });
-          timeline.set(split.chars,{rotateX:90,rotateY:-5,yPercent:100,transformOrigin:'bottom'})
-            .to(split.chars,{rotateX:0,rotateY:0,stagger:.024},0)
-            .to(split.chars,{yPercent:0,stagger:.016},0);
-        });
-      }
-
-      });
-      ScrollTrigger.refresh();
-    });
-    gsap.matchMedia().add(wide.media,sectionTransition01);
-    if('ResizeObserver' in window){
-      let scheduled;
-      const resize=new ResizeObserver(()=>{
-        if(!wide.matches)return;
-        clearTimeout(scheduled);
-        scheduled=setTimeout(()=>ScrollTrigger.refresh(),140);
-      });
-      all('.concerns,.accordion,.methods,.social-proof,.process').forEach(el=>resize.observe(el));
+  // Native view timelines keep the desktop depth effects tied to scroll.
+  // Only move layers. No per-frame geometry reads, clip paths or image zooms.
+  if (!('ViewTimeline' in window) || !Element.prototype.animate) return;
+  const wide=matchMedia('(min-width:821px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const effects=[];
+  function setDepth(){
+    const enabled=wide.matches && !motionPaused() && !economyMode();
+    if(!enabled){
+      for(const effect of effects)effect.cancel();
+      effects.length=0;
+      return;
     }
-  }
-
-  // Details Parallax Transition. AIMS uses adjacent parallax sections
-  // with no overlay or pinned scrolling.
-  function sectionTransition01() {
-    all('[data-st-01="parallax"]').forEach(section=>{
-      const nextSection=section.nextElementSibling;
-      if(!nextSection)return;
-      const scrollTrigger={
-        trigger:nextSection,
-        start:'top bottom',
-        end:'top top',
-        scrub:true,
-        invalidateOnRefresh:true
-      };
-      gsap.fromTo(section,{y:0},{y:Number(section.dataset.stY),ease:'none',force3D:true,scrollTrigger});
+    if(effects.length)return;
+    function move(element,subject,from,to,rangeStart='cover 0%',rangeEnd='cover 100%'){
+      if(!element || !subject)return;
+      effects.push(element.animate(
+        {transform:[from,to]},
+        {timeline:new ViewTimeline({subject,inset:'0px'}),rangeStart,rangeEnd,duration:'auto',fill:'both'}
+      ));
+    }
+    const hero=one('.opening');
+    move(hero,hero,'scale(1)','scale(.92)','exit 38%','exit 100%');
+    move(film,hero,'translateY(0)','translateY(10%)','exit 0%','exit 100%');
+    all('.interview').forEach((card,i)=>{
+      move(card,card,i?'translateY(6%)':'translateY(3%)',i?'translateY(-4%)':'translateY(-2%)');
     });
+    move(one('.detail-shot'),one('.help'),'translateY(7%)','translateY(-6%)');
+    move(one('.photo-team img'),one('.photo-team'),'translateY(-3%)','translateY(3%)');
+    const price=one('.new-rate');
+    move(price,price,'scale(.95)','scale(1)','entry 0%','entry 65%');
+    const follow=one('.followup');
+    move(follow,follow,'translateY(20px)','translateY(0)','entry 0%','entry 70%');
   }
+  wide.addEventListener('change',setDepth);
+  document.addEventListener('aimsmotion',setDepth);
+  navigator.connection?.addEventListener?.('change',setDepth);
+  setDepth();
 })();

@@ -60,8 +60,9 @@ def icon(i):
 def tel(n):
     return f'<a href="tel:+1{n}">({n[:3]}) {n[3:6]}-{n[6:]}</a>'
 def button(label='Book a session',href='appointments/',cls='',ic=''):
+    mark = icon('calendar') if not ic and (href.startswith('appointments/') or href==BOOK) else ''
     return f'''<a class="button-04 button-01 {cls}" href="{href}">
-      <span class="button-label" data-btn-01="stagger">{label}</span>{icon(ic) if ic else ""}
+      {mark}<span class="button-label" data-btn-01="stagger">{label}</span>{icon(ic) if ic else ""}
     </a>'''
 def call(label='Free 10-minute call'):
     return f'<a class="call" href="{CALL}">{icon("phone")}<span>{label}</span></a>'
@@ -89,7 +90,8 @@ def announcement():
     def items(a,b):
         return ''.join(f'<a class="service" href="./#tech-{key}">{escape(name)}</a>' for key,name,_ in TREATMENTS[a:b])
     return f"""
-<div class="announce" role="region" aria-label="Treatments, Google rating and first visits">
+<div class="announce" role="region" aria-label="Studio information">
+ <a class="phone-locations" href="locations/">{icon('pin')} Elk Grove &amp; Sacramento</a>
  <div class="ribbon-window"><div class="ribbon">
  <div class="ribbon-part">
    {items(0,3)}
@@ -171,10 +173,6 @@ def write(route,main):
         js+=['blog']
     relative='../'*len(Path(route).parts) if route else './'
     assets='\n'.join([f'<link rel="stylesheet" href="{asset(src+".css")}">' for src in css] + [f'<script defer src="{asset(src+".js")}"></script>' for src in js])
-    if not route:
-        # These libraries only power the wide-layout motion. The mobile menu is native.
-        wide=' '.join(asset('vendor/'+name+'.min.js') for name in ('gsap','ScrollTrigger','SplitText'))
-        assets=assets.replace('defer src="film.js',f'defer data-wide-motion="{wide}" src="film.js')
     html=f"""<!doctype html>
 <html lang="en">
 <head>
@@ -223,7 +221,10 @@ def questions(faq):
     return '<div class="accordion questions"><div class="list">'+''.join(rows)+'</div></div>'
 def close_section():
     return f"""<section class="closer dark">
-    <div class="last-frame" aria-hidden="true"><img src="img/studio-wide.webp" alt="" loading="lazy" decoding="async"></div>
+    <picture class="last-frame" aria-hidden="true">
+      <source media="(max-width:780px)" srcset="img/reach-sm.webp" width="984" height="634">
+      <img src="img/reach.webp" alt="" loading="lazy" decoding="async">
+    </picture>
     <div class="wrap">
      <h2>Get back to <span>moving.</span></h2>
      <p>Start with a 90-minute session in Elk&nbsp;Grove or Sacramento.</p>
@@ -241,20 +242,22 @@ quotes=''.join(f"""<figure class="quote" {'hidden' if i else ''}>
   <figcaption>{escape(name)} <span>Google review</span></figcaption></figure>""" for i,(name,q) in enumerate(REVIEWS))
 
 steps=[
- ('assess','Assess','Show us what’s bothering you, like turning your head at your desk or squatting at the gym. We’ll look at how you move.','Oscar listening to a client at the start of a visit'),
- ('treat','Treat','We use what we saw to guide the hands-on work. You tell us how the pressure feels and we adjust as we go.','An AIMS therapist applying pressure with both hands'),
- ('move','Move','Try that movement again. We’ll practice exercises you can take back to your desk, your next workout or home.','A client practicing a single-leg exercise in the studio')]
+ ('assess','Assess','Show us where you feel tight or sore. We’ll check how you move.','Oscar reviewing an assessment with a client','assessment'),
+ ('treat','Treat','Your therapist targets those areas and adjusts the pressure with you.','A therapist applying pressure with both hands','hands'),
+ ('move','Move','Try the movement again and practice an exercise you can use at home.','A client practicing a single-leg exercise in the studio','exercise')]
 panels=''.join(f"""<article class="moment" data-step="{i}">
- <div class="take"><img loading="lazy" src="img/{source}-start.jpg" alt="{alt}">
+ <div class="take"><picture>
+  <source media="(max-width:820px), (any-pointer:coarse), (prefers-reduced-motion:reduce)" srcset="img/{still}.webp" width="920" height="988">
+  <img loading="lazy" src="img/{source}-start.jpg" alt="{alt}"></picture>
  <video muted playsinline preload="none" data-loop="videos/{source}.mp4" aria-hidden="true"></video></div>
  <h3><span aria-hidden="true">0{i+1}</span>{title}</h3>
- <p>{copy}</p></article>""" for i,(source,title,copy,alt) in enumerate(steps))
+ <p>{copy}</p></article>""" for i,(source,title,copy,alt,still) in enumerate(steps))
 write('',f"""
 <section class="opening" aria-labelledby="studio-title">
  <video id="treatment" muted loop playsinline preload="metadata" poster="img/poster.webp" aria-label="Sports massage and mobility work at AIMS"><source src="videos/session-phone.mp4" type="video/mp4" media="(max-width: 700px)"><source src="videos/session.mp4?v=996ada6" type="video/mp4"></video>
  <div class="hero-body">
   <h1 id="studio-title"><span>Sports massage</span> <span>&amp; manual therapy</span></h1>
-  <p><span>Neck pain at your desk or tight hips on a run?</span> <span>We assess how you move, then tailor your treatment.</span></p>
+  <p><span>Tight after a workout or a day at your desk?</span> <span>We check how you move, then tailor your treatment.</span></p>
   <div class="actions">{intro('Book 90-min intro · $150','light')}<a class="expect" href="#process">What to expect</a></div>
  </div>
  <div class="film-foot">
@@ -262,11 +265,26 @@ write('',f"""
  </div>
 </section>
 
-<section id="stories" class="proof" aria-labelledby="stories-title">
- <div class="wrap">
- <h2 id="stories-title">Client stories</h2>
- <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
-</div></section>
+<section class="wrap help" id="goals" aria-labelledby="goals-title">
+ <div class="help-copy">
+  <h2 id="goals-title">What brings you in?</h2>
+  <div class="concerns">
+   <details name="goal" open><summary>Training or competition {icon("plus")}</summary><p>Sore calves after a run or tight hips in a squat? We’ll look at the movements you repeat in training, on the court or on the field.</p></details>
+   <details name="goal"><summary>Long hours at a desk {icon("plus")}</summary><p>Tell us when your neck or lower back feels stiff. We’ll check the way you sit, turn and reach at work.</p></details>
+   <details name="goal"><summary>Long shifts on my feet {icon("plus")}</summary><p>Standing on concrete or lifting through a shift can leave your feet, legs or shoulders sore. Show us where you feel it most.</p></details>
+   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with <a href="{CALL}"><u>a free 10-minute call</u></a>. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
+  </div>
+  <a class="link" href="#pricing">See session pricing {icon("right")}</a>
+ </div>
+ <div class="treatment-pair"><div class="photo-team">
+ <picture>
+   <source media="(max-width:550px)" srcset="img/intake-sm.webp" width="784" height="884">
+   <img loading="lazy" src="img/intake.webp" alt="Oscar listening to a client during a movement assessment at AIMS">
+ </picture>
+ {button('Meet the therapists','therapists/','light')}</div>
+ <img class="detail-shot" src="img/shoulder.webp" alt="" loading="lazy" decoding="async">
+ </div>
+</section>
 <section class="process dark space" id="process" aria-labelledby="visit-title">
  <div class="wrap first">
   <h2 id="visit-title">Your first <span>90 minutes</span></h2>
@@ -274,8 +292,12 @@ write('',f"""
   <div class="actions">{intro('Book your first visit · $150','mint')}</div>
  </div>
 </section>
-{treatments(icon)}
-<section class="stone voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
+<section id="stories" class="proof" aria-labelledby="stories-title">
+ <div class="wrap">
+ <h2 id="stories-title">Client stories</h2>
+ <div class="voices">{interview(1202697843,"Sefin","0:48")}{interview(1213406676,"Jael","1:32")}</div>
+</div></section>
+<section class="voices-print" id="google-reviews" aria-labelledby="reviews-title"><div class="wrap social-proof">
  <div class="proof-title"><h2 class="sr-only" id="reviews-title">Google reviews</h2>
    <button class="score" data-all-reviews>{STARS}<span data-score>4.9 on Google</span><span data-count>48 reviews</span>{icon('arrow')}</button>
  </div>
@@ -295,25 +317,13 @@ write('',f"""
  </dialog>
  </div>
 </section>
-<section class="wrap help" data-st-01="parallax" data-st-y="106">
- <div class="help-copy">
-  <h2>What brings you in?</h2>
-  <div class="concerns">
-   <details name="goal" open><summary>Training or competition {icon("plus")}</summary><p>Runners, lifters and court or field athletes bring us sore muscles, tight hips, runner’s knee and shin splints. We’ll look at the movements you repeat in training.</p></details>
-   <details name="goal"><summary>Long hours at a desk {icon("plus")}</summary><p>Maybe it’s neck tension when you turn to the second monitor, or a stiff lower back when you get up. Tell us when you notice it and show us how you sit and move.</p></details>
-   <details name="goal"><summary>Long shifts on my feet {icon("plus")}</summary><p>In healthcare, retail or the trades, you might spend a shift lifting, standing or walking on concrete. We’ll talk about sore shoulders, tired legs or heel pain such as plantar fasciitis.</p></details>
-   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with <a href="{CALL}"><u>a free 10-minute call</u></a>. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
-  </div>
-  <a class="link" href="#pricing">See session pricing</a>
- </div>
- <div class="treatment-pair"><div class="photo-team"><img loading="lazy" src="img/neck-support.webp" alt="A therapist supporting a client’s neck in the Elk Grove studio">
- {button('Meet the therapists','therapists/','light')}</div>
- <img class="detail-shot" src="img/tool-glide.webp" alt="" loading="lazy" decoding="async">
- </div>
-</section>
+{treatments(icon)}
 <section id="pricing" aria-labelledby="rates-title">
  <article class="rate new-rate dark">
-  <div class="price-scene"><img src="img/listen.webp" alt="" loading="lazy"></div>
+  <picture class="price-scene">
+    <source media="(max-width:700px)" srcset="img/manual-sm.webp" width="850" height="786">
+    <img src="img/manual.webp" alt="" loading="lazy">
+  </picture>
   <div class="wrap">
    <h2 id="rates-title">Session pricing</h2>
    <h3>90-minute intro session</h3>
@@ -358,7 +368,6 @@ if args.production:
     # Only ship referenced assets. Build scripts and development files stay in the project.
     markup='\n'.join(path.read_text() for path in OUT.rglob('*.html'))
     files=set(re.findall(r'(?:href|src)="((?:vendor/)?[\w.-]+\.(?:css|js))\?',markup))
-    files.update(re.findall(r'(vendor/[\w.-]+\.js)\?',markup))
     styles='\n'.join((BASE/name).read_text() for name in files if name.endswith('.css'))
     files.update(re.findall(r'(?:img|videos|fonts)/[\w.-]+\.(?:webp|jpg|jpeg|png|svg|mp4|woff2)',markup+styles))
     for name in sorted(files):

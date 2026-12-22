@@ -28,11 +28,13 @@ def treatments(icon):
               <summary>{escape(label)}{short}{icon('plus')}</summary>
               <p>{escape(copy)}</p></details>""")
         note='<p class="extra-note">Optional, priced separately.</p>' if start==9 else ''
-        columns.append(f'<div><h3>{escape(name)}</h3>{"".join(rows)}{note}</div>')
+        columns.append(f'''<div class="method-family">
+          <h3><span>{escape(name)}</span><button type="button" hidden aria-expanded="true" aria-controls="methods-{start}">{escape(name)}{icon('chevron')}</button></h3>
+          <div id="methods-{start}">{"".join(rows)}{note}</div></div>''')
     return f"""<section class="methods wrap" id="treatments" aria-labelledby="treatment-title">
       <div class="section-head method-intro">
        <h2 id="treatment-title">Our treatments</h2>
-       <p>You don’t need to pick a technique before you book. After the assessment, your therapist will recommend what fits your goals.</p>
+       <p>No need to choose a technique before you book. Your therapist will recommend what fits your goals.</p>
       </div>
       <div class="treatment-list">{"".join(columns)}</div>
     </section>"""

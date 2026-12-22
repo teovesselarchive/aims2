@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,h3,p,figure,ul,li{margin:0;padding:0}
-body{background-image:url(img/grain.svg);font-size:1rem;line-height:1.5;letter-spacing:-.021em;-webkit-font-smoothing:antialiased}
+body{background-image:url(img/paper-grain.webp);font-size:1rem;line-height:1.5;letter-spacing:-.021em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none;text-underline-offset:4px}
 button{font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0;border:0;letter-spacing:inherit}
 a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .25s,background-color .25s,transform .45s var(--ease)}
@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Inter,Arial,sans-serif;font-weight:560;letter-spacing:-.062
 h1{font-size:clamp(42px,6vw,102px)}
 h2{font-size:clamp(36px,4.4vw,82px)}
 h3{font-size:clamp(24px,2.55vw,49px);letter-spacing:-.047em}
-.woven{background-image:url(img/grain.svg)}
+.woven{background-image:url(img/paper-grain.webp)}
 .skip,.sr-only{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
 .skip:focus{position:fixed;clip-path:none;z-index:100;inset:12px auto auto 12px;width:auto;height:auto;padding:14px 22px;background:white;color:var(--deep)}
 .actions,.button,.call,.link{display:inline-flex;align-items:center}
@@ -41,8 +41,8 @@ h3{font-size:clamp(24px,2.55vw,49px);letter-spacing:-.047em}
 .mast{position:sticky;z-index:8;top:14px;margin:20px auto 0;width:min(1200px,calc(100% - 2 * var(--gutter)))}
 .liquid{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 9px 8px 14px;border-radius:14px;
  color:var(--deep);font-size:15px;font-weight:600;
- background:linear-gradient(115deg,rgb(255 255 255/.25),transparent 36%,rgb(255 255 255/.17) 96%),rgb(243 240 230/.72);
- -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+ background:linear-gradient(115deg,rgb(255 255 255/.25),transparent 36%,rgb(255 255 255/.17) 96%),rgb(243 240 230/.8);
+ -webkit-backdrop-filter:blur(11px) saturate(1.15);backdrop-filter:blur(11px) saturate(1.15);
  box-shadow:inset 0 1.3px 1px #fff,inset 0 0 0 1px rgb(255 255 255/.63),inset 0 -2px 4px rgb(255 255 255/.42),0 8px 32px -15px rgb(14 54 35/.4),0 2px 4px rgb(14 54 35/.05)}
 @supports not ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){.liquid{background:var(--cream)}}
 .section-head,.payment{display:flex;align-items:end;justify-content:space-between;gap:24px}
@@ -117,7 +117,7 @@ footer a:hover{color:white!important;text-decoration:underline}
  .credits a:last-child{grid-column:1/-1;margin-left:0}
 }
 @keyframes enter{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
-.reveal{animation:enter .7s var(--ease) both}
+.reveal{animation:enter .5s var(--ease) both}
 
 /* Slide text and color fill, adapted from Details Button 01 and 04. */
 .button-01 {
@@ -141,6 +141,7 @@ footer a:hover{color:white!important;text-decoration:underline}
  transition:transform .5s cubic-bezier(.165,.84,.44,1)
 }
 .button-01 .ic{height:18px;width:18px}
+.button-01 .calendar{display:none}
 .button-01:is(:focus-visible,:active)::before{clip-path:circle(150% at var(--bx,50%) var(--by,100%))}
 .button-01:focus-visible .span-text{transform:translateY(-2em)}
 .button-01.light{--btn-bg:var(--cream);--btn-text:var(--deep);--btn-fill:var(--sage)}
@@ -163,28 +164,19 @@ footer a:hover{color:white!important;text-decoration:underline}
 .quick-options a{position:relative;isolation:isolate}
 .quick-options a:before{content:"";position:absolute;inset:0 -10px;z-index:-1;border-radius:6px;background:var(--deep);transform:scaleX(0);transform-origin:left;transition:transform .47s var(--ease)}
 .quick-options a:is(:hover,:focus-visible,:active):before{transform:scaleX(1)}
-/* SOHub's stacked-page transition, implemented with native cross-document
+/* SOHub-inspired transition, implemented with native cross-document
    navigation. Anchors, scheduling links and browsers without support stay native. */
-@media(prefers-reduced-motion:no-preference) {
+@media(min-width:821px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  @view-transition{navigation:auto}
- :root{--travel:.76s;--travel-ease:cubic-bezier(.86,0,.07,1);--soften:12px;--corner:4rem}
- ::view-transition{background:#0a251a;pointer-events:none}
+ :root{--travel:.46s;--travel-ease:cubic-bezier(.23,.69,.19,1)}
+ ::view-transition{background:var(--deep);pointer-events:none}
  ::view-transition-group(root){animation:none}
- ::view-transition-image-pair(root){isolation:isolate}
- ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:outgoing var(--travel) var(--travel-ease) both;z-index:1}
- ::view-transition-new(root){z-index:2;overflow:hidden;animation-name:incoming,settle;
-   animation-duration:var(--travel),calc(var(--travel) / 3);
-   animation-timing-function:var(--travel-ease),ease-out;animation-delay:0s,calc(var(--travel) * .666667)}
- @keyframes outgoing{from{filter:brightness(1) blur(0);transform:translateY(0)}to{filter:brightness(.1) blur(var(--soften));transform:translateY(-35%)}}
- @keyframes incoming{from{transform:translateY(100%) scale(.85)}to{transform:translateY(0) scale(1)}}
- @keyframes settle{from{border-radius:var(--corner)}to{border-radius:0}}
+ ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:outgoing var(--travel) var(--travel-ease) both}
+ ::view-transition-new(root){animation-name:incoming}
+ @keyframes outgoing{to{opacity:.35;transform:translateY(-8%)}}
+ @keyframes incoming{from{opacity:.45;transform:translateY(10%)}}
 }
-@media(max-width:820px) and (prefers-reduced-motion:no-preference){
- :root{--travel:.5s;--corner:1.4rem}
- ::view-transition-old(root){animation-name:retreat}
- @keyframes retreat{to{opacity:.42;transform:translateY(-13%)}}
-}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media(max-width:820px),(pointer:coarse),(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 :root{--nav-h:66px;--nav-gap:20px;--ticker:38px}
 .announce{display:flex;align-items:center;height:var(--ticker);background:var(--deep);color:var(--cream);font-size:13px;line-height:1.25;font-weight:500;letter-spacing:-.01em;overflow:hidden}
 .ribbon-window{min-width:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 18px),transparent);flex:1}
@@ -529,4 +521,67 @@ body:has(#quick-visit[open]){overflow:hidden}
  .liquid{gap:5px}
  .nav-actions{gap:5px}
  .button-04.compact{padding-inline:13px}
+}
+
+/* Phones get one quiet studio link. No scrolling ticker or layout changes. */
+.phone-locations{display:none}
+@media(max-width:820px),(max-width:1050px) and (pointer:coarse){
+ :root{--nav-h:52px;--nav-gap:10px;--ticker:32px;scroll-padding-top:63px;--space:50px}
+ .announce{position:relative;justify-content:center}
+ body:not(.page-home) .announce,.ribbon-window{display:none}
+ .phone-locations{display:flex;align-items:center;gap:6px;font-size:12px;min-height:32px}
+ .phone-locations svg{width:14px;height:14px}
+ .ribbon-control{position:absolute;inset:0 5px 0 auto;width:44px}
+ .ribbon-control .ic{width:14px;height:14px}
+ .mast{top:max(7px,env(safe-area-inset-top));margin-top:var(--nav-gap);width:calc(100% - 24px);transition:transform .22s ease-out}
+ .mast.out-of-way:not(:has(:focus-visible)):not(:has([aria-expanded=true])){transform:translateY(calc(-100% - 32px - env(safe-area-inset-top)));pointer-events:none}
+ .liquid{border-radius:13px;padding:4px 5px 4px 6px;background-color:rgb(243 240 230/.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .liquid .brand img{width:38px;height:38px}
+ .nav-actions{gap:4px}
+ .header-menu{box-shadow:none;background:transparent}
+ .button-04.compact{min-height:44px;padding:7px 16px;font-size:14px}
+ .reveal{animation:none}
+ .play-disc,.review-head button{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Touch version of the color fill. The label stays readable throughout the press. */
+@media(max-width:820px),(any-pointer:coarse){
+ .button-01.button-04{
+  border-radius:10px;gap:9px;font-weight:600;
+  transition:scale .22s var(--ease),translate .22s var(--ease),box-shadow .2s
+ }
+ .button-01:not(.compact) .calendar{display:block;width:18px;height:18px}
+ .button-01 .ic{transition:transform .24s var(--ease)}
+ .button-01.button-04::before{
+  clip-path:none;transform:translateY(102%);transition:transform .26s var(--ease)
+ }
+ .button-01.button-04:is(:active,.pressing,:focus-visible)::before{transform:translateY(0);transition-duration:.11s}
+ .button-01.button-04:is(:active,.pressing){scale:.967;translate:0 1px;transition-duration:.09s}
+ .button-01:is(:active,.pressing) .calendar{transform:rotate(-9deg) scale(.94);transition-duration:.1s}
+ .quick-options a:not(:focus-visible),.vr-options a:not(:focus-visible){color:var(--deep)}
+ .quick-options a:not(:focus-visible)::before,.vr-options a:not(:focus-visible)::before{transform:scaleX(0)}
+ .quick-options a,.vr-options a,.turn,.score,.method-family button,.header-menu,.vr-watch,.interview,.movie{
+  transition:background-color .16s ease,color .14s ease,scale .2s var(--ease)
+ }
+ :is(.quick-options,.vr-options) a:is(.pressing,:active){background-color:var(--stone);scale:.98}
+ :is(.turn,.score,.method-family button,.header-menu,.vr-watch,.interview,.movie).pressing{scale:.955;transition-duration:.08s}
+ .method-family button.pressing,.concerns summary:active,.method summary:active{color:var(--primary)}
+ .accordion{--accordion-motion-duration:240ms}
+ .quick-title button,.review-head button,.vr-watch{min-width:44px;min-height:44px}
+ .vr-copy .vr-online .button-04{width:100%;min-height:52px}
+}
+@media(max-width:700px){
+ #quick-visit{
+  inset:auto 0 0;margin-inline:auto;width:100%;max-height:86svh;
+  border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)
+ }
+ #quick-visit[open]{animation:sheet-in .24s var(--ease) both}
+ #quick-visit::backdrop{background:rgb(4 18 12/.53);backdrop-filter:none;-webkit-backdrop-filter:none}
+ @keyframes sheet-in{from{transform:translateY(24%);opacity:.5}}
+ .quick-body{padding:22px max(20px,5.25vw) 14px}
+ .quick-title h2{font-size:29px}
+ .quick-options a{padding-block:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button-01.button-04:is(.pressing,:active),.button-01:is(.pressing,:active) .calendar{scale:1;transform:none;translate:none}
 }
