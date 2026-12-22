@@ -115,9 +115,9 @@ export function heroFilm() {
   const film = document.querySelector("[data-film]");
   if (!film) return;
   const on = () => film.classList.add("is-on");
-  fetch("/videos/hero.mp4", { method: "HEAD" }).then((r) => {
+  fetch(import.meta.env.BASE_URL + "videos/hero.mp4", { method: "HEAD" }).then((r) => {
     if (!r.ok || !(r.headers.get("content-type") || "").includes("video")) throw 0;
-    const v = Object.assign(document.createElement("video"), { src: "/videos/hero.mp4", muted: true, loop: true, autoplay: true, playsInline: true });
+    const v = Object.assign(document.createElement("video"), { src: import.meta.env.BASE_URL + "videos/hero.mp4", muted: true, loop: true, autoplay: true, playsInline: true });
     v.setAttribute("playsinline", ""); v.addEventListener("playing", on, { once: true }); film.appendChild(v); v.play().catch(() => {});
   }).catch(() => {
     const f = document.createElement("iframe");
