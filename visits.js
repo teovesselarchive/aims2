@@ -45,7 +45,10 @@
     if(pending){
       const fragment=pending.content.cloneNode(true);
       const image=fragment.querySelector('img');
-      image.fetchPriority=focus?'auto':'high';
+      const belowFold=matchMedia('(max-width:800px)').matches;
+      image.fetchPriority=focus||belowFold?'auto':'high';
+      image.loading=belowFold?'lazy':'eager';
+      image.decoding='async';
       pending.replaceWith(fragment);
     }
     guide.querySelectorAll('[data-visit-photo]').forEach(photo => {

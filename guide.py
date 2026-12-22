@@ -27,9 +27,12 @@ def treatments(icon):
             rows.append(f"""<details class="method" id="tech-{key}">
               <summary>{escape(label)}{short}{icon('plus')}</summary>
               <p>{escape(copy)}</p></details>""")
-        note='<p class="extra-note">Available at an extra cost in Elk Grove.</p>' if start==9 else ''
+        note='<p class="extra-note">Optional, priced separately.</p>' if start==9 else ''
         columns.append(f'<div><h3>{escape(name)}</h3>{"".join(rows)}{note}</div>')
     return f"""<section class="methods wrap" id="treatments" aria-labelledby="treatment-title">
-      <h2 id="treatment-title" class="sr-only">Treatments</h2>
+      <div class="section-head method-intro">
+       <h2 id="treatment-title">Our treatments</h2>
+       <p>You don’t need to pick a technique before you book. After the assessment, your therapist will recommend what fits your goals.</p>
+      </div>
       <div class="treatment-list">{"".join(columns)}</div>
     </section>"""

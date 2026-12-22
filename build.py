@@ -1,5 +1,7 @@
 """Run python3 build.py for GitHub Pages or pass --production EMPTY_DIRECTORY."""
 import argparse
+import hashlib
+from functools import lru_cache
 import re
 import shutil
 from blog import META, journal, render_blog
@@ -26,7 +28,7 @@ SITE = 'https://www.aimssportsrecovery.com'
 BOOK = 'https://aimssportsrecovery.as.me/schedule/35fb547c'
 CALL = 'https://calendly.com/oscar-olguin97/10min'
 EMAIL = 'aims.sportsrecovery@outlook.com'
-LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95811','9169701327')]
+LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95814','9169701327')]
 PAGES = {
     '': ('AIMS Sports Recovery | Sports Massage in Elk Grove & Sacramento', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento, or schedule a free 10-minute call.'),
@@ -78,6 +80,11 @@ REVIEWS=[
 ]
 STAR='<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg>'
 STARS='<span class="stars" aria-hidden="true">'+STAR*5+'</span>'
+@lru_cache(None)
+def asset(name):
+    token=hashlib.sha256((BASE/name).read_bytes()).hexdigest()[:10]
+    return f'{name}?v={token}'
+
 def announcement():
     def items(a,b):
         return ''.join(f'<a class="service" href="./#tech-{key}">{escape(name)}</a>' for key,name,_ in TREATMENTS[a:b])
@@ -116,13 +123,20 @@ def nav(route):
 {quick_visit(icon,call,BOOK) if route!='appointments' else ''}"""
 def address(i):
     name,st,z,n=LOCATIONS[i]
-    return f'<div><h3><a href="locations/#{name.lower().replace(" ","-")}">{name}</a></h3><p>{st}<br>{name}, CA {z}<br>{tel(n)}</p></div>'
+    slug=name.lower().replace(' ','-')
+    return f'<div class="footer-studio"><h3><a href="locations/#{slug}">{name}{icon("arrow")}</a></h3><p>{st}<br>{name}, CA {z}</p>{tel(n)}</div>'
 footer=f"""
 <footer class="dark woven"><div class="wrap">
-<div class="footer-grid">{logo("white")}<div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></div>
+<div class="footer-grid">
+<div class="foot-brand">{logo("white")}<p>Monday to Friday<br>9am to 6pm</p></div>
 {address(0)}{address(1)}
-<div><h3>Get in touch</h3><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
-</div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions/">Terms &amp; conditions</a><a href="privacy-policy/">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
+<details class="foot-links" open><summary>Explore AIMS{icon("plus")}</summary>
+<nav aria-label="Footer"><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="blog/">Blog</a><a href="faqs/">FAQs</a></nav></details>
+<details class="foot-links" open><summary>Get in touch{icon("plus")}</summary><div>
+<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALL}">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div></details>
+</div>
+<div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div>
+<div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions/">Terms &amp; conditions</a><a href="privacy-policy/">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>"""
 def schema():
     org=SITE+'/#organization'
@@ -137,10 +151,10 @@ def write(route,main):
     path=OUT/route
     path.mkdir(parents=True,exist_ok=True)
     css = ['styles','dock']
-    js = ['studio','vendor/gsap.min','vendor/CustomEase.min','dock']
+    js = ['studio','dock']
     if not route:
         css+=['film']
-        js+=['vendor/ScrollTrigger.min','vendor/SplitText.min','film']
+        js+=['film']
     elif route=='appointments':
         css+=['visits']
         js+=['visits']
@@ -153,9 +167,14 @@ def write(route,main):
         css+=['depth']
     if not route or route.split('/')[0]=='blog':
         css+=['blog']
-    version='studio11'
+    if route=='blog':
+        js+=['blog']
     relative='../'*len(Path(route).parts) if route else './'
-    assets='\n'.join([f'<link rel="stylesheet" href="{src}.css?v={version}">' for src in css] + [f'<script defer src="{src}.js?v={version}"></script>' for src in js])
+    assets='\n'.join([f'<link rel="stylesheet" href="{asset(src+".css")}">' for src in css] + [f'<script defer src="{asset(src+".js")}"></script>' for src in js])
+    if not route:
+        # These libraries only power the wide-layout motion. The mobile menu is native.
+        wide=' '.join(asset('vendor/'+name+'.min.js') for name in ('gsap','ScrollTrigger','SplitText'))
+        assets=assets.replace('defer src="film.js',f'defer data-wide-motion="{wide}" src="film.js')
     html=f"""<!doctype html>
 <html lang="en">
 <head>
@@ -187,6 +206,7 @@ def write(route,main):
     if not route:
         html=html.replace('<base href="./">','').replace('href="./#','href="#')
     html = optimize(html,route)
+    html=re.sub(r'\n[ \t]*', '\n', html)
     (path/'index.html').write_text(html,encoding='utf-8')
 def movie(num,label,alt,photo):
     return f'''<button type="button" class="movie" data-film="{num}" aria-label="{label}">
@@ -261,9 +281,11 @@ write('',f"""
  </div>
    <div class="reviews" aria-label="Featured Google reviews" aria-roledescription="carousel" role="region">
     <div class="quotes" aria-live="off" aria-atomic="true">{quotes}</div>
-    <div class="quote-tools"><div class="turn"><button aria-label="Previous review">{icon('right')}</button><button aria-label="Next review">{icon('right')}</button></div>
-    <span class="progress"><span class="counter">01</span><i></i>0{len(REVIEWS)}</span>
-    <button class="under" data-all-reviews>Read more reviews</button></div>
+    <div class="quote-tools">
+     <button class="turn" aria-label="Previous review">{icon('chevron')}</button>
+     <button class="under" data-all-reviews aria-haspopup="dialog">Read more reviews</button>
+     <button class="turn" aria-label="Next review">{icon('chevron')}</button>
+    </div>
    </div>
  <dialog id="all-reviews" aria-labelledby="feed-title">
   <div class="review-head"><h2 id="feed-title">Google reviews</h2><button aria-label="Close reviews">{icon('close')}</button></div>
@@ -280,9 +302,9 @@ write('',f"""
    <details name="goal" open><summary>Training or competition {icon("plus")}</summary><p>Runners, lifters and court or field athletes bring us sore muscles, tight hips, runner’s knee and shin splints. We’ll look at the movements you repeat in training.</p></details>
    <details name="goal"><summary>Long hours at a desk {icon("plus")}</summary><p>Maybe it’s neck tension when you turn to the second monitor, or a stiff lower back when you get up. Tell us when you notice it and show us how you sit and move.</p></details>
    <details name="goal"><summary>Long shifts on my feet {icon("plus")}</summary><p>In healthcare, retail or the trades, you might spend a shift lifting, standing or walking on concrete. We’ll talk about sore shoulders, tired legs or heel pain such as plantar fasciitis.</p></details>
-   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with a call. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
+   <details name="goal"><summary>Returning after injury or surgery {icon("plus")}</summary><p>If you’re working on range of motion after an injury or surgery, start with <a href="{CALL}"><u>a free 10-minute call</u></a>. We’ll discuss your care team’s guidance and whether a session makes sense for you.</p></details>
   </div>
-  <a class="link" href="#treatments">Explore treatments</a>
+  <a class="link" href="#pricing">See session pricing</a>
  </div>
  <div class="treatment-pair"><div class="photo-team"><img loading="lazy" src="img/neck-support.webp" alt="A therapist supporting a client’s neck in the Elk Grove studio">
  {button('Meet the therapists','therapists/','light')}</div>
@@ -315,7 +337,7 @@ write('',f"""
 <section class="dark woven space" id="faq"><div class="wrap split"><div class="faq-heading"><h2>Common questions</h2><a class="link" href="faqs/">View all FAQs {icon('arrow')}</a></div>{questions(FAQ[:5])}</div></section>
 {journal(icon)}
 {close_section()}""")
-render_blog(write,intro,icon)
+render_blog(write,intro,icon,button,BOOK)
 render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL)
 from inside import render_inside
 render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK)
@@ -336,6 +358,7 @@ if args.production:
     # Only ship referenced assets. Build scripts and development files stay in the project.
     markup='\n'.join(path.read_text() for path in OUT.rglob('*.html'))
     files=set(re.findall(r'(?:href|src)="((?:vendor/)?[\w.-]+\.(?:css|js))\?',markup))
+    files.update(re.findall(r'(vendor/[\w.-]+\.js)\?',markup))
     styles='\n'.join((BASE/name).read_text() for name in files if name.endswith('.css'))
     files.update(re.findall(r'(?:img|videos|fonts)/[\w.-]+\.(?:webp|jpg|jpeg|png|svg|mp4|woff2)',markup+styles))
     for name in sorted(files):

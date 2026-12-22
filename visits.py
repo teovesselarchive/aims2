@@ -60,7 +60,7 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
 
     <div data-visit-panel="intro" data-title="Intro session" data-step="2" hidden>
       <p class="vr-lead"><strong>90 minutes · $150</strong> for a movement assessment, hands-on treatment and exercises to take home.</p>
-      <p class="vr-note">All three therapists are trained in the AIMS approach. Most clients choose the appointment time that works best for them.</p>
+      <p class="vr-note">All three therapists follow the same AIMS approach. Most clients choose the time that works best for them.</p>
       <div class="vr-team">
         <article>
           <div><h2>Oscar Olguin</h2><p>{studios}</p></div>
@@ -70,8 +70,8 @@ def render_visits(write, button, call, icon, tel, LOCATIONS, BOOK, CALL):
           {team_video('Rodrigo',1216811317)}
         </article>
         <div class="vr-online">
-          <p>Select “Intro Session” on the booking form.</p>
-          {button('Book online with Oscar or Rodrigo',BOOK)}
+          <p>For Oscar or Rodrigo, choose “Intro Session” on the calendar.</p>
+          {button('See available times',BOOK)}
         </div>
         <article class="vr-cj">
           <div>

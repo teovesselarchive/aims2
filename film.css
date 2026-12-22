@@ -32,7 +32,7 @@
 .film-places span{width:4px;height:4px;border-radius:50%;background:currentColor}
 .film-places .ic{margin-right:-6px}
 .opening :focus-visible{outline-color:white}
-.score,.quote-tools,.turn,.progress,.review-head,.fallback{display:flex;align-items:center}
+.score,.review-head,.fallback{display:flex;align-items:center}
 .score{gap:12px;font-size:clamp(15px,1.18vw,20px);font-weight:600;min-height:44px;color:var(--deep)}
 .score .stars{color:var(--primary)}
 .score .stars svg{width:1.18em;height:1.18em}
@@ -40,24 +40,25 @@
 .score .ic{width:1em;transition:transform .45s var(--ease)}
 .score:hover .ic{transform:translate(2px,-2px)}
 .reviews{color:var(--deep);align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.quotes{display:grid;position:relative;margin-block:auto;touch-action:pan-y}
+.quotes{display:grid;position:relative;margin-block:auto;touch-action:pan-y pinch-zoom}
 .quote{grid-area:1/1;align-self:center;margin:0;padding:.5em 0 1.5em}
-.quote[aria-hidden]{transition:opacity .56s ease,transform .66s var(--ease),visibility 0s}
-.quote[aria-hidden="true"]{visibility:hidden;opacity:0;transform:translateY(-8px);transition-duration:.28s,.32s,0s;transition-delay:0s,0s,.32s;pointer-events:none}
-.quote[aria-hidden="false"]{animation:quote-in .52s var(--ease) .17s backwards}
-@keyframes quote-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.quote[aria-hidden]{transition:opacity .32s ease .14s,transform .36s var(--ease) .14s,visibility 0s .14s}
+.quote[aria-hidden=true]{visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity .16s ease,visibility 0s .16s,transform 0s .16s;pointer-events:none}
 .quote blockquote{margin:0;font-size:clamp(25px,2.4vw,46px);line-height:1.15;font-weight:500;letter-spacing:-.047em;text-wrap:pretty}
 .quote figcaption{font-size:clamp(15px,1.15vw,20px);font-weight:600;margin-top:1.45em}
 .quote figcaption span{display:block;color:var(--primary);font-weight:400;font-size:.9em}
-.quote-tools{border-top:1px solid var(--line);padding-top:20px;gap:1.4vw}
-.turn{gap:7px}
-.turn button,.review-head button{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:46px;height:46px;color:var(--deep)}
-.turn button:first-child .ic{transform:rotate(180deg)}
-.turn button:hover,.review-head button:hover{color:var(--cream);background:var(--deep)}
-.progress{font-size:13px;gap:8px;font-variant-numeric:tabular-nums}
-.progress i{height:1px;width:2.3em;background:var(--line)}
-.under{margin-left:auto;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;font-weight:600;min-height:44px;font-size:14px}
-.under:hover{color:var(--primary)}
+.quote-tools{display:grid;grid-template-columns:46px auto 46px;align-items:center;gap:clamp(12px,3vw,38px);width:fit-content;max-width:100%;margin:6px auto 0}
+.turn,.review-head button{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:46px;height:46px;color:var(--deep)}
+.turn:first-child .ic{transform:rotate(180deg)}
+.turn{background:rgb(255 255 255/.55);transition:background-color .22s,transform .25s var(--ease),color .22s}
+.turn .ic{height:19px;width:19px}
+.under{min-height:46px;padding:0 4px;font-weight:600;font-size:15px;color:var(--primary);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(hover:hover){
+ .turn:hover,.review-head button:hover{color:var(--cream);background:var(--deep)}
+ .turn:first-child:hover{transform:translateX(-2px)}
+ .turn:last-child:hover{transform:translateX(2px)}
+ .under:hover{color:var(--deep)}
+}
 body:has(#all-reviews[open]){overflow:hidden}
 #all-reviews{background:var(--cream);border:none;border-radius:18px;color:var(--ink);padding:0;width:min(1000px,94vw);max-height:86svh;overscroll-behavior:contain}
 #all-reviews[open]{animation:enter .45s var(--ease)}
@@ -90,7 +91,7 @@ body:has(#all-reviews[open]){overflow:hidden}
 .social-proof{grid-template-columns:37% 1fr;gap:9%;align-items:start}
 .proof-title h2{max-width:9ch;margin-bottom:22px}
 .proof-title .score{flex-wrap:wrap}
-.quote-tools{margin-top:auto}
+.quote-tools{margin-top:clamp(6px,1.15vw,20px)}
 @media(max-width:900px){
  .social-proof{grid-template-columns:1fr;gap:22px}
  .proof-title h2{max-width:none;margin-bottom:5px}
@@ -167,6 +168,12 @@ body:has(#all-reviews[open]){overflow:hidden}
 
 /* Short treatment lists. The summary and explanation stay together. */
 .methods{padding-block:clamp(42px,5.2vw,92px)}
+.method-intro{align-items:center;gap:32px;margin-bottom:clamp(34px,4vw,72px)}
+.method-intro p{max-width:48ch;line-height:1.5;text-wrap:pretty;padding:0}
+@media(max-width:970px){
+ .method-intro{flex-direction:column;align-items:flex-start;gap:14px}
+ .method-intro p{font-size:16px}
+}
 .treatment-list{display:grid;grid-template-columns:1fr 1.12fr .89fr;gap:clamp(30px,5.15vw,102px)}
 .treatment-list h3{font-size:clamp(24px,2.12vw,44px);letter-spacing:-.048em;margin-bottom:.89em}
 .method{scroll-margin-top:20px}
@@ -217,16 +224,12 @@ body:has(#all-reviews[open]){overflow:hidden}
  .score [data-count]{padding-left:8px}
  .score .stars svg{width:14px}
  .quote figcaption{margin-top:18px}
- .quote-tools{padding-top:15px;gap:12px}
- .under{font-size:13px}
- .progress{gap:6px;font-size:12px}
- .progress i{width:19px}
- .turn button{width:43px;height:43px}
 }
 @media(max-width:360px){
- .progress,.score .ic{display:none}
+ .score .ic{display:none}
  .film-places{gap:8px}
- .under,.score{font-size:12px}
+ .score{font-size:13px}
+ .under{font-size:14px}
  .hero-body .button-04{padding-inline:10px;font-size:13px}
  .first .button-04{font-size:13px}
 }
@@ -300,5 +303,5 @@ body:has(#all-reviews[open]){overflow:hidden}
  .return-prices{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}
  .return-rate .button-01{width:100%}
 }
-#treatments,#google-reviews{scroll-margin-top:-52px}
-@media(max-width:767px){#treatments,#google-reviews{scroll-margin-top:-34px}}
+#treatments,#google-reviews{scroll-margin-top:-32px}
+@media(max-width:767px){#treatments,#google-reviews{scroll-margin-top:-22px}}

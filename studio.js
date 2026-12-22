@@ -12,6 +12,12 @@ if ('IntersectionObserver' in window) {
   },{threshold:.08});
   all('.profile,.studio,.help-copy,.allfaq .questions,.directory-head,.voices-print').forEach(el=>observer.observe(el));
 }
+const shortFooter=matchMedia('(max-width:767px)');
+function fitFooter(){
+  all('.foot-links').forEach(item=>item.open=!shortFooter.matches);
+}
+fitFooter();
+shortFooter.addEventListener('change',fitFooter);
 const floating=one('[data-navigation-03]');
 function syncDock(){
   floating.classList.toggle('await-header',floating.dataset.open!=='true');
@@ -196,12 +202,17 @@ all('.accordion input.toggle').forEach(input=>{
 if (film) {
   const links=all('.liquid nav a[href^="#"]');
   const sections=all('#process,#treatments,#google-reviews,#pricing,#faq');
+  let previousSection;
+  const desktopNav=matchMedia("(min-width:1051px)");
   const updateCurrent=()=>{
+    if(!desktopNav.matches)return;
     const here=sections.find(s=>{
       const r=s.getBoundingClientRect();
       return r.top<=innerHeight*.35 && r.bottom>=innerHeight*.35;
     });
     const key=here?.id;
+    if(previousSection===key)return;
+    previousSection=key;
     links.forEach(a=>{
       if(a.hash==='#'+key) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');

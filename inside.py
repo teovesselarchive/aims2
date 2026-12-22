@@ -42,7 +42,7 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
         slug = city.lower().replace(' ','-')
         street = quote_plus(f'{st}, {city}, CA {z}')
         directions = 'https://www.google.com/maps/dir/?api=1&amp;destination='+street
-        note = ('Cold plunge and infrared sauna are available for an extra charge.'
+        note = ('Book online with Oscar or Rodrigo. For CJ, call the studio. Cold plunge and infrared sauna cost extra.'
                 if i==0 else 'Oscar Olguin sees clients at this studio.')
         return f"""
     <article class="studio" id="{slug}" aria-labelledby="place-{slug}">
@@ -59,8 +59,8 @@ def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
         <span>{icon('clock')}Mon to Fri, 9am to 6pm</span>
       </div>
       <div class="studio-actions">
-        {button('Get directions',directions,'','pin')}
-        <a class="link" href="appointments/" aria-label="Book a session in {city}">Book a session</a>
+        {button('Book a session','appointments/').replace('<a ',f'<a aria-label="Book a session in {city}" ')}
+        <a class="link" href="{directions}" aria-label="Get directions to {city}">Get directions</a>
       </div>
       <p class="studio-note">{note}</p>
     </article>"""

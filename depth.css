@@ -79,16 +79,13 @@
 .quote blockquote{font-size:clamp(28px,3.05vw,54px);letter-spacing:-.055em;font-weight:490;line-height:1.14;text-wrap:balance}
 .quote figcaption{margin-top:1.7em}
 .quote figcaption span{display:inline;margin-left:.7em}
-.quote-tools{margin-inline:auto;max-width:500px;width:100%;gap:18px}
-.turn button{background:#fff;box-shadow:0 2px 3px #0e362319;width:46px;height:46px}
-.turn button:hover{background:var(--deep)}
 @media(min-width:900px){.social-proof{width:72%}}
 @media(max-width:650px){
  .quote blockquote{font-size:clamp(21px,5.85vw,31px);text-wrap:pretty;line-height:1.23}
- .quote-tools{gap:10px}
- .voices-print::before{font-size:52vw;inset:2px auto auto -12px}
- .voices-print::after{font-size:52vw}
- .quote figcaption span{display:block;margin:0}
+ .voices-print::before,.voices-print::after{content:none}
+ .voices-print{padding-block:40px 46px}
+ .quote figcaption{margin-top:18px}
+ .quote figcaption span{display:none}
 }
 
 /* Wide shot and detail on the same light table. */

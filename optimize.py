@@ -3,7 +3,7 @@ import json
 import re
 from html import escape, unescape
 from urllib.parse import quote_plus, urljoin
-from blog import META, POST_BY_PATH, DATE
+from blog import META, POST_BY_PATH, DATE, INDEX
 
 from content import FAQ
 
@@ -50,7 +50,7 @@ SIZES.update({'lift.webp': (1086, 724), 'percussion.jpg': (1200, 2134),
               'studio-wide.webp': (1280, 720), 'listen.webp': (1600, 1356),
               'consultation.webp': (1600, 1422), 'pressure.webp': (1600, 1000),
               'scraping.webp': (1120, 1400), 'neck-support.webp': (1120, 1400),
-              'neck-close.webp': (1600, 926), 'tool-glide.webp': (1280, 918)})
+              'neck-stretch.webp': (1120, 1400), 'neck-close.webp': (1600, 926), 'tool-glide.webp': (1280, 918)})
 
 
 def _photo(match):
@@ -100,8 +100,8 @@ def _structured(data, route, title, desc, canonical, assets, html):
     if route == 'blog':
         page.update({'@type':'CollectionPage','mainEntity':{
           '@type':'ItemList','itemListElement':[
-            {'@type':'ListItem','position':i,'url':site+path+'/', 'name':post['title']}
-            for i,(path,post) in enumerate(POST_BY_PATH.items(),1)
+            {'@type':'ListItem','position':i,'url':site+post['path']+'/', 'name':post['title']}
+            for i,post in enumerate(INDEX,1)
           ]}})
     if route in POST_BY_PATH:
         post=POST_BY_PATH[route]

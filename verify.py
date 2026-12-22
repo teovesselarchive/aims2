@@ -69,7 +69,27 @@ def check(folder,live):
         assert len(graphs)==2 and graphs[1]['url']==url
         company,elk,sac=graphs[0]['@graph']
         assert [s['telephone'] for s in (elk,sac)]==['+19162450495','+19169701327']
-        assert [s['address']['postalCode'] for s in (elk,sac)]==['95624','95811']
+        assert [s['address']['postalCode'] for s in (elk,sac)]==['95624','95814']
+        scripts=page.find('script')
+        assert all(not s.get('src','').startswith('vendor/') for s in scripts)
+        if url==SITE:
+            page.one('h2',id='treatment-title')
+            assert 'Our treatments' in page.html and 'Read more reviews' in page.html
+            assert len(page.find('button',**{'class':'turn'}))==2
+            assert not page.find('span',**{'class':'counter'})
+            wide=next(s['data-wide-motion'] for s in scripts if 'data-wide-motion' in s)
+            for asset in wide.split():
+                assert (folder/urlsplit(asset).path).is_file()
+        if url==SITE+'appointments/':
+            returning=[a['href'] for a in page.find('a') if 'data-return-booking' in a]
+            assert returning==['https://aimssportsrecovery.as.me/schedule/35fb547c']
+            assert 'tel:+19162450495' in page.html
+        if url==SITE+'blog/':
+            cards=[a['href'] for a in page.find('a') if 'data-topic' in a]
+            assert len(cards)==len(POSTS)
+            assert sorted(cards)==sorted(p['path']+'/' for p in POSTS)
+            assert len(set(p['topic'] for p in POSTS))==4
+            assert any(s.get('src','').startswith('blog.js?') for s in scripts)
         if url==SITE+'locations/':
             maps=page.find('iframe')
             assert len(maps)==2
@@ -88,11 +108,14 @@ def check(folder,live):
             assert entity['url']==url and entity['author']['name']==company['name']
             assert len(graphs[1]['breadcrumb']['itemListElement'])==3
             assert entity['citation']
+            assert page.one('aside',**{'class':'post-book dark woven'})
+            assert not any(char in entity['headline'] for char in ['—',';'])
+            assert len([a for a in page.find('a') if 'data-topic' in a])==2
             for i,source in enumerate(entity['citation'],1):
                 assert f'id="source-{i}"' in page.html and f'#source-{i}"' in page.html
                 assert source.startswith('https://')
     assert len(titles)==len(descriptions)==len(urls)
-    assert articles==len(POSTS)==6
+    assert articles==len(POSTS) and articles>=18
     for src,target in references:
         if not target.startswith(SITE):continue
         p=urlsplit(target)

@@ -51,10 +51,9 @@
     quotes[currentReview].setAttribute('aria-hidden','true');
     currentReview=(currentReview+direction+quotes.length)%quotes.length;
     quotes[currentReview].setAttribute('aria-hidden','false');
-    one('.counter',carousel).textContent=String(currentReview+1).padStart(2,'0');
     scheduleReview();
   }
-  all('.turn button',carousel).forEach((button,i)=>button.addEventListener('click',()=>turn(i?1:-1)));
+  all('.turn',carousel).forEach((button,i)=>button.addEventListener('click',()=>turn(i?1:-1)));
   carousel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
     e.preventDefault();
@@ -157,78 +156,85 @@
   });
   window.addEventListener('hashchange',showTreatment);
   if(location.hash.startsWith('#tech-'))document.fonts.ready.then(()=>requestAnimationFrame(showTreatment));
-  if(!window.gsap || !window.ScrollTrigger)return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-    gsap.from('.hero-body > *',{y:12,opacity:.8,duration:.5,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'});
-    // Spyker Cars' native-scroll frame recession, with the rounded crop
-    // from Scout Motors. The hero keeps its full height in document flow.
-    gsap.fromTo('#treatment',{yPercent:0},{yPercent:16,ease:'none',
-      scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.15}});
-    gsap.fromTo('.opening',{scale:1,borderRadius:0},{scale:.8,borderRadius:24,
-      ease:'none',transformOrigin:'center center',
-      scrollTrigger:{trigger:'.opening',start:'40% top',end:'bottom top',scrub:.15}});
-    all('.interview').forEach((shot,i)=>{
-      gsap.fromTo(shot,{yPercent:i?9:4},{yPercent:i?-6:-2,ease:'none',
-        scrollTrigger:{trigger:shot,start:'top bottom',end:'bottom top',scrub:true}});
-    });
-    gsap.fromTo('.detail-shot',{yPercent:10},{yPercent:-9,ease:'none',
-      scrollTrigger:{trigger:'.help',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
-
-    // Let the pricing scene widen within natural scroll. The cream sheet
-    // arrives over the photo independently, with both links in normal flow.
-    const price=gsap.timeline({defaults:{ease:'none'},
-      scrollTrigger:{trigger:'.new-rate',start:'top bottom',end:'top 48%',scrub:.18}});
-    price.fromTo('.new-rate',{clipPath:'inset(0% 8% 0% 8% round 24px)'},
-      {clipPath:'inset(0% 0% 0% 0% round 0px)'},0)
-      .fromTo('.price-scene img',{scale:1.09},{scale:1},0);
-    gsap.fromTo('.followup',{y:26},{y:0,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
-    gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
-    gsap.fromTo('.last-frame img',{scale:1.1},{scale:1,ease:'none',
-      scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center center',scrub:.25}});
-    gsap.from('.closer .wrap > *',{opacity:.3,y:26,duration:.82,stagger:.095,ease:'power3.out',
-      clearProps:'opacity,transform',scrollTrigger:{trigger:'.closer h2',start:'top 96%',once:true}});
-  });
-  document.fonts.ready.then(()=>{
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-    // The Rejouice pricing title and line reveals, retimed for short AIMS headings.
-    if(window.SplitText){
-      all('#rates-title,.faq-heading h2').forEach(title=>{
-        if(title.getBoundingClientRect().bottom<0)return;
-        const split=SplitText.create(title,{type:'lines,chars',linesClass:'rate-line',charsClass:'rate-char',mask:'lines'});
-        const timeline=gsap.timeline({
-          defaults:{ease:'expo.out',duration:1.05},
-          scrollTrigger:{trigger:title,start:'top 92%',once:true},
-          onComplete:()=>split.revert()
-        });
-        timeline.set(split.chars,{rotateX:90,rotateY:-5,yPercent:100,transformOrigin:'bottom'})
-          .to(split.chars,{rotateX:0,rotateY:0,stagger:.024},0)
-          .to(split.chars,{yPercent:0,stagger:.016},0);
+  // Keep the phone layout light. Load only wide-screen parallax dependencies
+  // in execution order, without delaying booking, videos or reviews.
+  const wide=matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)');
+  const scripts=document.currentScript.dataset.wideMotion.split(' ');
+  let startedWide=false;
+  function enableWide(){
+    if(!wide.matches||startedWide||economyMode())return;
+    startedWide=true;
+    Promise.all(scripts.map(url=>new Promise(resolve=>{
+      const s=document.createElement('script');
+      s.async=false;s.src=url;s.onload=s.onerror=resolve;document.head.appendChild(s);
+    }))).then(animateWide);
+  }
+  wide.addEventListener('change',enableWide);
+  enableWide();
+  function animateWide(){
+    if(!window.gsap || !window.ScrollTrigger)return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add(wide.media,()=>{
+      // Spyker Cars' native-scroll frame recession, with the rounded crop
+      // from Scout Motors. The hero keeps its full height in document flow.
+      gsap.fromTo('#treatment',{yPercent:0},{yPercent:16,ease:'none',
+        scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.15}});
+      gsap.fromTo('.opening',{scale:1,borderRadius:0},{scale:.8,borderRadius:24,
+        ease:'none',transformOrigin:'center center',
+        scrollTrigger:{trigger:'.opening',start:'40% top',end:'bottom top',scrub:.15}});
+      all('.interview').forEach((shot,i)=>{
+        gsap.fromTo(shot,{yPercent:i?9:4},{yPercent:i?-6:-2,ease:'none',
+          scrollTrigger:{trigger:shot,start:'top bottom',end:'bottom top',scrub:true}});
       });
-    }
+      gsap.fromTo('.detail-shot',{yPercent:10},{yPercent:-9,ease:'none',
+        scrollTrigger:{trigger:'.help',start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
 
+      // Let the pricing scene widen within natural scroll. The cream sheet
+      // arrives over the photo independently, with both links in normal flow.
+      const price=gsap.timeline({defaults:{ease:'none'},
+        scrollTrigger:{trigger:'.new-rate',start:'top bottom',end:'top 48%',scrub:.18}});
+      price.fromTo('.new-rate',{clipPath:'inset(0% 8% 0% 8% round 24px)'},
+        {clipPath:'inset(0% 0% 0% 0% round 0px)'},0)
+        .fromTo('.price-scene img',{scale:1.09},{scale:1},0);
+      gsap.fromTo('.followup',{y:26},{y:0,ease:'none',scrollTrigger:{trigger:'.followup',start:'top bottom',end:'top 72%',scrub:.18}});
+      gsap.from('.accordion .item',{y:20,opacity:0,duration:.62,stagger:.075,clearProps:'transform,opacity',ease:'power3.out',scrollTrigger:{trigger:'.accordion',start:'top 94%',once:true}});
+      gsap.fromTo('.last-frame img',{scale:1.1},{scale:1,ease:'none',
+        scrollTrigger:{trigger:'.closer',start:'top bottom',end:'center center',scrub:.25}});
+      gsap.from('.closer .wrap > *',{opacity:.3,y:26,duration:.82,stagger:.095,ease:'power3.out',
+        clearProps:'opacity,transform',scrollTrigger:{trigger:'.closer h2',start:'top 96%',once:true}});
     });
-    ScrollTrigger.refresh();
-  });
-  const transitions=gsap.matchMedia();
-  transitions.add({desktop:'(min-width:821px)',mobile:'(max-width:820px)',motionOK:'(prefers-reduced-motion:no-preference)'},ctx=>{
-    if (!ctx.conditions.motionOK)return;
-    // Keep natural document flow on phones, with a shorter distance and no pins.
-    for (const section of all('[data-st-01]')) {
-      const wide=Number(section.dataset.stWide||section.dataset.stY);
-      section.dataset.stWide=wide;
-      section.dataset.stY=String(ctx.conditions.mobile?Math.round(wide*.3):wide);
+    document.fonts.ready.then(()=>{
+      gsap.matchMedia().add(wide.media,()=>{
+      // The Rejouice pricing title and line reveals, retimed for short AIMS headings.
+      if(window.SplitText){
+        all('#rates-title,.faq-heading h2').forEach(title=>{
+          if(title.getBoundingClientRect().bottom<0)return;
+          const split=SplitText.create(title,{type:'lines,chars',linesClass:'rate-line',charsClass:'rate-char',mask:'lines'});
+          const timeline=gsap.timeline({
+            defaults:{ease:'expo.out',duration:1.05},
+            scrollTrigger:{trigger:title,start:'top 92%',once:true},
+            onComplete:()=>split.revert()
+          });
+          timeline.set(split.chars,{rotateX:90,rotateY:-5,yPercent:100,transformOrigin:'bottom'})
+            .to(split.chars,{rotateX:0,rotateY:0,stagger:.024},0)
+            .to(split.chars,{yPercent:0,stagger:.016},0);
+        });
+      }
+
+      });
+      ScrollTrigger.refresh();
+    });
+    gsap.matchMedia().add(wide.media,sectionTransition01);
+    if('ResizeObserver' in window){
+      let scheduled;
+      const resize=new ResizeObserver(()=>{
+        if(!wide.matches)return;
+        clearTimeout(scheduled);
+        scheduled=setTimeout(()=>ScrollTrigger.refresh(),140);
+      });
+      all('.concerns,.accordion,.methods,.social-proof,.process').forEach(el=>resize.observe(el));
     }
-    sectionTransition01();
-  });
-  if('ResizeObserver' in window){
-    let scheduled;
-    const resize=new ResizeObserver(()=>{
-      clearTimeout(scheduled);
-      scheduled=setTimeout(()=>ScrollTrigger.refresh(),140);
-    });
-    all('.concerns,.accordion,.methods,.social-proof,.process').forEach(el=>resize.observe(el));
   }
 
   // Details Parallax Transition. AIMS uses adjacent parallax sections
