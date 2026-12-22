@@ -124,7 +124,7 @@ ARTICLES = [
             ('AIMS Sports Recovery, Frequently asked questions', 'faqs/'),
             ('American Massage Therapy Association, What to Expect at Your Massage Session', 'https://www.amtamassage.org/find-massage-therapist/what-to-expect-at-massage-session/'),
             ('AIMS Sports Recovery, Your first 90 minutes', './#process'),
-            ('AIMS Sports Recovery, Studio locations and phone numbers', 'locations/'),
+            ('AIMS Sports Recovery, Studio locations and phone number', 'locations/'),
         ],
     },
 ]

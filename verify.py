@@ -106,7 +106,7 @@ def check(folder,live):
         graphs=[json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>',page.html,re.S)]
         assert len(graphs)==2 and graphs[1]['url']==url
         company,elk,sac=graphs[0]['@graph']
-        assert [s['telephone'] for s in (elk,sac)]==['+19162450495','+19169701327']
+        assert [s['telephone'] for s in (elk,sac)]==['+19162450495','+19162450495']
         assert [s['address']['postalCode'] for s in (elk,sac)]==['95624','95814']
         scripts=page.find('script')
         assert all(not s.get('src','').startswith('vendor/') for s in scripts)

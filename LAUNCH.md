@@ -6,13 +6,13 @@
 - [x] List Oscar, Rodrigo and CJ in that order. Keep CJ’s booking link by phone.
 - [x] Label the treatment groups under Our treatments and explain how to choose a technique.
 - [x] Center Read more reviews, remove the slide counter and rotate reviews every five seconds.
-- [x] Collapse secondary links on phones and keep both studio phone numbers visible.
+- [x] Collapse secondary links on phones and keep the shared studio phone number visible.
 - [x] Use native desktop motion. Keep mobile page navigation instant and show a fixed image beside each first-visit step.
 - [x] Use a compact phone header and tap feedback. Group treatments into three expandable lists.
 - [x] Serve smaller studio frames to phones. Use a text-first reading list with three relevant in-article images.
 - [x] Use 95814 consistently (also listed in the California HCD address inventory) as the USPS-confirmed ZIP code for 1210 G St in addresses, directions and structured data.
 - [x] Keep Acuity for scheduling and use tap-to-call for CJ.
-- [x] Include both location maps, exact addresses, directions, phone numbers and weekday hours.
+- [x] Include both location maps, exact addresses, directions, the shared phone number and weekday hours.
 - [x] Add 18 sourced articles with topic filters, related reading, booking links and article metadata.
 - [x] Keep the Pages demo out of search results. Produce a separate, indexable domain build.
 - [x] Use smaller video on phones, defer media and honor reduced motion.

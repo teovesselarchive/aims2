@@ -28,7 +28,7 @@ SITE = 'https://www.aimssportsrecovery.com'
 BOOK = 'https://aimssportsrecovery.as.me/schedule/35fb547c'
 CALL = 'https://calendly.com/oscar-olguin97/10min'
 EMAIL = 'aims.sportsrecovery@outlook.com'
-LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95814','9169701327')]
+LOCATIONS = [('Elk Grove','10471 Grant Line Rd, Unit 170','95624','9162450495'),('Sacramento','1210 G St','95814','9162450495')]
 PAGES = {
     '': ('Sports Massage in Elk Grove & Sacramento | AIMS', 'Sports massage and manual therapy in Elk Grove and Sacramento. Your 90-minute first visit includes a movement assessment and hands-on treatment for $150.'),
     'appointments': ('Book a session', 'Book a first visit or a return appointment with AIMS in Elk Grove or Sacramento.'),

@@ -17,7 +17,7 @@ PAGES = {
         'Book a 90-minute first visit for $150 in Elk Grove or Sacramento. Returning clients can choose 60 minutes for $125 or 90 minutes for $175.'),
     'locations': (
         'Elk Grove & Sacramento Locations',
-        'Get directions, phone numbers and hours for AIMS Sports Recovery in Sacramento and Elk Grove, CA. Elk Grove also offers a cold plunge and infrared sauna.'),
+        'Get directions, the phone number and hours for AIMS Sports Recovery in Sacramento and Elk Grove, CA. Elk Grove also offers a cold plunge and infrared sauna.'),
     'therapists': (
         'Meet Our Sports Recovery Team',
         'Meet the AIMS sports massage team in Sacramento and Elk Grove. Learn about Oscar Olguin, Rodrigo and CJ, their backgrounds and where to book.'),
