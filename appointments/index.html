@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-diagonal-transition>
+<html lang="en" data-fade-transition>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,13 +17,16 @@
 <link rel="icon" href="img/logo-black.png">
 <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=motion4">
-<link rel="stylesheet" href="dock.css?v=motion4">
-<link rel="stylesheet" href="inside.css?v=motion4">
-<script defer src="studio.js?v=motion4"></script>
-<script defer src="vendor/gsap.min.js?v=motion4"></script>
-<script defer src="vendor/CustomEase.min.js?v=motion4"></script>
-<script defer src="dock.js?v=motion4"></script>
+<link rel="stylesheet" href="styles.css?v=studio5">
+<link rel="stylesheet" href="dock.css?v=studio5">
+<link rel="stylesheet" href="visits.css?v=studio5">
+<link rel="stylesheet" href="player.css?v=studio5">
+<script defer src="studio.js?v=studio5"></script>
+<script defer src="vendor/gsap.min.js?v=studio5"></script>
+<script defer src="vendor/CustomEase.min.js?v=studio5"></script>
+<script defer src="dock.js?v=studio5"></script>
+<script defer src="visits.js?v=studio5"></script>
+<script defer src="player.js?v=studio5"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -173,11 +176,23 @@
 <body class="page-appointments">
 
 <a class="skip" href="appointments/#content">Skip to content</a>
-<div class="announce"><a href="appointments/?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a></div>
-<header class="mast">
+
+<div class="announce" role="region" aria-label="Studio news and client reviews">
+ <div class="ribbon-window"><div class="ribbon">
+ <div class="ribbon-part">
+   <a href="./#stories"><span class="stars" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg></span> <b data-score>4.9 on Google</b> <span data-count>48 reviews</span></a>
+   <a href="appointments/?visit=intro">First visit? Start with a 90-minute assessment + treatment. <strong>Book online.</strong></a>
+   <a href="./#stories"><q>Oscar was a good listener and made sure to check in throughout the session.</q> <b>Juliet H.</b></a>
+   <a href="https://calendly.com/oscar-olguin97/10min">Questions before you book? <strong>Free 10-minute call</strong></a>
+   <a href="./#stories"><span class="stars" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1 2.79 5.68 6.25.91-4.52 4.4 1.07 6.22L10 15.27l-5.59 2.94 1.07-6.22L.96 7.59l6.25-.91Z"/></svg></span> <q>Very easy going crew and very knowledgeable in assessing what problem areas need work.</q> <b>Trinity N.</b></a>
+ </div>
+ </div></div>
+ <button type="button" class="ribbon-control" aria-label="Pause announcements"><svg class="ic pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.2"/></svg><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg></button>
+</div>
+<header class="mast" data-persistent-header>
  <div class="liquid">
-  <div class="identity"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="72" height="72" alt="AIMS Sports Recovery"></a><a href="./">AIMS Sports Recovery</a></div>
-  <nav aria-label="Site"><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="faqs">FAQs</a></nav>
+  <a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-black.png" width="64" height="64" alt="AIMS Sports Recovery"></a>
+  <nav aria-label="Site"><a href="./#stories">Reviews</a><a href="./#process">Our process</a><a href="./#pricing">Pricing</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="faqs/">FAQs</a></nav>
   <div class="nav-actions"><a class="link" href="./">Home</a><button type="button" class="header-menu" aria-controls="navigation-03-panel" aria-expanded="false">Menu</button></div>
  </div>
 </header>
@@ -200,7 +215,7 @@
     >
       <div class="surface" data-nav-surface>
         <div class="menu-content" data-nav-content>
-          <ul class="pages"><li><a href="appointments" data-nav-page-word aria-current="page"><span class="word">Book a session</span></a></li><li><a href="./#process" data-nav-page-word><span class="word">Our process</span></a></li><li><a href="./#pricing" data-nav-page-word><span class="word">Pricing</span></a></li><li><a href="therapists" data-nav-page-word><span class="word">Therapists</span></a></li><li><a href="locations" data-nav-page-word><span class="word">Locations</span></a></li><li><a href="faqs" data-nav-page-word><span class="word">FAQs</span></a></li></ul>
+          <ul class="pages"><li><a href="appointments/" data-nav-page-word><span class="word">Book a session</span></a></li><li><a href="./#process" data-nav-page-word><span class="word">Our process</span></a></li><li><a href="./#pricing" data-nav-page-word><span class="word">Pricing</span></a></li><li><a href="therapists" data-nav-page-word><span class="word">Therapists</span></a></li><li><a href="locations" data-nav-page-word><span class="word">Locations</span></a></li><li><a href="faqs" data-nav-page-word><span class="word">FAQs</span></a></li></ul>
 
           <span class="divider" data-nav-divider aria-hidden="true"></span>
 
@@ -233,54 +248,105 @@
 </div>
 
 <main id="content">
-<section class="wrap booking" aria-labelledby="book-title">
-  <div class="book-view">
-    <a href="locations" class="book-locations"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Elk Grove &amp; Sacramento</a>
-    <h1 id="book-title">Book a session</h1>
-    <div id="visit-choice">
-      <p>Is this your first visit to AIMS?</p>
-      <div class="choose">
-        <a href="appointments?visit=intro" data-choice="intro">
+<section class="wrap visit-guide" aria-labelledby="vr-title" data-visit-guide>
+  <div class="vr-copy">
+    <div class="vr-head">
+      <div class="vr-meter">
+        <progress max="3" value="1" aria-label="Booking progress"></progress>
+        <span id="vr-step">Step 1 of 3</span>
+      </div>
+      <a class="vr-back" href="appointments/" data-visit-back hidden>
+        <svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg> <span>Back</span>
+      </a>
+    </div>
+    <h1 tabindex="-1" aria-describedby="vr-step" id="vr-title">Book a session</h1>
+
+    <div data-visit-panel="start" data-title="Book a session" data-step="1" data-total="3">
+      <p class="vr-lead">Is this your first visit to AIMS?</p>
+      <div class="vr-options">
+        <a href="appointments/?visit=team" data-visit-to="team">
           <span><b>I’m new to AIMS</b>90-minute Intro Session</span>
-          <strong>$150</strong><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          <strong>$150</strong><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
         </a>
-        <a href="appointments?visit=returning" data-choice="returning">
+        <a href="appointments/?visit=returning" data-visit-to="returning">
           <span><b>I’m a returning client</b>60 or 90 minutes</span>
-          <strong>From $125</strong><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          <strong><small>From</small> $125</strong><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
         </a>
       </div>
+      <noscript>
+        <style>.visit-guide .vr-options,.visit-guide .vr-head {display:none}</style>
+        <p>Start with a 90-minute Intro Session for $150. Returning clients can book 60 minutes for $125 or 90 minutes for $175.</p>
+        <div class="vr-actions"><a class="button-04 " href="https://aimssportsrecovery.as.me/schedule/35fb547c">
+      <div class="span-wrapper"><span class="span-text">See available times</span></div><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+    </a></div>
+      </noscript>
     </div>
-    <div class="visit" id="intro" hidden>
-      <button class="back" data-choice=""><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg> Change visit type</button>
-      <h2 tabindex="-1">Intro session</h2>
-      <strong>90 minutes · $150</strong>
-      <p>We’ll assess how you move, work on the areas that need attention and show you exercises to take home.</p>
-      <p>Choose the Intro Session, studio, therapist and time on our scheduling page.</p>
-      <div class="actions">
-        <a class="button " href="https://aimssportsrecovery.as.me/schedule/35fb547c"><svg class="ic calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>Continue to booking</a>
-        <a class="link team-link" href="therapists">Meet the therapists</a>
+
+    <div data-visit-panel="team" data-title="Meet the team" data-step="2" data-total="3" hidden>
+      <p class="vr-lead">You’ll choose your therapist when you book.</p>
+      <div class="vr-team">
+        <article>
+          <div><h2>Oscar Olguin</h2><p>Owner and sports manual therapist. Oscar draws on his kinesiology training to assess how you move at work and in the gym.</p></div>
+        </article>
+        <article>
+          <div><h2>CJ</h2><p>CJ is a Board Certified Athletic Trainer who helps athletes of all levels practice corrective exercises.</p></div>
+          <a class="vr-watch" data-film="1216811318" href="https://vimeo.com/1216811318"
+            aria-label="Watch CJ’s introduction"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg> Watch</a>
+        </article>
+        <article>
+          <div><h2>Rodrigo</h2><p>A former athlete and recovery specialist, Rodrigo helps you fit recovery around training and long shifts.</p></div>
+          <a class="vr-watch" data-film="1216811317" href="https://vimeo.com/1216811317"
+            aria-label="Watch Rodrigo’s introduction"><svg class="ic play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8Q7 3 8.6 4l12 7q1.5 1 0 2l-12 7Q7 21 7 19Z" fill="currentColor" stroke="none"/></svg> Watch</a>
+        </article>
+      </div>
+      <div class="vr-actions" data-visit-to="intro">
+        <a class="button-04 " href="appointments/?visit=intro">
+      <div class="span-wrapper"><span class="span-text">Continue to my intro session</span></div><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+    </a>
       </div>
     </div>
-    <div class="visit" id="returning" hidden>
-      <button class="back" data-choice=""><svg class="ic chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg> Change visit type</button>
-      <h2 tabindex="-1">Welcome back</h2>
-      <strong>60 minutes · $125 &nbsp; / &nbsp; 90 minutes · $175</strong>
-      <p>Choose your session length, studio, therapist and time on our scheduling page.</p>
-      <a class="button " href="https://aimssportsrecovery.as.me/schedule/35fb547c"><svg class="ic calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h2m4 0h2"/></svg>Continue to booking</a>
+
+    <div data-visit-panel="intro" data-title="Intro session" data-step="3" data-total="3" hidden>
+      <div class="vr-rates">
+        <div><span>90 minutes</span><strong>$150</strong></div>
+      </div>
+      <p class="vr-lead">We’ll assess how you move, work on the areas that bother you and practice exercises you can do at home.</p>
+      <p class="vr-note">Choose the Intro Session, studio, therapist and time on the booking page.</p>
+      <div class="vr-actions">
+        <a class="button-04 " href="https://aimssportsrecovery.as.me/schedule/35fb547c">
+      <div class="span-wrapper"><span class="span-text">Book my intro session</span></div><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+    </a>
+        <a class="link" href="appointments/?visit=team" data-visit-to="team">Meet the therapists</a>
+      </div>
     </div>
-    <noscript><p><a href="https://aimssportsrecovery.as.me/schedule/35fb547c" class="link">Open appointment scheduler</a></p></noscript>
-    <div class="booking-help">Have questions? <a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Book a free 10-minute call</span></a></div>
+
+    <div data-visit-panel="returning" data-title="Welcome back" data-step="2" data-total="2" hidden>
+      <div class="vr-rates">
+        <div><span>60 minutes</span><strong>$125</strong></div>
+        <div><span>90 minutes</span><strong>$175</strong></div>
+      </div>
+      <p class="vr-lead">Choose your session length, studio, therapist and time on the booking page.</p>
+      <div class="vr-actions"><a class="button-04 " href="https://aimssportsrecovery.as.me/schedule/35fb547c">
+      <div class="span-wrapper"><span class="span-text">Book my next session</span></div><svg class="ic right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+    </a></div>
+    </div>
+
+    <div class="vr-help">Questions first? <a class="call" href="https://calendly.com/oscar-olguin97/10min"><svg class="ic phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 2.5h-2a2 2 0 0 0-2 2.3C3.7 14 10.2 20.4 19.2 21.7a2 2 0 0 0 2.3-2v-2.3c0-1.2-.5-1.7-1.6-2l-3.6-1a2 2 0 0 0-1.9.6L13 16.4a16.6 16.6 0 0 1-5.5-5.5l1.4-1.4a2 2 0 0 0 .5-2l-1-3.4c-.3-1-.8-1.6-2.1-1.6Z"/></svg><span>Book a free 10-minute call</span></a></div>
   </div>
-  <div class="booking-shot">
-    <img class="booking-img" src="img/hands.webp" alt="A therapist working on a client’s leg at AIMS" width="920" height="988">
-  </div>
+  <figure class="vr-photo">
+    <div><img src="img/assessment.webp" width="920" height="988" alt="Oscar reviewing a movement assessment with a client"></div>
+    <figcaption>
+      <a href="locations"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Elk Grove &amp; Sacramento</a>
+      <span>Mon to Fri, 9am to 6pm</span>
+    </figcaption>
+  </figure>
 </section></main>
 
 <footer class="dark"><div class="wrap">
-<div class="footer-grid"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-white.png" width="72" height="72" alt="AIMS Sports Recovery"></a><div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists">Therapists</a><a href="locations">Locations</a><a href="./#pricing">Pricing</a><a href="faqs">FAQs</a></div>
+<div class="footer-grid"><a class="brand" href="./" aria-label="AIMS Sports Recovery home"><img src="img/logo-white.png" width="64" height="64" alt="AIMS Sports Recovery"></a><div><h3>Explore</h3><a href="appointments/">Appointments</a><a href="therapists/">Therapists</a><a href="locations/">Locations</a><a href="./#pricing">Pricing</a><a href="faqs/">FAQs</a></div>
 <div><h3><a href="locations/#elk-grove">Elk Grove</a></h3><p>10471 Grant Line Rd, Unit 170<br>Elk Grove, CA 95624<br><a href="tel:+19162450495">(916) 245-0495</a></p></div><div><h3><a href="locations/#sacramento">Sacramento</a></h3><p>1210 G St<br>Sacramento, CA 95811<br><a href="tel:+19169701327">(916) 970-1327</a></p></div>
 <div><h3>Get in touch</h3><a href="mailto:aims.sportsrecovery@outlook.com">aims.sportsrecovery@outlook.com</a><a href="https://calendly.com/oscar-olguin97/10min">Free 10-minute call</a><a href="https://www.instagram.com/osc.olguin_5/">Instagram</a></div>
 </div><div class="endmark" aria-hidden="true">AIMS SPORTS RECOVERY</div><div class="credits"><span>© AIMS Sports Recovery</span><a href="terms-and-conditions">Terms &amp; conditions</a><a href="privacy-policy">Privacy policy</a><a href="https://vessel-archive.com/" target="_blank" rel="noopener">Designed by Vessel Archive</a></div>
 </div></footer>
-<dialog id="player" aria-label="AIMS video"><div class="watch"><a href="https://vimeo.com" target="_blank" rel="noopener">Watch on Vimeo</a><button aria-label="Close video"><svg class="ic close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="screen"></div></dialog>
+<dialog id="player" aria-label="AIMS video"></dialog>
 </body></html>

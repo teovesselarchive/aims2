@@ -1,281 +1,108 @@
-'use strict';
-// Details Center Expand Scroll, adapted for native scrolling and the studio film.
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const preferences = gsap.matchMedia();
-// Details Parallax Transition on the studio photograph into client stories.
-gsap.registerPlugin(ScrollTrigger);
-
-function sectionTransition01(scopeOrConfig = document, maybeConfig = {}) {
-  const DEFAULT_CONFIG = {
-    parallaxY: 400,
-    revealY: 0,
-    overlayColor: "black",
-    mobile: {
-      breakpoint: 768,
-      strategy: "simplify",
-    },
-  };
-
-  const isScope = (value) => value instanceof Element || value instanceof Document;
-
-  const getConfig = (overrides = {}) => ({
-    ...DEFAULT_CONFIG,
-    ...overrides,
-    mobile: {
-      ...DEFAULT_CONFIG.mobile,
-      ...(overrides.mobile || {}),
-    },
-  });
-
-  const getYValue = (section, fallback) => {
-    const yValue = parseFloat(section.dataset.stY || String(fallback));
-    return Number.isNaN(yValue) ? fallback : yValue;
-  };
-
-  const getOpacityValue = (section) => {
-    const opacityValue = parseFloat(section.dataset.stOpacity || "");
-    if (Number.isNaN(opacityValue)) return null;
-    return Math.max(0, Math.min(1, opacityValue));
-  };
-
-  const getOverlayColor = (section, fallback) => section.dataset.stOverlay || fallback;
-
-  const getOverlayElement = (section, color) => {
-    let overlay = section.querySelector("[data-st-overlay-el]");
-
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.setAttribute("data-st-overlay-el", "");
-      overlay.setAttribute("aria-hidden", "true");
-      section.append(overlay);
-    }
-
-    if (getComputedStyle(section).position === "static") {
-      section.style.position = "relative";
-    }
-
-    section.style.isolation = "isolate";
-
-    Object.assign(overlay.style, {
-      position: "absolute",
-      inset: "0",
-      zIndex: "2",
-      pointerEvents: "none",
-      background: color,
-      opacity: "0",
-      willChange: "opacity",
-    });
-
-    return overlay;
-  };
-
-  const resetOverlay = (section) => {
-    const existingOverlay = section.querySelector("[data-st-overlay-el]");
-    if (existingOverlay) {
-      gsap.set(existingOverlay, { opacity: 0 });
-    }
-  };
-
-  const getConfiguredYValue = (section, mode, config) => {
-    if (mode === "reveal") {
-      return getYValue(section, config.revealY);
-    }
-
-    if (mode === "parallax") {
-      return getYValue(section, config.parallaxY);
-    }
-
-    return 0;
-  };
-
-  const isMobileViewport = (config) => (
-    window.matchMedia(`(max-width: ${config.mobile.breakpoint}px)`).matches
-  );
-
-  const getMobileStrategy = (config) => {
-    const allowed = new Set(["same", "disable", "simplify"]);
-    return allowed.has(config.mobile.strategy)
-      ? config.mobile.strategy
-      : DEFAULT_CONFIG.mobile.strategy;
-  };
-
-  const hasYMotion = (mode, y) => mode === "parallax" || (mode === "reveal" && y !== 0);
-
-  const resolveTransition = (mode, y, strategy, isMobile) => {
-    if (!isMobile || strategy === "same" || !hasYMotion(mode, y)) {
-      return { mode, y };
-    }
-
-    if (strategy === "disable") {
-      return { mode: "none", y: 0 };
-    }
-
-    if (mode === "parallax") {
-      return { mode: "pin", y: 0 };
-    }
-
-    return { mode, y: 0 };
-  };
-
-  const scope = isScope(scopeOrConfig) ? scopeOrConfig : document;
-  const config = getConfig(isScope(scopeOrConfig) ? maybeConfig : scopeOrConfig);
-  const mobileStrategy = getMobileStrategy(config);
-  const isMobile = isMobileViewport(config);
-  const sections = scope.querySelectorAll("[data-st-01]");
-
-  sections.forEach((section) => {
-    const configuredMode = section.getAttribute("data-st-01") || "parallax";
-    const configuredY = getConfiguredYValue(section, configuredMode, config);
-    const opacity = getOpacityValue(section);
-    const { mode, y } = resolveTransition(
-      configuredMode,
-      configuredY,
-      mobileStrategy,
-      isMobile,
-    );
-
-    if (mode === "none") {
-      resetOverlay(section);
-      return;
-    }
-
-    if (mode === "reveal") {
-      const previousSection = section.previousElementSibling;
-      if (!previousSection) return;
-
-      gsap.set(previousSection, { zIndex: 1 });
-      gsap.set(section, {
-        position: "sticky",
-        bottom: 0,
-        zIndex: 0,
-      });
-
-      if (opacity === null) resetOverlay(section);
-
-      if (y === 0 && opacity === null) return;
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: previousSection,
-          start: "bottom bottom",
-          end: () => `+=${section.offsetHeight}`,
-          scrub: true,
-        },
-      });
-
-      if (y !== 0) {
-        timeline.fromTo(section, {
-          y,
-        }, {
-          y: 0,
-          ease: "none",
-          force3D: true,
-        }, 0);
-      }
-
-      if (opacity !== null) {
-        const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-        gsap.set(overlay, { opacity });
-        timeline.to(overlay, { opacity: 0, ease: "none" }, 0);
-      }
-
-      return;
-    }
-
-    const nextSection = section.nextElementSibling;
-    if (!nextSection) return;
-
-    if (mode === "pin") {
-      ScrollTrigger.create({
-        trigger: nextSection,
-        start: "top bottom",
-        end: "top top",
-        pin: section,
-        pinSpacing: false,
-      });
-
-      if (configuredMode === "parallax" && opacity !== null) {
-        const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: nextSection,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-          },
-        }).to(overlay, { opacity, ease: "none" }, 0);
-        return;
-      }
-
-      resetOverlay(section);
-      return;
-    }
-
-    const scrollTrigger = {
-      trigger: nextSection,
-      start: "top bottom",
-      end: "top top",
-      scrub: true,
-    };
-
-    const tween = {
-      y,
-      ease: "none",
-      force3D: true,
-    };
-
-    if (opacity === null) {
-      resetOverlay(section);
-      gsap.to(section, { ...tween, scrollTrigger });
-      return;
-    }
-
-    const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-
-    gsap.timeline({ scrollTrigger })
-      .to(section, tween, 0)
-      .to(overlay, { opacity, ease: "none" }, 0);
-  });
-}
-
-preferences.add('(prefers-reduced-motion: no-preference) and (min-width: 769px)', () => {
-  sectionTransition01(document);
-});
-
-// AIMS interpretation of Phive's paired letter layers and 21 TSI's scroll focus.
-document.fonts.ready.then(() => preferences.add('(prefers-reduced-motion: no-preference)', () => {
-  const splits = [], layers = [];
-  if (document.querySelector('.pulse')) {
-    const originals=[], finals=[];
-    document.querySelectorAll('.pulse').forEach(word=>{
-      const copy=word.textContent;
-      const echo=document.createElement('span'), solid=document.createElement('span');
-      echo.className='echo'; solid.className='solid';
-      echo.setAttribute('aria-hidden','true');
-      echo.textContent=solid.textContent=copy;
-      word.replaceChildren(echo,solid);
-      layers.push(()=>word.textContent=copy);
-      const a=SplitText.create(echo,{type:'chars',aria:'none'});
-      const b=SplitText.create(solid,{type:'chars',aria:'none'});
-      splits.push(a,b);
-      originals.push(...a.chars); finals.push(...b.chars);
-    });
-    gsap.timeline({scrollTrigger:{trigger:'.stories',start:'top 85%',once:true}}).fromTo(originals,{scaleY:1,transformOrigin:'bottom'},
-      {scaleY:0,stagger:0.029,duration:.54,ease:'power2.inOut'},0)
-      .fromTo(finals,{scaleY:0,transformOrigin:'top'},
-      {scaleY:1,stagger:0.029,duration:.54,ease:'power2.inOut'},0);
+(() => {
+  'use strict';
+  // A progress line tied to the cut, as in the Electra Filmworks reel.
+  const progress = one('.timeline span');
+  function updateTime() {
+    if (!film.duration || motion.matches) return;
+    const amount = film.currentTime / film.duration;
+    if (window.gsap) gsap.to(progress, { scaleX:amount, duration:amount < .04 ? 0 : .75, ease:'power2.out', overwrite:true });
+    else progress.style.transform = 'scaleX('+amount+')';
   }
-  // A single continuous film leads straight into the service description.
-  gsap.fromTo('.studio-film video',{yPercent:-2},{yPercent:8,ease:'none',
-    scrollTrigger:{trigger:'.studio-film',start:'top top',end:'bottom top',scrub:true}});
-  const frame=document.querySelector('.step figure');
-  const lens=document.createElement('div');
-  lens.className='focus-glass';
-  frame.append(lens);
-  gsap.fromTo(lens,{opacity:1},{opacity:0,ease:'none',scrollTrigger:{
-    trigger:frame,start:'top bottom',end:'top 60%',scrub:true
-  }});
-  return ()=>{lens.remove();splits.forEach(split=>split.revert());layers.forEach(restore=>restore());};
-}));
+  film.addEventListener('timeupdate',updateTime);
+
+  const feed = one('#all-reviews');
+  let started = false;
+  function openFeed() {
+    feed.showModal();
+    if (started) return;
+    started = true;
+    const widget = one('[data-elfsight-app-lazy]');
+    const observer = new MutationObserver(()=>{
+      const score = one('[aria-label^="Rating:"]',widget)?.getAttribute('aria-label')?.match(/^Rating: ([0-5](?:\.\d)?) out of 5/);
+      const count = widget.textContent.match(/\((\d+)\)/);
+      if (!score || !count) return;
+      all('[data-score]').forEach(el=>el.textContent=score[1]+' on Google');
+      all('[data-count]').forEach(el=>el.textContent=count[1]+' reviews');
+      observer.disconnect();
+    });
+    observer.observe(widget,{childList:true,subtree:true});
+    addScript('https://elfsightcdn.com/platform.js');
+  }
+  all('[data-all-reviews]').forEach(button=>button.addEventListener('click',openFeed));
+  one('.review-head button').addEventListener('click',()=>feed.close());
+  feed.addEventListener('click',e=>{
+    if (e.target!==feed) return;
+    const rect = feed.getBoundingClientRect();
+    if(e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) feed.close();
+  });
+
+  // Directional masked lines adapted from Fluid Glass. Keep the quote
+  // readable until someone steps through it, including on touch screens.
+  const quotes = all('.quote');
+  const reader = one('.quotes');
+  let active = 0, change;
+  function turn(direction){
+    change?.progress(1);
+    const previous = quotes[active];
+    active = (active+direction+quotes.length)%quotes.length;
+    const next = quotes[active];
+    const height = reader.offsetHeight;
+    previous.hidden = true;
+    next.hidden = false;
+    one('.counter').textContent = String(active+1).padStart(2,'0');
+    if (motion.matches || !window.gsap || !window.SplitText) return;
+    const newHeight = next.offsetHeight;
+    const lines = SplitText.create(one('blockquote',next),{type:'lines', mask:'lines'});
+    previous.setAttribute('aria-hidden','true');
+    Object.assign(previous.style,{position:'absolute',inset:'0 0 auto',pointerEvents:'none'});
+    previous.hidden = false;
+    change = gsap.timeline({onComplete(){
+      previous.hidden = true;
+      previous.removeAttribute('aria-hidden');
+      previous.removeAttribute('style');
+      reader.style.height = '';
+      lines.revert();
+      one('figcaption',next).removeAttribute('style');
+    }});
+    change.to(previous,{opacity:0,duration:.26,ease:'power3.inOut'},0)
+      .fromTo(reader,{height},{height:newHeight,duration:.52,ease:'power3.inOut'},0)
+      .fromTo(lines.lines,{yPercent:direction*160},{yPercent:0,duration:.72,ease:'power3.out',stagger:direction*.065},.15)
+      .fromTo(one('figcaption',next),{opacity:0,y:8},{opacity:1,y:0,duration:.42,ease:'power2.out'},.3);
+  }
+  all('.turn button').forEach((button,i)=>button.addEventListener('click',()=>turn(i?1:-1)));
+  one('.reviews').addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+    e.preventDefault();
+    turn(e.key==='ArrowRight'?1:-1);
+  });
+  let start;
+  reader.addEventListener('touchstart',e=>{start = e.touches[0]},{passive:true});
+  reader.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx = e.changedTouches[0].clientX-start.clientX;
+    const dy = e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5)turn(dx<0?1:-1);
+    start=null;
+  });
+
+  const pictures=all('[data-picture]');
+  const panels=all('[data-step]');
+  panels.forEach(panel=>panel.addEventListener('toggle',()=>{
+    if (!panel.open) return;
+    panels.forEach(other=>{ if(panel!==other) other.open=false; });
+    pictures.forEach(p=>{
+      const current=p.dataset.picture===panel.dataset.step;
+      p.classList.toggle('current',current);
+      p.setAttribute('aria-hidden',!current);
+    });
+  }));
+
+  if(!window.gsap || !window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+    gsap.from('.hero-body > *',{y:16,opacity:0,duration:.68,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'});
+    gsap.from('.interview',{y:36,clipPath:'inset(10% 0 0 0 round 12px)',duration:1.05,stagger:.12,ease:'power3.out',clearProps:'transform,clipPath',scrollTrigger:{trigger:'.voices',start:'top 92%',once:true}});
+    gsap.fromTo('.sequence',{clipPath:'inset(0% 9% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.process',start:'top 96%',end:'top 40%',scrub:.35}});
+    gsap.fromTo('.photo-team img',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.photo-team',start:'top bottom',end:'bottom top',scrub:true}});
+  });
+})();

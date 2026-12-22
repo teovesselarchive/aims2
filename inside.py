@@ -3,50 +3,6 @@ from urllib.parse import quote_plus
 
 
 def render_inside(write, button, call, movie, icon, tel, LOCATIONS, BOOK):
-    write('appointments', f"""
-<section class="wrap booking" aria-labelledby="book-title">
-  <div class="book-view">
-    <a href="locations" class="book-locations">{icon('pin')} Elk Grove &amp; Sacramento</a>
-    <h1 id="book-title">Book a session</h1>
-    <div id="visit-choice">
-      <p>Is this your first visit to AIMS?</p>
-      <div class="choose">
-        <a href="appointments?visit=intro" data-choice="intro">
-          <span><b>I’m new to AIMS</b>90-minute Intro Session</span>
-          <strong>$150</strong>{icon('chevron')}
-        </a>
-        <a href="appointments?visit=returning" data-choice="returning">
-          <span><b>I’m a returning client</b>60 or 90 minutes</span>
-          <strong>From $125</strong>{icon('chevron')}
-        </a>
-      </div>
-    </div>
-    <div class="visit" id="intro" hidden>
-      <button class="back" data-choice="">{icon('chevron')} Change visit type</button>
-      <h2 tabindex="-1">Intro session</h2>
-      <strong>90 minutes · $150</strong>
-      <p>We’ll assess how you move, work on the areas that need attention and show you exercises to take home.</p>
-      <p>Choose the Intro Session, studio, therapist and time on our scheduling page.</p>
-      <div class="actions">
-        {button("Continue to booking",BOOK,"","calendar")}
-        <a class="link team-link" href="therapists">Meet the therapists</a>
-      </div>
-    </div>
-    <div class="visit" id="returning" hidden>
-      <button class="back" data-choice="">{icon('chevron')} Change visit type</button>
-      <h2 tabindex="-1">Welcome back</h2>
-      <strong>60 minutes · $125 &nbsp; / &nbsp; 90 minutes · $175</strong>
-      <p>Choose your session length, studio, therapist and time on our scheduling page.</p>
-      {button("Continue to booking",BOOK,"","calendar")}
-    </div>
-    <noscript><p><a href="{BOOK}" class="link">Open appointment scheduler</a></p></noscript>
-    <div class="booking-help">Have questions? {call("Book a free 10-minute call")}</div>
-  </div>
-  <div class="booking-shot">
-    <img class="booking-img" src="img/hands.webp" alt="A therapist working on a client’s leg at AIMS" width="920" height="988">
-  </div>
-</section>""")
-
     people = [
         ('oscar', 'Oscar Olguin', 'Owner &amp; sports manual therapist',
          'Oscar grew up playing several sports in Los Angeles. His interest in movement led him to kinesiology and then to Sacramento, where he worked with local gyms. He starts by getting to know how you use your body at work, at home and in training.',
