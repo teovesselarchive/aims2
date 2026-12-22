@@ -118,15 +118,7 @@ function heroFilm() {
     if (!r.ok || !(r.headers.get("content-type") || "").includes("video")) throw 0;
     const v = Object.assign(document.createElement("video"), { src: "./videos/hero.mp4", muted: true, loop: true, autoplay: true, playsInline: true });
     v.setAttribute("playsinline", ""); v.addEventListener("playing", on, { once: true }); film.appendChild(v); v.play().catch(() => {});
-  }).catch(() => {
-    const f = document.createElement("iframe");
-    f.src = `https://player.vimeo.com/video/${film.dataset.vimeoBg}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
-    f.allow = "autoplay; fullscreen"; f.title = "AIMS film"; f.tabIndex = -1;
-    const fit = () => { const w = film.clientWidth, h = film.clientHeight, r = 9 / 16; const fw = Math.max(w, h * r), fh = fw / r; f.style.width = fw + "px"; f.style.height = Math.max(fh, h) + "px"; };
-    fit(); addEventListener("resize", fit);
-    f.addEventListener("load", () => setTimeout(on, 700), { once: true });
-    film.appendChild(f);
-  });
+  }).catch(() => {});
 }
 
 tiltedHero();
